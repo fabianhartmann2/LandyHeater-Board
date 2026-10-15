@@ -64,6 +64,8 @@ Kathode auf der Markierung der Platine liegt, und gegebenenfalls drehen:
 - ICs/Transistor: U1, U2, U3, U5, U6, U7, U8, U9, Q1, U4 (Modul; Antennenanschluss oben)
 - C1 (Elko, Minus-Markierung), J5 (Steckseite zur Platinenkante), BT1 (Halter)
 
+Vergleichsvorlage: Bestückungszeichnung mit Pin-1-/Polungsmarken [doc/Bestueckungszeichnung_RevB.pdf](doc/Bestueckungszeichnung_RevB.pdf) (PNG: [doc/Bestueckungszeichnung_RevB.png](doc/Bestueckungszeichnung_RevB.png)).
+
 ## 4. Bestelleinstellungen (Empfehlung)
 
 | Einstellung | Wert |
@@ -73,7 +75,7 @@ Kathode auf der Markierung der Platine liegt, und gegebenenfalls drehen:
 | Kupfer außen / innen | 1 oz / 0,5 oz |
 | Impedanzkontrolle | nicht nötig (USB Full Speed); Lagenaufbau trotzdem wie oben wählen |
 | Via-Abdeckung | Tented (Standard) |
-| Oberfläche | **ENIG empfohlen** (eben – günstig für 0,5-mm-Raster und die VQFN-Gehäuse); HASL bleifrei möglich, billiger |
+| Oberfläche | **ENIG** (Entscheidung Auftraggeber 15.10.2026; eben – günstig für 0,5-mm-Raster und die VQFN-Gehäuse) |
 | Lötstopp / Druck | frei wählbar (z. B. grün / weiß) |
 | Bestellnummer auf der Platine | frei wählbar („Specify location" würde einen Platzhalter im Druck brauchen – nicht vorgesehen) |
 | Bestückung | PCBA, nur **Oberseite**, Menge 5; Typ Economic, falls JLCPCB ihn für alle Teile anbietet, sonst Standard |
