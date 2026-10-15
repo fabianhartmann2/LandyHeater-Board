@@ -1,0 +1,96 @@
+# Phase 5 – Fertigungsdaten JLCPCB (Rev B)
+
+Stand 15.10.2026. Grundlage: Routing freigegeben (Tag `routing-approved`), danach nur Bestellfelder und die
+datenblattbedingte Kondensatorwahl (C6) geändert. ERC 0 / DRC inkl. Schaltplanabgleich 0 / unabhängige Kupferprüfung OK.
+
+## 1. Bauteilwahl
+
+Live geprüft mit `tools/check_bom.py` (LCSC- und JLCPCB-Daten, Bedarf 5 Platinen) – Tabelle:
+[doc/Phase5_BOM_Pruefung.md](doc/Phase5_BOM_Pruefung.md). Alle Positionen haben eine LCSC-Nummer, Hersteller-Teilenummer
+passend, Lager ausreichend – außer J1–J4 (siehe unten).
+
+| Entscheidung | Inhalt | Begründung / Freigabe |
+|---|---|---|
+| J1–J4 Molex Nano-Fit | **nicht** von JLCPCB bestückt; Auftraggeber bestellt 105313-1302/-1303/-1304/-1305 selbst und lötet sie (14 THT-Lötstellen je Platine) | bei JLCPCB/LCSC nicht lieferbar (0 bzw. 9 Stück); Entscheidung Auftraggeber 15.10.2026 |
+| F1 | BORN SMD0805-005/60N, C22366098 (50 mA hold, 150 mA trip, 60 V) | Freigabe 15.10.2026 |
+| Widerstände | JLCPCB-Basic (UNI-ROYAL 0603 1 %); R6 3,32 kΩ Yageo RC0603FR-073K32L (UNI-ROYAL-Teil nur 1 Stück am Lager), R5 28,7 kΩ und R11 499 Ω Extended (keine Basic-Teile) | Kosten |
+| Kondensatoren allgemein | Basic: 100 nF/10 nF X7R 50 V, 1 µF und 4,7 µF X5R (Samsung) | Auftraggeber: günstige Teile; X5R nur wo kein Datenblatt X7R fordert |
+| Regler-Kondensatoren | **C6 10 µF 50 V X7R 1206** (TDK CGA5L1X7R1H106KT0Y0N, statt 4,7 µF), **C10–C13 22 µF 16 V X7R 1206** (Samwha), **C8 1 µF 16 V X7R** (Yageo) | LMR43620-Q1 Datenblatt 8.1 („X7R or better throughout"), 8.2.2.5 (Eingang ≥ 4,7 µF *effektiv* – mit 4,7 µF nominal bei 12–14 V DC-Bias nicht erfüllt), 8.2.2.7 (VCC 1 µF); Freigabe 15.10.2026 |
+| C1 47 µF 35 V Elko | KNSCHA RVE47UF35V67RV0167 (6,3 × 5,4 mm, 105 °C/2000 h) | kein Basic-Teil; Footprint CP_Elec_6.3x7.7 bleibt (Pads nur 0,1 mm verschieden), Bauhöhe 5,4 statt 7,7 mm |
+| FB1 600 Ω | Sunlord GZ2012D601TF (Basic, **500 mA**) | Spezifikation sah ≥ 1 A vor; realer Eingangsstrom ≤ ≈ 0,25 A → Faktor 2 Reserve; Auftraggeber: günstige Teile |
+| U3 LMR43620MSC3RPERQ1 | bleibt (11 Stück am Lager, reicht für 5) | kein gleichwertiger Ersatz bei JLCPCB; bei Ausverkauf: über Mouser/DigiKey beistellen. Entscheidung 15.10.2026 |
+| U9 BCR421UW6Q-7 | bleibt; Ausweichteil **BCR421UW6-7** (C194382, gleiche Funktion/Gehäuse, ohne AEC-Q101) | Entscheidung 15.10.2026 |
+
+Bestückt werden 97 Bauteile in 47 Positionen (nur Oberseite, nur SMD). Nicht bestückt: J1–J4 (Hand), C4, C17, C18 (DNP),
+Testpunkte, Befestigungslöcher, Passermarken.
+
+## 2. Fertigungsdateien
+
+Erzeugt mit `tools/fab_jlcpcb.py` nach `output/jlcpcb/` (nicht eingecheckt; nach Freigabe als Paket nach
+`manufacturing/`):
+
+| Datei | Inhalt |
+|---|---|
+| `LandyHeater_RevB_Gerber.zip` | 11 Gerber-Lagen (F/In1/In2/B.Cu, Lötstopp, Paste, Bestückungsdruck, Kontur; Protel-Endungen, ohne X2/Netzattribute, Lötstopp vom Druck abgezogen, Flächen vor dem Export geprüft) + Excellon-Bohrdaten (mm, PTH/NPTH getrennt, Langlöcher als Fräsweg) + Bohrpläne |
+| `LandyHeater_RevB_BOM_JLCPCB.csv` | Comment, Designator, Footprint, LCSC Part # |
+| `LandyHeater_RevB_CPL_JLCPCB.csv` | Designator, Mid X, Mid Y, Layer, Rotation (absolute Koordinaten wie die Gerber) |
+
+Prüfung der Daten:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Bohrdaten gegen Platine | PTH: 316 × 0,3 mm (Vias), 12 × 0,2 mm (Wärmevias Modul), 14 × 1,2 mm (J1–J4), 4 Langlöcher 0,6 mm (J5-Schirm) · NPTH: 8 × 1,7 mm (Molex-Stifte), 2 × 0,65 mm (J5-Führung), 4 × 3,2 mm (Befestigung) – vollständig |
+| Gerber | Einheit mm, Kontur 80 × 50 mm geschlossen, alle 4 Kupferlagen mit Inhalt, Paste nur oben |
+| Platinendatei | durch den Export unverändert |
+
+## 3. Drehlage der Bauteile (CPL)
+
+JLCPCB bestückt nach eigenen Footprints, deren Nulllage oft um 90°/180° von KiCad abweicht. Angewandt sind die
+Korrekturen der Community-Tabelle JLCKicadTools `cpl_rotations_db.csv` (auch von kicad-jlcpcb-tools genutzt):
+
+| Footprint | Korrektur | Bauteile |
+|---|---|---|
+| SOT-23 / SOT-23-6 | −90° | D5, D6, D8, D9, D10, D15–D18, Q1, U5, U9 |
+| SOT-353 | +180° | U8 |
+| VSSOP-8 | +180° | U7 |
+| CP_Elec_6.3x7.7 | +180° | C1 |
+
+Diese Tabelle ist Erfahrungswissen, keine Garantie. **Maßgeblich ist die Bestückungsvorschau bei der JLCPCB-Bestellung**
+(nach dem Hochladen von BOM und CPL): Dort bei diesen polungs-/lagerichtigen Bauteilen prüfen, dass Pin 1 bzw. die
+Kathode auf der Markierung der Platine liegt, und gegebenenfalls drehen:
+
+- Dioden: D2, D4 (SS16, Kathodenring), D3, D7 (ESD5Z5.0), D5, D6, D15–D18 (BAS116), D8, D9, D10 (PESD) – D1 (SMBJ18CA) ist bidirektional
+- LEDs: D11–D14, D19–D21 (Kathode)
+- ICs/Transistor: U1, U2, U3, U5, U6, U7, U8, U9, Q1, U4 (Modul; Antennenanschluss oben)
+- C1 (Elko, Minus-Markierung), J5 (Steckseite zur Platinenkante), BT1 (Halter)
+
+## 4. Bestelleinstellungen (Empfehlung)
+
+| Einstellung | Wert |
+|---|---|
+| Lagen / Größe / Dicke | 4 / 80 × 50 mm / 1,6 mm |
+| Lagenaufbau | **JLC04161H-7628** (danach ist das USB-Paar berechnet, Routing_Bericht 6.8) |
+| Kupfer außen / innen | 1 oz / 0,5 oz |
+| Impedanzkontrolle | nicht nötig (USB Full Speed); Lagenaufbau trotzdem wie oben wählen |
+| Via-Abdeckung | Tented (Standard) |
+| Oberfläche | **ENIG empfohlen** (eben – günstig für 0,5-mm-Raster und die VQFN-Gehäuse); HASL bleifrei möglich, billiger |
+| Lötstopp / Druck | frei wählbar (z. B. grün / weiß) |
+| Bestellnummer auf der Platine | frei wählbar („Specify location" würde einen Platzhalter im Druck brauchen – nicht vorgesehen) |
+| Bestückung | PCBA, nur **Oberseite**, Menge 5; Typ Economic, falls JLCPCB ihn für alle Teile anbietet, sonst Standard |
+| Randstreifen (Edge Rails) | falls verlangt: „Added by JLCPCB" – mehrere Bauteile liegen < 3 mm an der Kante (J5 bündig, Taster, BT1) |
+| Bestückungsbestätigung | „Confirm parts placement" aktivieren (zusätzliche Kontrolle der Drehlagen durch JLCPCB) |
+
+J5 (USB-C) hat Durchsteck-Schirmlaschen; JLCPCB weist sie gegebenenfalls als Handlötung mit kleinem Aufpreis aus.
+
+## 5. Offene Punkte
+
+| Nr. | Punkt |
+|---|---|
+| P5-01 | Molex J1–J4 selbst beschaffen (105313-1302, -1303, -1304, -1305) und nach Erhalt einlöten |
+| P5-02 | U3 hat nur 11 Stück Lager – bald bestellen |
+| P5-03 | 3D-Modelle für U4, J1–J4, U2, U3, U6, L1, BT1 fehlen (nur Darstellung/Höhenprüfung, keine Auswirkung auf die Fertigung) |
+| P5-04 | Messungen nach Bestückung (Anforderung V-02): Buck-Ripple und Lastsprung, effektive Kapazitäten |
+
+## 6. Freigabe
+
+Nach Freigabe durch den Auftraggeber: Paket nach `manufacturing/LandyHeater_RevB_<Datum>/`, Git-Tag `fab-released`.
