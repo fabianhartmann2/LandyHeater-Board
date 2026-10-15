@@ -5,8 +5,8 @@
 - Bohrdaten: Excellon, mm, Langlöcher als Fräsweg (route), getrennte Dateien für durchkontaktierte/nicht durchkontaktierte Bohrungen, Bohrplan.
 - BOM (JLCPCB-Format „Comment, Designator, Footprint, LCSC Part #") und CPL („Designator, Mid X, Mid Y, Layer,
   Rotation") ohne: DNP-Teile, Testpunkte, Befestigungslöcher, Passermarken und HAND (vom Auftraggeber selbst gelötet).
-- Drehkorrekturen der CPL nach der Community-Tabelle JLCKicadTools/cpl_rotations_db.csv (als Daten in ROT
-  übernommen, Stand 15.10.2026); maßgeblich bleibt die Bestückungsvorschau bei JLCPCB.
+- Drehkorrekturen der CPL: Community-Tabelle JLCKicadTools/cpl_rotations_db.csv als Ausgangspunkt, korrigiert nach
+  der JLCPCB-Bestückungsvorschau (siehe ROT/ROT_REF); maßgeblich bleibt die Vorschau.
 
 Aufruf (KiCad-Python, Projektordner): python3 tools/fab_jlcpcb.py   → output/jlcpcb/
 """
@@ -25,9 +25,15 @@ CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 OUT = 'output/jlcpcb'
 HAND = {'J1', 'J2', 'J3', 'J4'}      # Molex Nano-Fit: Auftraggeber bestellt und lötet selbst (Entscheidung 15.10.2026)
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
-# (Footprint-Muster, Drehkorrektur in Grad) – Auszug der für dieses Board zutreffenden Einträge, längster Treffer gewinnt
-ROT = [(r'^SOT-23', -90), (r'^SOT-353', 180), (r'^VSSOP-8_', 180), (r'^CP_Elec_6\.3x7\.7', 180),
+# Drehkorrekturen (KiCad-Drehsinn, gegen den Uhrzeigersinn positiv). Ausgangspunkt war die Community-Tabelle
+# JLCKicadTools/cpl_rotations_db.csv; korrigiert nach der JLCPCB-Bestückungsvorschau vom 15.10.2026 (Pin-1-Punkt bzw.
+# +/−-Markierung der JLCPCB-Bauteile gegen unsere Pads):
+#   SOT-23 (BAS116, PESD, 2N7002K): Tabelle −90° → Körper quer zu den Pads; richtig 180°
+#   SOT-23-6: U5 (TPS3808, C51886189) mit −90° richtig; U9 (BCR421, C154739) braucht 180°
+#   SOT-353 (U8), VSSOP-8 (U7), Texas DRT-3 (U1): je −90°;  CP_Elec (C1): 0° (Tabelle 180° → Plus vertauscht)
+ROT = [(r'^SOT-23$', 180), (r'^SOT-23-6', -90), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
        (r'^SOT-223', 180), (r'^SC-74-6', 180)]
+ROT_REF = {'U9': 180}   # bauteilspezifisch (anderer JLCPCB-Footprint als U5 bei gleichem KiCad-Footprint)
 
 
 def correction(fp):
@@ -80,7 +86,7 @@ def main():
         ref = f.GetReference()
         if skip(ref, f.IsDNP()) or f.GetAttributes() & pcbnew.FP_EXCLUDE_FROM_POS_FILES: continue
         fpname = f.GetFPID().GetLibItemName().wx_str()
-        c = correction(fpname); rot = (f.GetOrientationDegrees() + c) % 360
+        c = ROT_REF.get(ref, correction(fpname)); rot = (f.GetOrientationDegrees() + c) % 360
         if c: corr.append(f'{ref} ({fpname}): {c:+d}°')
         x, y = mm(f.GetPosition().x - org.x), -mm(f.GetPosition().y - org.y)
         rows.append([ref, f'{x:.4f}mm', f'{y:.4f}mm', 'Bottom' if f.IsFlipped() else 'Top', f'{rot:.1f}'])

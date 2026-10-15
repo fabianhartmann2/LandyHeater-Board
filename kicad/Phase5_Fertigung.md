@@ -50,12 +50,13 @@ Korrekturen der Community-Tabelle JLCKicadTools `cpl_rotations_db.csv` (auch von
 
 | Footprint | Korrektur | Bauteile |
 |---|---|---|
-| SOT-23 / SOT-23-6 | −90° | D5, D6, D8, D9, D10, D15–D18, Q1, U5, U9 |
-| SOT-353 | +180° | U8 |
-| VSSOP-8 | +180° | U7 |
-| CP_Elec_6.3x7.7 | +180° | C1 |
+| SOT-23 | 180° | D5, D6, D8, D9, D10, D15–D18, Q1 |
+| SOT-23-6 | −90° (U5), 180° (U9, anderer JLCPCB-Footprint) | U5, U9 |
+| SOT-353 / VSSOP-8 / Texas DRT-3 | −90° | U8 / U7 / U1 |
+| CP_Elec_6.3x7.7 | 0° | C1 |
 
-Diese Tabelle ist Erfahrungswissen, keine Garantie. **Maßgeblich ist die Bestückungsvorschau bei der JLCPCB-Bestellung**
+Ausgangspunkt war die Community-Tabelle; nach der ersten Bestückungsvorschau (15.10.2026) waren alle SOT-23-Teile, U1, U7,
+U8, U9 um 90° und C1 um 180° verdreht – Werte oben entsprechend korrigiert. Diese Tabelle ist Erfahrungswissen, keine Garantie. **Maßgeblich ist die Bestückungsvorschau bei der JLCPCB-Bestellung**
 (nach dem Hochladen von BOM und CPL): Dort bei diesen polungs-/lagerichtigen Bauteilen prüfen, dass Pin 1 bzw. die
 Kathode auf der Markierung der Platine liegt, und gegebenenfalls drehen:
 
