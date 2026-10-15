@@ -38,7 +38,7 @@ Seitenübergreifend: Versorgungen als Power-Symbole (`GND`, `3V3_CORE`, `VIN_SYS
 | C4 | 1 nF, DNP | ITIMER (offen = schnellste Reaktion) |
 | C5 | 4,7 µF | `VBUS_PROT` – `GND` |
 | D4 | SS16 | A `VBUS_PROT`, K `VIN_SYS` (ODER-Zweig USB) |
-| C6, C7 | 4,7 µF/50 V, 100 nF | `VIN_SYS` – `GND` |
+| C6, C7 | 10 µF/50 V X7R 1206, 100 nF | `VIN_SYS` – `GND` (C6 von 4,7 µF auf 10 µF erhöht, Phase 5: LMR43620-Q1 8.2.2.5 fordert ≥ 4,7 µF *effektiv*, DC-Bias bei 12–14 V) |
 | U3 | LMR43620MSC3 | VIN und EN `VIN_SYS`, MODE `GND` (Auto-PFM), PGOOD offen, SW `SW_BUCK`, VOUT `3V3_CORE` |
 | C8 | 1 µF | VCC – `GND` |
 | C9 | 100 nF | BOOT – `SW_BUCK` |

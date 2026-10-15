@@ -1,7 +1,7 @@
 """BOM-Prüfung für die JLCPCB-Bestückung (Phase 5): jede LCSC-Nummer aus dem Schaltplan wird live abgefragt.
 
 - LCSC (wmsc.lcsc.com, öffentliche Produktdaten): Hersteller-Teilenummer, Hersteller, Gehäuse, Lager.
-- JLCPCB (Teileseite jlcpcb.com/partdetail/<LCSC>): Bibliothekstyp Basic / Extended / Preferred Extended,
+- JLCPCB (Teilesuche, exakter Treffer auf die LCSC-Nummer): Bibliothekstyp Basic / Extended / Preferred Extended,
   JLCPCB-Lager.
 Geprüft wird: LCSC-Nummer vorhanden, Hersteller-Teilenummer passt zum Feld MPN, Lager ≥ Bedarf (Stückzahl × Platinen).
 Netzliste wird mit kicad-cli aus dem Schaltplan erzeugt. Nur lesende Abfragen.
@@ -38,17 +38,20 @@ def lcsc_info(code):
 
 
 def jlc_info(code):
+    """Bibliothekstyp und Lager über die JLCPCB-Teilesuche (exakter Treffer auf die LCSC-Nummer)."""
+    body = json.dumps({'currentPage': 1, 'pageSize': 10, 'keyword': code}).encode()
+    req = urllib.request.Request('https://jlcpcb.com/api/overseas-pcb-order/v1/shoppingCart/smtGood/selectSmtComponentList',
+                                 data=body, headers={'Content-Type': 'application/json', **UA})
     try:
-        s = get(f'https://jlcpcb.com/partdetail/{code}').replace('\\"', '"')
+        lst = json.loads(urllib.request.urlopen(req, timeout=30).read())['data']['componentPageInfo']['list'] or []
     except Exception as e:
         return {'jlc_error': str(e)}
-    lib = re.search(r'"componentLibraryType":"(\w+)"', s)
-    pref = re.search(r'"preferredComponentFlag":(true|false|"\$undefined")', s)
-    stock = re.search(r'"overseasStockCount":(\d+)', s)
-    t = {'base': 'Basic', 'expand': 'Extended'}.get(lib.group(1), lib.group(1)) if lib else '?'
-    if t == 'Extended' and pref and pref.group(1) == 'true': t = 'Preferred'
-    return {'type': t, 'jlc_stock': int(stock.group(1)) if stock else None}
-
+    for p in lst:
+        if p.get('componentCode') == code:
+            t = 'Basic' if p.get('componentLibraryType') == 'base' else 'Extended'
+            if t == 'Extended' and p.get('preferredComponentFlag') is True: t = 'Preferred'
+            return {'type': t, 'jlc_stock': p.get('stockCount')}
+    return {'type': '?', 'jlc_stock': None}
 
 def bom(sch):
     out = os.path.join(tempfile.mkdtemp(), 'n.xml')
