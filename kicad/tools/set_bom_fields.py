@@ -34,6 +34,9 @@ OVERRIDE = {
     'C10': ('C5252682', None), 'C11': ('C5252682', None),           # Ausgang: 22 µF 16 V X7R 1206 (Samwha)
     'C12': ('C5252682', None), 'C13': ('C5252682', None),
     'C8': ('C106248', None),                                         # VCC: 1 µF 16 V X7R 0603 (Yageo)
+    # AUTOTERM-Pin 1 führt 12 V (Messung Auftraggeber 16.10.2026): TVS wie D1 an J1 (SPICE V-03), HEAT-LED ≈ 1 mA bei 12 V
+    'D7': ('C78413', 'SMBJ18CA'),                                    # Brightking SMBJ18CA, D_SMB (tools/sch_autoterm_12v.py)
+    'R29': ('C25804', '10k'),
 }
 
 

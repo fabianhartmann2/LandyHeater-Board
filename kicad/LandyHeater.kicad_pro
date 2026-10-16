@@ -623,7 +623,7 @@
       },
       {
         "netclass": "Extern",
-        "pattern": "*AUTOTERM_5V"
+        "pattern": "*AUTOTERM_12V"
       },
       {
         "netclass": "Extern",

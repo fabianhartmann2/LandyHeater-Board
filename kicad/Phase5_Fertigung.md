@@ -1,7 +1,7 @@
 # Phase 5 – Fertigungsdaten JLCPCB (Rev B)
 
-Stand 15.10.2026. Grundlage: Routing freigegeben (Tag `routing-approved`), danach nur Bestellfelder und die
-datenblattbedingte Kondensatorwahl (C6) geändert. ERC 0 / DRC inkl. Schaltplanabgleich 0 / unabhängige Kupferprüfung OK.
+Stand 16.10.2026. Grundlage: Routing freigegeben (Tag `routing-approved`), danach Bestellfelder, die
+datenblattbedingte Kondensatorwahl (C6) und die Änderung AUTOTERM 12 V ([Aenderung_AUTOTERM_12V.md](Aenderung_AUTOTERM_12V.md)). ERC 0 / DRC inkl. Schaltplanabgleich 0 / unabhängige Kupferprüfung OK.
 
 ## 1. Bauteilwahl
 
@@ -19,9 +19,10 @@ passend, Lager ausreichend – außer J1–J4 (siehe unten).
 | C1 47 µF 35 V Elko | KNSCHA RVE47UF35V67RV0167 (6,3 × 5,4 mm, 105 °C/2000 h) | kein Basic-Teil; Footprint CP_Elec_6.3x7.7 bleibt (Pads nur 0,1 mm verschieden), Bauhöhe 5,4 statt 7,7 mm |
 | FB1 600 Ω | Sunlord GZ2012D601TF (Basic, **500 mA**) | Spezifikation sah ≥ 1 A vor; realer Eingangsstrom ≤ ≈ 0,25 A → Faktor 2 Reserve; Auftraggeber: günstige Teile |
 | U3 LMR43620MSC3RPERQ1 | bleibt (11 Stück am Lager, reicht für 5) | kein gleichwertiger Ersatz bei JLCPCB; bei Ausverkauf: über Mouser/DigiKey beistellen. Entscheidung 15.10.2026 |
+| AUTOTERM 12 V | U10 TPS7B6950QDBVRQ1 (C132202), C27 10 µF 0805 (C15850), D22 1N4148WS (C2128), D7 SMBJ18CA (C78413, wie D1), R29 10 kΩ | J2 Pin 1 führt 12 V (Messung 16.10.2026), SPICE V-03 |
 | U9 BCR421UW6Q-7 | bleibt; Ausweichteil **BCR421UW6-7** (C194382, gleiche Funktion/Gehäuse, ohne AEC-Q101) | Entscheidung 15.10.2026 |
 
-Bestückt werden 97 Bauteile in 47 Positionen (nur Oberseite, nur SMD). Nicht bestückt: J1–J4 (Hand), C4, C17, C18 (DNP),
+Bestückt werden 100 Bauteile in 50 Positionen (nur Oberseite, nur SMD). Nicht bestückt: J1–J4 (Hand), C4, C17, C18 (DNP),
 Testpunkte, Befestigungslöcher, Passermarken.
 
 ## 2. Fertigungsdateien
@@ -52,6 +53,7 @@ Korrekturen der Community-Tabelle JLCKicadTools `cpl_rotations_db.csv` (auch von
 |---|---|---|
 | SOT-23 | 180° | D5, D6, D8, D9, D10, D15–D18, Q1 |
 | SOT-23-6 | −90° (U5), 180° (U9, anderer JLCPCB-Footprint) | U5, U9 |
+| SOT-23-5 | −90° (wie SOT-23-6, **noch nicht in der Vorschau bestätigt**) | U10 |
 | SOT-353 / VSSOP-8 / Texas DRT-3 | −90° | U8 / U7 / U1 |
 | CP_Elec_6.3x7.7 | 0° | C1 |
 
@@ -60,9 +62,9 @@ U8, U9 um 90° und C1 um 180° verdreht – Werte oben entsprechend korrigiert. 
 (nach dem Hochladen von BOM und CPL): Dort bei diesen polungs-/lagerichtigen Bauteilen prüfen, dass Pin 1 bzw. die
 Kathode auf der Markierung der Platine liegt, und gegebenenfalls drehen:
 
-- Dioden: D2, D4 (SS16, Kathodenring), D3, D7 (ESD5Z5.0), D5, D6, D15–D18 (BAS116), D8, D9, D10 (PESD) – D1 (SMBJ18CA) ist bidirektional
+- Dioden: D2, D4 (SS16, Kathodenring), D3 (ESD5Z5.0), D22 (1N4148WS, Kathode links zu C20), D5, D6, D15–D18 (BAS116), D8, D9, D10 (PESD) – D1 und D7 (SMBJ18CA) sind bidirektional
 - LEDs: D11–D14, D19–D21 (Kathode)
-- ICs/Transistor: U1, U2, U3, U5, U6, U7, U8, U9, Q1, U4 (Modul; Antennenanschluss oben)
+- ICs/Transistor: U1, U2, U3, U5, U6, U7, U8, U9, **U10 (neu)**, Q1, U4 (Modul; Antennenanschluss oben)
 - C1 (Elko, Minus-Markierung), J5 (Steckseite zur Platinenkante), BT1 (Halter)
 
 Vergleichsvorlage: Bestückungszeichnung mit Pin-1-/Polungsmarken [doc/Bestueckungszeichnung_RevB.pdf](doc/Bestueckungszeichnung_RevB.pdf) (PNG: [doc/Bestueckungszeichnung_RevB.png](doc/Bestueckungszeichnung_RevB.png)).
@@ -90,7 +92,7 @@ J5 (USB-C) hat Durchsteck-Schirmlaschen; JLCPCB weist sie gegebenenfalls als Han
 | Nr. | Punkt |
 |---|---|
 | P5-01 | Molex J1–J4 selbst beschaffen (105313-1302, -1303, -1304, -1305) und nach Erhalt einlöten |
-| P5-02 | U3 hat nur 11 Stück Lager – bald bestellen |
+| P5-02 | U3 hat nur 11 Stück, U10 nur 415 Stück Lager – bald bestellen |
 | P5-03 | 3D-Modelle für U4, J1–J4, U2, U3, U6, L1, BT1 fehlen (nur Darstellung/Höhenprüfung, keine Auswirkung auf die Fertigung) |
 | P5-04 | Messungen nach Bestückung (Anforderung V-02): Buck-Ripple und Lastsprung, effektive Kapazitäten |
 

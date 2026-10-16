@@ -1,7 +1,7 @@
 # LandyHeater-Board – Anforderungsdokument für die Neuentwicklung
 
-Dokumentversion: 2.1
-Stand: 2026-10-13
+Dokumentversion: 2.2
+Stand: 2026-10-16
 Status: Grundlage für einen vollständigen Neuaufbau (Schaltplan, Layout, Fertigung) von Grund auf
 
 Änderungen:
@@ -9,6 +9,7 @@ Status: Grundlage für einen vollständigen Neuaufbau (Schaltplan, Layout, Ferti
 - 1.1 – E-Paper-Display einschließlich integriertem Touch und Frontlicht entfallen.
 - 2.0 – Aufteilung in **Teil A (verbindlich)** und **Teil B (informativ)**. Leiterplatte maximal 80 × 50 mm, einseitige Bestückung bevorzugt, Status-LEDs bestückt, RTC als Wake-Quelle, GPIO-Belegung neu festgelegt, USB-Stromerkennung entfallen, Fertigung bei JLCPCB statt PCBWay.
 - 2.1 – GPIO-Belegung nach Modulseite zum jeweiligen Funktionsblock neu verteilt (kurze Wege, A12); Layout-Checkliste aus Hersteller-Leitfäden ergänzt (B7).
+- 2.2 – J2 Pin 1 führt **12 V** der Heizung, nicht 5 V (Messfehler korrigiert, Messung Auftraggeber 16.10.2026; TX/RX bleiben 5-V-Pegel). Netz `AUTOTERM_12V` heißt jetzt `AUTOTERM_12V`; die 5-V-Seite des Pegelwandlers wird über einen LDO aus `AUTOTERM_12V` versorgt (A-02).
 
 ## Aufbau und Verbindlichkeit
 
@@ -77,7 +78,7 @@ Das Board schaltet **keine** Glühkerze, Pumpe, Gebläse oder andere Heizungslei
 | P-02 | Verpolung mit **−14 V für ≥ 60 s** ohne Schaden. |
 | P-03 | Schutz gegen ESD und typische lokale Schalt-/Leitungstransienten eines 12-V-Bordnetzes. Keine ISO-7637/16750-Zertifizierung; das angenommene Transientenprofil und die Grenzen der Schutzschaltung werden dokumentiert. Kein Bauteil darf bei Klemmspannung der Schutzbeschaltung seine Spannungsgrenze überschreiten. |
 | P-04 | USB-C MUSS das komplette Board ohne 12 V versorgen (USB-2.0-Gerät/Sink, ohne PD). Gesamtaufnahme aus USB **≤ 500 mA** inklusive WLAN-Spitzen, Sensoren und Ring-LED; damit ist keine CC-Stromstufenerkennung nötig. CC1/CC2 normgerecht mit Rd terminiert. |
-| P-05 | 12 V und USB werden rückstromsicher zusammengeführt. 12 V DARF NIE auf USB-VBUS gelangen; USB-VBUS DARF NICHT in den 12-V-Kreis oder `AUTOTERM_5V` speisen. Bei gleichzeitigem Anschluss SOLL 12 V die Last übernehmen. |
+| P-05 | 12 V und USB werden rückstromsicher zusammengeführt. 12 V DARF NIE auf USB-VBUS gelangen; USB-VBUS DARF NICHT in den 12-V-Kreis oder `AUTOTERM_12V` speisen. Bei gleichzeitigem Anschluss SOLL 12 V die Last übernehmen. |
 | P-06 | `3V3_CORE` bleibt bei allen Quellen, Quellenwechseln und Lastsprüngen (WLAN-TX) innerhalb **3,0–3,6 V**; ≥ 0,5 A am Modul. Abblockung am WROOM-3V3-Pin nach Espressif (mindestens 22 µF + 100 nF). |
 | P-07 | Die 1-Wire-Sensorversorgung `3V3_SENSOR_SW` ist per GPIO schaltbar (Default aus), strom-/kurzschlussbegrenzt; ein Kurzschluss am Sensorkabel DARF `3V3_CORE` nicht einbrechen lassen. |
 | P-08 | RTC-Backup aus austauschbarer Lithium-Primärzelle (12-mm-Klasse); Laden der Zelle hardwareseitig ausgeschlossen. Pufferzeit ≥ 4 Wochen. |
@@ -118,7 +119,7 @@ Das Board schaltet **keine** Glühkerze, Pumpe, Gebläse oder andere Heizungslei
 |---|---:|---|---|
 | J1 Versorgung (2-pol.) | 1 | `BATT_12V_IN` | extern 1 A abgesichert |
 | | 2 | `GND` | |
-| J2 AUTOTERM (4-pol.) | 1 | `AUTOTERM_5V` | 5 V von der Heizung (am Gerät gemessen) |
+| J2 AUTOTERM (4-pol.) | 1 | `AUTOTERM_12V` | 12 V von der Heizung (versorgte das Original-Bedienteil; liegt an, solange die Heizung an 12 V hängt; gemessen 16.10.2026) |
 | | 2 | `GND` | |
 | | 3 | `CTRL_TX_TO_HEATER` | Controller → Heizung |
 | | 4 | `CTRL_RX_FROM_HEATER` | Heizung → Controller |
@@ -143,9 +144,9 @@ Das Board schaltet **keine** Glühkerze, Pumpe, Gebläse oder andere Heizungslei
 | ID | Anforderung |
 |---|---|
 | A-01 | Full-Duplex-UART, 5-V-Logik, gemeinsame Masse, Kabel 0,3–0,5 m; Hardware-UART ≠ UART0. |
-| A-02 | Pegelwandlung 3,3 V ↔ 5 V; die 5-V-Seite wird ausschließlich aus `AUTOTERM_5V` versorgt (Strombegrenzung, Filter, ESD). Die Heizung versorgt nichts anderes auf dem Board. |
-| A-03 | TX und RX werden über einen GPIO freigegeben (Hardware-Default: gesperrt). Bei Reset, Boot, Deep-Sleep, fehlendem `AUTOTERM_5V` und vor Softwarefreigabe ist `CTRL_TX_TO_HEATER` hochohmig; keine Rückspeisung in die Heizung oder aus ihr. |
-| A-04 | Fehlt `AUTOTERM_5V`, arbeitet das restliche Board normal. |
+| A-02 | Pegelwandlung 3,3 V ↔ 5 V; die 5-V-Seite wird ausschließlich aus `AUTOTERM_12V` versorgt (Transientenschutz wie am 12-V-Eingang, Strombegrenzung, Verpolschutz, LDO auf 5 V). Die Heizung versorgt außer der HEAT-Anzeige nichts anderes auf dem Board. |
+| A-03 | TX und RX werden über einen GPIO freigegeben (Hardware-Default: gesperrt). Bei Reset, Boot, Deep-Sleep, fehlendem `AUTOTERM_12V` und vor Softwarefreigabe ist `CTRL_TX_TO_HEATER` hochohmig; keine Rückspeisung in die Heizung oder aus ihr. |
+| A-04 | Fehlt `AUTOTERM_12V`, arbeitet das restliche Board normal. |
 | A-05 | TX/RX mit Serienwiderständen und niederkapazitivem ESD-Schutz; UART-Timing darf nicht beeinträchtigt werden. |
 
 ## A8. 1-Wire / DS18B20
@@ -179,9 +180,9 @@ Das Board schaltet **keine** Glühkerze, Pumpe, Gebläse oder andere Heizungslei
 | ID | Anforderung |
 |---|---|
 | G-01 | Fünf rote LEDs mit Silkscreen-Beschriftung und Verbindungslinien:<br>`12V ●─┐`<br>`      ├─● 3V3 ─● RUN ─● HEAT`<br>`USB ●─┘` |
-| G-02 | 12V = geschützter 12-V-Pfad vor der Zusammenführung; USB = geschütztes VBUS vor der Zusammenführung; 3V3 = `3V3_CORE`; RUN = GPIO, den die Firmware nach erfolgreicher Initialisierung setzt; HEAT = `AUTOTERM_5V` vorhanden. |
+| G-02 | 12V = geschützter 12-V-Pfad vor der Zusammenführung; USB = geschütztes VBUS vor der Zusammenführung; 3V3 = `3V3_CORE`; RUN = GPIO, den die Firmware nach erfolgreicher Initialisierung setzt; HEAT = `AUTOTERM_12V` vorhanden. |
 | G-03 | Die fünf LEDs leuchten nur bei gedrücktem DIAG-Taster (lokal, NO) oder überbrückten Testpads DIAG/GND. DIAG weckt den ESP32 nicht und verändert keinen Zustand. 12V/USB/3V3/HEAT funktionieren ohne GPIO. |
-| G-04 | Keine Rückspeisung zwischen 12 V, USB-VBUS, `3V3_CORE` und `AUTOTERM_5V` über die Anzeige – weder gedrückt noch ungedrückt. |
+| G-04 | Keine Rückspeisung zwischen 12 V, USB-VBUS, `3V3_CORE` und `AUTOTERM_12V` über die Anzeige – weder gedrückt noch ungedrückt. |
 | G-05 | 0,5–1 mA je LED über alle Quelltoleranzen, BOM-seitig anpassbar. Ruhestrom der Anzeige ohne DIAG ≤ 5 µA je Versorgungszweig. |
 | G-06 | **Zwei rote Status-LEDs werden bestückt**, je über einen eigenen GPIO steuerbar, eigene Strombegrenzung, Hardware-Default aus. Sichtbar bei geöffnetem Gehäuse genügt. |
 
@@ -260,7 +261,7 @@ Ohne Firmware sowie in Reset, Boot und Deep-Sleep – durch Hardware erzeugt, ni
 
 ## A16. Testpunkte
 
-Beschriftete Pads, im geöffneten Gerät zugänglich: `BATT_12V_IN`, geschützter 12-V-Pfad, `VIN_SYS`, `3V3_CORE`, `3V3_SENSOR_SW`, GND (inkl. Oszilloskop-GND-Pad); `CHIP_PU`, GPIO0, U0TXD, U0RXD; AUTOTERM TX/RX beidseitig, OE, `AUTOTERM_5V`; `1WIRE_DQ`; SDA, SCL, `RTC_INT_N`; Ring-LED-PWM; DIAG und RUN. USB D+/D− nur stubfrei.
+Beschriftete Pads, im geöffneten Gerät zugänglich: `BATT_12V_IN`, geschützter 12-V-Pfad, `VIN_SYS`, `3V3_CORE`, `3V3_SENSOR_SW`, GND (inkl. Oszilloskop-GND-Pad); `CHIP_PU`, GPIO0, U0TXD, U0RXD; AUTOTERM TX/RX beidseitig, OE, `AUTOTERM_12V`; `1WIRE_DQ`; SDA, SCL, `RTC_INT_N`; Ring-LED-PWM; DIAG und RUN. USB D+/D− nur stubfrei.
 
 ## A17. Abnahmetests (5 Prototypen)
 
@@ -275,7 +276,7 @@ Vor Bestellung: ERC/DRC ohne ungeklärte Fehler, Netzlistenprüfung nach N-05. A
 7. Standby < 0,5 mA bei 12 V.
 8. Wiederholtes Wake aus Deep-Sleep per Taster und per RTC-Alarm.
 9. Defaultzustände (A13) bei Power-up, Reset, Deep-Sleep; Oszilloskop auf allen Enables, TX und LED-Ausgängen.
-10. UART mit realer Heizung; ohne `AUTOTERM_5V` keine Rückspeisung, TX hochohmig.
+10. UART mit realer Heizung; ohne `AUTOTERM_12V` keine Rückspeisung, TX hochohmig.
 11. Drei DS18B20 am realen 2–5-m-Kabelbaum; Kurzschluss am Sensorstecker ohne Einbruch von 3V3_CORE.
 12. Ring-LED Dimmbereich und Maximalstrom bei 12 V und USB.
 13. RTC über I2C, Umschalten auf Knopfzelle, Backupstrom.
@@ -313,7 +314,7 @@ J1 12V ─ TVS (bidir.) ─ Schottky 60 V ─ Ferrit/C ────────�
 USB-C VBUS ─ ESD ─ eFuse mit Rückstromsperre ─────────────┘     (Rd 5,1 kΩ an CC1/CC2)        ├─ RTC + I2C-Pull-ups
                                                                                               ├─ Lastschalter ─ 3V3_SENSOR_SW ─ J3
 VIN_SYS ─ Konstantstromregler ─ J4 Ring-LED                                                   └─ Supervisor ─ EN
-J2 AUTOTERM_5V ─ R/C/ESD ─ VCCB Pegelwandler ─ J2 TX/RX
+J2 AUTOTERM_12V ─ TVS/R/Diode ─ LDO 5 V ─ VCCB Pegelwandler ─ J2 TX/RX
 3V3_CORE / Knopfzelle ─ Dioden-ODER ─ RTC
 ```
 
@@ -338,7 +339,7 @@ Lagerbestand am 2026-10-12 laut jlcpcb.com/parts (5 Prototypen benötigen je Tei
 | Reset | `TPS3808G33DBVR` (Open-Drain, ≈ 20 ms) + 10 kΩ/1 µF an EN | C51886189 | 3 407 | Übernommen (Nicht-Automotive-Variante, gleiche Funktion). |
 | Sensor-Lastschalter | `TPS22945DCKR` (Strombegrenzung 100 mA) | C47507 | 9 908 | Übernommen. |
 | AUTOTERM-Pegelwandler | `TXU0202QDCURQ1` (fest gerichtet, OE, Ioff) | C7372013 | 1 028 | Übernommen. |
-| `AUTOTERM_5V`-Versorgung | 100 Ω + 1 µF + ESD statt Lastschalter | Basic | – | **Vereinfacht.** VCCB braucht nur µA; Spannung am Gerät gemessen. |
+| `AUTOTERM_12V`-Versorgung | SMBJ18CA + 100 Ω + 1N4148WS + TPS7B6950QDBVRQ1 (LDO 5 V) | C78413 / C2128 / C132202 | – | **Geändert 16.10.2026** (Pin 1 führt 12 V). VCCB braucht nur µA; LDO Iq 15 µA. |
 | ESD AUTOTERM | `PESD5V2S2UT,215` | C18441 | 150 578 | Übernommen; gemeinsame Anode an Pin 3. |
 | ESD 1-Wire/Taster | `PESD3V3S2UT,215` | C84276 | 55 431 | Übernommen; gemeinsame Anode an Pin 3. |
 | RTC | `RV-8263-C8-32.768KHZ-20PPM-TA-QC` (190 nA, Alarm, Open-Drain-INT, I2C) | C24955831 | 460 | **Geändert.** `RV-3028-C7` ist bei JLCPCB nicht lieferbar (≈ 76 Tage Vorbestellung). RV-8263 hat keine eingebaute Backup-Umschaltung → Versorgung über Dioden-ODER (2 × `BAS116`) aus 3V3_CORE und Knopfzelle. ±20 ppm genügt, da die Zeit per WLAN/NTP synchronisiert wird. Bevorzugt, falls beschaffbar: `RV-3028-C7` (C3019759). |

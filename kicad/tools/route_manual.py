@@ -266,6 +266,24 @@ T('VBUS_PROT', B, [(163.6, 140.0), (163.6, 132.1), (163.0, 131.5), (124.1, 131.5
 V('VBUS_PROT', 113.2, 110.4); T('VBUS_PROT', F, [(113.2, 110.4), (113.2, 109.4)], 0.25)                           # → R27.1
 
 
+# =============================================================================================
+# I) AUTOTERM-LDO U10 TPS7B6950-Q1 (12 V -> 5 V für VCCB, V-03). TI 11.1: CIN und CO dicht am Bauteil, kurze
+#    Masseverbindung. U10 90° bei (123,45/123,0): IN (122,5/124,14), NC, GND (124,4/124,14) unten; OUT (122,5/121,86),
+#    GND (124,4/121,86) oben. GND beider Pins → C27.2 und C20.2, ein Via zur Ebene neben Pin 3 (für ein Ebenen-Via an
+#    den Pins selbst ist zwischen C11-Vias und Testpunkten kein Platz). D22-Anode → R15 und OUT → C22/U7.7 routet der
+#    Labyrinth-Router.
+# =============================================================================================
+A5 = '/AUTOTERM und 1-Wire/AUTOTERM_5V_F'
+T(A5, F, [(122.5, 121.86), (122.5, 119.85)], 0.3)                                              # OUT → C27.1
+T('GND', F, [(124.4, 119.85), (124.4, 125.3), (125.3, 125.3)], 0.4); V('GND', 125.3, 125.3)       # C27.2, Pin 4, Pin 3, Via
+T('GND', F, [(124.4, 125.3), (123.75, 125.95), (123.225, 125.95)], 0.4)                        # → C20.2
+T('Net-(D22-K)', F, [(121.15, 127.8), (121.15, 126.45), (121.675, 125.95), (122.5, 125.1), (122.5, 124.14)], 0.3)  # D22.K → C20.1 → IN
+# D7 SMBJ18CA an J2 (Y-06, wie D1 an J1): Pulsstrom bis ≈ 35 A (V-03) über kurze, breite Bahnen J2.1 → D7.1 und
+# D7.2 → J2.2 (GND-Pin des Steckers), zusätzlich Ebenen-Via an D7.2 (route_planevias.py)
+T('AUTOTERM_12V', F, [(129.0, 139.07), (129.0, 137.4), (130.2, 136.2)], 0.8)
+T('GND', F, [(126.45, 135.11), (126.5, 139.07)], 0.8)
+
+
 def main(path):
     b = pcbnew.LoadBoard(path); fm = pcbnew.FromMM
     P = lambda x, y: pcbnew.VECTOR2I(fm(x), fm(y))

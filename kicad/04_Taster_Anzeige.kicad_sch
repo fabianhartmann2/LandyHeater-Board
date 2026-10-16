@@ -3458,7 +3458,7 @@
 			)
 		)
 	)
-	(global_label "AUTOTERM_5V"
+	(global_label "AUTOTERM_12V"
 		(shape input)
 		(at 78.74 139.7 180)
 		(fields_autoplaced yes)
@@ -8539,7 +8539,7 @@
 				)
 			)
 		)
-		(property "Value" "3.3k"
+		(property "Value" "10k"
 			(at 88.9 137.16 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8593,7 +8593,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22978"
+		(property "LCSC" "C25804"
 			(at 88.9 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -8604,7 +8604,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF3301T5E"
+		(property "MPN" "0603WAF1002T5E"
 			(at 88.9 139.7 0)
 			(hide yes)
 			(show_name no)

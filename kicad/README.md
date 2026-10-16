@@ -9,7 +9,10 @@ Neuaufbau nach [Anforderungsdokument v2.0](../docs/Anforderungsdokument_Neuentwi
 | 0 – Projekt, Lagen, Regeln, Bibliotheken | freigegeben (2026-10-12) |
 | 1 – Bauteilauswahl, Symbole, Footprints | freigegeben (2026-10-12) – [Bauteilliste](Bauteilliste.md) |
 | 2 – Schaltplan | freigegeben (2026-10-13) – [Review](Phase2_Schaltplanreview.md), [Entwurf](Schaltungsentwurf.md) |
-| 3 – Platzierung (Meilenstein nach [Layout-Anleitung](../docs/PCB_Layout_Engineering_Instructions.md)) | Schritt 1–2 freigegeben: [Analyse und Floorplan](Platzierung_1_Analyse_Floorplan.md) · Schritt 3–5 freigegeben (2026-10-14): [Platzierungsbericht](Platzierung_2_Bericht.md) · Schritt 6 Routing in Arbeit · [Transientennachweis V-01](Phase3_Platzierung.md#6-transientennachweis-v-01-p-03) |
+| 3 – Platzierung (Meilenstein nach [Layout-Anleitung](../docs/PCB_Layout_Engineering_Instructions.md)) | Schritt 1–2 freigegeben: [Analyse und Floorplan](Platzierung_1_Analyse_Floorplan.md) · Schritt 3–5 freigegeben (2026-10-14): [Platzierungsbericht](Platzierung_2_Bericht.md) · [Transientennachweis V-01](Phase3_Platzierung.md#6-transientennachweis-v-01-p-03) |
+| 4 – Routing | freigegeben (2026-10-15, Tag `routing-approved`) – [Routingbericht](Routing_Bericht.md) |
+| 5 – Fertigungsdaten JLCPCB | in Prüfung – [Phase5_Fertigung.md](Phase5_Fertigung.md) |
+| Änderung AUTOTERM 12 V (2026-10-16) | J2 Pin 1 = 12 V: TVS, Sperrdiode, LDO 5 V für VCCB; SPICE V-03 – [Aenderung_AUTOTERM_12V.md](Aenderung_AUTOTERM_12V.md) · zur Freigabe |
 
 ## Struktur
 

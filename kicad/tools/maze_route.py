@@ -19,13 +19,13 @@ G = 0.1                       # Rastermaß mm
 X0, Y0, NX, NY = 100.0, 100.0, 800, 500
 CLR, HOLE_CLR, VIA_R, EDGE = 0.2, 0.25, 0.3, 0.5
 VIA_COST, TURN_COST = 12.0, 0.6
-EXTERN = ('AUTOTERM_5V', 'CTRL_', '1WIRE_DQ_C', '3V3_SENSOR_SW', 'BUTTON_N_C')
+EXTERN = ('AUTOTERM_12V', '/CTRL_', '1WIRE_DQ_C', '3V3_SENSOR_SW', 'BUTTON_N_C')
 DIRS = [(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
 mm = pcbnew.ToMM
 
 
 def width_for(net):
-    return 0.3 if any(net.endswith(p) for p in EXTERN) else 0.2
+    return 0.3 if any(net.endswith(p) or (p.endswith('_') and p in net) for p in EXTERN) else 0.2
 
 
 class Grid:

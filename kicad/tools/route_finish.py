@@ -79,9 +79,23 @@ T(EN, B, [(155.17, 119.09), (152.84, 121.42)])                                  
 D(DK, 102.3, 113.8); D(DK, 102.9, 114.0)
 T(DK, F, [(103.08, 113.8), (103.08, 114.18)])
 
+# AUTOTERM 12 V (16.10.2026): R17 1,2 mm höher -> B2-Anschluss neu; C22 0,3 mm höher -> VCCB-Anschluss C22.1 → U7.7
+# gerade auf y 128,55 zwischen OE (Pin 6) und B1Y (Pin 8)
+T('Net-(U7-B2)', F, [(130.2, 129.2), (130.2, 131.5), (130.8, 132.1), (131.0, 132.1)], 0.2)
+T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', F, [(127.2, 128.55), (125.0, 128.55)], 0.2)
+
+# Kanal links von U7 (zwischen C22 und den Pins 5–8): TX (Pin 5) und OE (Pin 6) von Hand, damit beide Platz finden –
+# TX über Via (126,45/127,0) unter R18 hindurch, OE senkrecht auf x 125,75 von R18.1 zu Pin 6
+T('AUTOTERM_TX_3V3', F, [(126.30, 121.30), (125.20, 122.40)], 0.2); V('AUTOTERM_TX_3V3', 125.20, 122.40)
+T('AUTOTERM_TX_3V3', B, [(125.20, 122.40), (124.60, 123.00), (124.60, 125.60), (126.00, 127.00), (126.45, 127.00)], 0.2)
+V('AUTOTERM_TX_3V3', 126.45, 127.00); T('AUTOTERM_TX_3V3', F, [(126.45, 127.00), (127.00, 127.55), (127.20, 127.55)], 0.2)
+T('AUTOTERM_OE', F, [(126.575, 126.0), (125.75, 126.0), (125.75, 127.8), (126.0, 128.05), (127.2, 128.05)], 0.2)
+
+# TX_3V3 vom Freerouting-Stich am Modul (147,79/117,88) auf L4 parallel zu RX (y 118,3, 0,4 mm Raster) nach TP19
+T('AUTOTERM_TX_3V3', B, [(147.79, 117.88), (147.77, 117.9), (127.5, 117.9), (126.9, 118.5), (126.9, 119.5)], 0.2)
+V('AUTOTERM_TX_3V3', 126.9, 119.5); T('AUTOTERM_TX_3V3', F, [(126.9, 119.5), (126.9, 120.0)], 0.2)
+
 # >>> maze_route.py (generiert, nicht von Hand ändern)
-# kein Weg: /AUTOTERM und 1-Wire/AUTOTERM_5V_F (370 Schritte)
-# kein Weg: /AUTOTERM und 1-Wire/AUTOTERM_5V_F (2500001 Schritte)
 # kein Weg: AUTOTERM_OE (2500001 Schritte)
 # AUTOTERM_OE: 199 Zellen, 3 Vias
 T('AUTOTERM_OE', F, [(131.7, 120.4), (134.1, 120.4)], 0.2)
@@ -91,12 +105,6 @@ T('AUTOTERM_OE', B, [(148.2, 120.4), (150.9, 117.7), (151.2, 117.7)], 0.2)
 V('AUTOTERM_OE', 134.1, 120.4)
 V('AUTOTERM_OE', 142.2, 120.4)
 V('AUTOTERM_OE', 148.2, 120.4)
-# /AUTOTERM und 1-Wire/CTRL_TX: 77 Zellen, 2 Vias
-T('/AUTOTERM und 1-Wire/CTRL_TX', F, [(128.4, 124.0), (129.0, 124.6), (129.0, 126.2), (128.3, 126.9), (128.0, 126.9)], 0.2)
-T('/AUTOTERM und 1-Wire/CTRL_TX', B, [(128.0, 126.9), (126.2, 128.7), (126.2, 130.6)], 0.2)
-T('/AUTOTERM und 1-Wire/CTRL_TX', F, [(126.2, 130.6), (126.2, 131.1)], 0.2)
-V('/AUTOTERM und 1-Wire/CTRL_TX', 128.0, 126.9)
-V('/AUTOTERM und 1-Wire/CTRL_TX', 126.2, 130.6)
 # SENSOR_EN: 81 Zellen, 2 Vias
 T('SENSOR_EN', F, [(163.5, 122.1), (163.5, 123.0)], 0.2)
 T('SENSOR_EN', B, [(163.5, 123.0), (161.0, 125.5), (161.0, 126.1), (157.2, 129.9)], 0.2)
@@ -122,8 +130,6 @@ T('/ESP32 und RTC/I2C_SCL', B, [(139.1, 121.0), (137.0, 121.0)], 0.2)
 T('/ESP32 und RTC/I2C_SCL', F, [(137.0, 121.0), (137.2, 120.8), (137.2, 116.3), (138.0, 115.5), (138.3, 115.5)], 0.2)
 V('/ESP32 und RTC/I2C_SCL', 139.1, 121.0)
 V('/ESP32 und RTC/I2C_SCL', 137.0, 121.0)
-# Net-(U7-B2): 37 Zellen, 0 Vias
-T('Net-(U7-B2)', F, [(130.2, 129.2), (130.2, 132.4), (130.6, 132.8)], 0.2)
 # BUTTON_N: 18 Zellen, 0 Vias
 T('BUTTON_N', F, [(146.4, 129.8), (146.5, 129.7), (146.5, 128.1)], 0.2)
 # 1WIRE_DQ: 115 Zellen, 1 Vias
@@ -132,20 +138,66 @@ T('1WIRE_DQ', B, [(151.6, 130.1), (154.9, 130.1), (162.1, 122.9), (162.4, 122.9)
 V('1WIRE_DQ', 151.6, 130.1)
 # /ESP32 und RTC/VBAT: 63 Zellen, 0 Vias
 T('/ESP32 und RTC/VBAT', F, [(135.0, 115.2), (135.9, 115.2), (141.2, 109.9)], 0.2)
-# /AUTOTERM und 1-Wire/AUTOTERM_5V_F: 26 Zellen, 0 Vias
-T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', F, [(126.60, 128.55), (125.55, 128.55), (125.35, 128.75)], 0.2)
-# /AUTOTERM und 1-Wire/AUTOTERM_5V_F: 201 Zellen, 2 Vias
-T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', F, [(129.35, 132.95), (129.55, 132.75), (129.55, 132.55)], 0.2)
-T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', B, [(129.55, 132.55), (124.25, 132.55), (123.70, 132.00)], 0.2)
-T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', F, [(123.70, 132.00), (123.70, 131.25), (126.40, 128.55), (126.60, 128.55)], 0.2)
-V('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', 129.55, 132.55)
-V('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', 123.70, 132.00)
-# AUTOTERM_OE: 49 Zellen, 2 Vias
-T('AUTOTERM_OE', F, [(126.90, 125.95), (126.90, 126.40)], 0.2)
-T('AUTOTERM_OE', B, [(126.90, 126.40), (126.90, 126.85), (126.05, 127.70)], 0.2)
-T('AUTOTERM_OE', F, [(126.05, 127.70), (126.40, 128.05), (126.60, 128.05)], 0.2)
-V('AUTOTERM_OE', 126.90, 126.40)
-V('AUTOTERM_OE', 126.05, 127.70)
+# AUTOTERM_12V: 112 Zellen, 0 Vias
+T('AUTOTERM_12V', F, [(126.70, 111.50), (127.60, 112.40), (127.60, 121.70), (126.70, 122.60)], 0.3)
+# /AUTOTERM und 1-Wire/CTRL_TX: 42 Zellen, 0 Vias
+T('/AUTOTERM und 1-Wire/CTRL_TX', F, [(123.50, 133.90), (123.50, 138.00)], 0.3)
+# /AUTOTERM und 1-Wire/CTRL_TX: 19 Zellen, 0 Vias
+T('/AUTOTERM und 1-Wire/CTRL_TX', F, [(125.40, 130.80), (124.00, 132.20), (124.00, 132.60)], 0.3)
+# /AUTOTERM und 1-Wire/CTRL_TX: 90 Zellen, 2 Vias
+T('/AUTOTERM und 1-Wire/CTRL_TX', F, [(126.20, 130.40), (127.70, 130.40)], 0.3)
+T('/AUTOTERM und 1-Wire/CTRL_TX', B, [(127.70, 130.40), (128.50, 130.40), (129.30, 129.60), (129.30, 124.50)], 0.3)
+T('/AUTOTERM und 1-Wire/CTRL_TX', F, [(129.30, 124.50), (129.30, 124.00)], 0.3)
+V('/AUTOTERM und 1-Wire/CTRL_TX', 127.70, 130.40)
+V('/AUTOTERM und 1-Wire/CTRL_TX', 129.30, 124.50)
+# /AUTOTERM und 1-Wire/CTRL_RX: 42 Zellen, 0 Vias
+T('/AUTOTERM und 1-Wire/CTRL_RX', F, [(121.60, 133.90), (121.40, 134.10), (121.40, 138.00)], 0.3)
+# /AUTOTERM und 1-Wire/CTRL_RX: 116 Zellen, 2 Vias
+T('/AUTOTERM und 1-Wire/CTRL_RX', F, [(122.10, 132.60), (122.50, 132.20)], 0.3)
+T('/AUTOTERM und 1-Wire/CTRL_RX', B, [(122.50, 132.20), (132.00, 132.20)], 0.3)
+T('/AUTOTERM und 1-Wire/CTRL_RX', F, [(132.00, 132.20), (132.00, 131.40), (131.40, 130.80)], 0.3)
+V('/AUTOTERM und 1-Wire/CTRL_RX', 122.50, 132.20)
+V('/AUTOTERM und 1-Wire/CTRL_RX', 132.00, 132.20)
+# /AUTOTERM und 1-Wire/CTRL_RX: 62 Zellen, 0 Vias
+T('/AUTOTERM und 1-Wire/CTRL_RX', F, [(131.00, 130.10), (131.00, 127.20), (130.80, 127.00), (130.80, 125.10), (131.90, 124.00)], 0.3)
+# AUTOTERM_RX_3V3: 62 Zellen, 0 Vias
+T('AUTOTERM_RX_3V3', F, [(129.50, 121.30), (130.40, 122.20), (130.40, 124.70), (130.30, 124.80), (130.30, 127.40)], 0.2)
+# AUTOTERM_RX_3V3: 181 Zellen, 1 Vias
+T('AUTOTERM_RX_3V3', B, [(147.90, 118.30), (132.10, 118.30), (130.40, 120.00)], 0.2)
+T('AUTOTERM_RX_3V3', F, [(130.40, 120.00), (130.00, 120.40)], 0.2)
+V('AUTOTERM_RX_3V3', 130.40, 120.00)
+# Net-(U7-B1Y): 95 Zellen, 2 Vias
+T('Net-(U7-B1Y)', F, [(125.40, 132.50), (125.00, 132.90)], 0.2)
+T('Net-(U7-B1Y)', B, [(125.00, 132.90), (122.10, 132.90), (121.80, 132.60), (121.80, 131.80)], 0.2)
+T('Net-(U7-B1Y)', F, [(121.80, 131.80), (123.90, 129.70), (126.10, 129.70), (126.60, 129.20)], 0.2)
+V('Net-(U7-B1Y)', 125.00, 132.90)
+V('Net-(U7-B1Y)', 121.80, 131.80)
+# /AUTOTERM und 1-Wire/AUTOTERM_5V_F: 63 Zellen, 2 Vias
+T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', F, [(122.80, 122.50), (123.10, 122.80)], 0.2)
+T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', B, [(123.10, 122.80), (123.10, 126.40), (123.90, 127.20)], 0.2)
+T('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', F, [(123.90, 127.20), (123.90, 127.90), (124.50, 128.50)], 0.2)
+V('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', 123.10, 122.80)
+V('/AUTOTERM und 1-Wire/AUTOTERM_5V_F', 123.90, 127.20)
+# AUTOTERM_OE: 71 Zellen, 2 Vias
+T('AUTOTERM_OE', F, [(131.40, 120.80), (130.70, 121.50)], 0.2)
+T('AUTOTERM_OE', B, [(130.70, 121.50), (128.70, 121.50), (126.10, 124.10), (126.10, 125.10)], 0.2)
+T('AUTOTERM_OE', F, [(126.10, 125.10), (126.10, 125.50), (126.20, 125.60)], 0.2)
+V('AUTOTERM_OE', 130.70, 121.50)
+V('AUTOTERM_OE', 126.10, 125.10)
+# Net-(D22-A): 66 Zellen, 2 Vias
+T('Net-(D22-A)', F, [(123.00, 127.90), (122.60, 128.30)], 0.2)
+T('Net-(D22-A)', B, [(122.60, 128.30), (126.70, 128.30), (128.10, 129.70)], 0.2)
+T('Net-(D22-A)', F, [(128.10, 129.70), (128.50, 130.10)], 0.2)
+V('Net-(D22-A)', 122.60, 128.30)
+V('Net-(D22-A)', 128.10, 129.70)
+# AUTOTERM_12V: 166 Zellen, 2 Vias
+T('AUTOTERM_12V', F, [(127.20, 123.50), (128.00, 123.50)], 0.3)
+T('AUTOTERM_12V', B, [(128.00, 123.50), (129.30, 123.50), (130.00, 124.20), (130.00, 128.40), (132.40, 130.80)], 0.3)
+T('AUTOTERM_12V', F, [(132.40, 130.80), (133.70, 132.10), (133.70, 133.30), (133.30, 133.70), (130.80, 133.70), (130.80, 134.10)], 0.3)   # Ende auf D7.1 statt spitz an R15.2
+V('AUTOTERM_12V', 128.00, 123.50)
+V('AUTOTERM_12V', 132.40, 130.80)
+# AUTOTERM_12V: 16 Zellen, 0 Vias
+T('AUTOTERM_12V', F, [(129.30, 132.50), (129.30, 133.80), (129.50, 134.00)], 0.3)
 # <<< maze_route.py
 
 

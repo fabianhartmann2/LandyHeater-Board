@@ -31,7 +31,9 @@ LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Ma
 #   SOT-23 (BAS116, PESD, 2N7002K): Tabelle −90° → Körper quer zu den Pads; richtig 180°
 #   SOT-23-6: U5 (TPS3808, C51886189) mit −90° richtig; U9 (BCR421, C154739) braucht 180°
 #   SOT-353 (U8), VSSOP-8 (U7), Texas DRT-3 (U1): je −90°;  CP_Elec (C1): 0° (Tabelle 180° → Plus vertauscht)
-ROT = [(r'^SOT-23$', 180), (r'^SOT-23-6', -90), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
+#   SOT-23-5 (U10, neu 16.10.2026): −90° wie SOT-23-6 (gleiche Pin-1-Lage) – in der nächsten Vorschau zu bestätigen;
+#   D_SMB (D1, D7) und SOD-323/SOD-523: ohne Korrektur (in der Vorschau vom 15.10.2026 unauffällig bzw. wie SOD-523)
+ROT = [(r'^SOT-23$', 180), (r'^SOT-23-5', -90), (r'^SOT-23-6', -90), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
        (r'^SOT-223', 180), (r'^SC-74-6', 180)]
 ROT_REF = {'U9': 180}   # bauteilspezifisch (anderer JLCPCB-Footprint als U5 bei gleichem KiCad-Footprint)
 

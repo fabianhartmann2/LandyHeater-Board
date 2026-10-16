@@ -101,10 +101,17 @@ P.update({
     'C5': (165.6, 140.0, 0),         # eFuse OUT
     'D4': (165.0, 143.6, 0),         # ODER-Diode VBUS_PROT -> VIN_SYS
     # AUTOTERM
-    'D7': (129.0, 135.4, 90),        # AUTOTERM_5V-ESD an J2.1
+    # D7 SMBJ18CA (AUTOTERM 12 V, V-03): quer direkt über J2, Pad 1 (AUTOTERM_12V) über J2.1, Pad 2 GND über J2.2
+    'D7': (128.6, 135.11, 180),
     'D8': (122.8, 134.2, 270),       # CTRL-ESD: RX links, TX rechts (wie J2), GND unten
     'C21': (132.3, 128.0, 90),       # VCCA
-    'C22': (124.9, 128.4, 90), 'C20': (123.0, 128.4, 90),     # VCCB 100 nF + 1 µF
+    'C22': (124.9, 128.1, 90),       # VCCB 100 nF (0,3 mm höher: Platz für R16)
+    # U10 TPS7B6950 (12 V -> 5 V für VCCB) in der Lücke zwischen C11 (mit seinen Vias bei x 121), FID3 und den
+    # AUTOTERM-Testpunkten; 90°: IN unten links, OUT oben links, GND rechts. TI 11.1: CIN/CO dicht am Bauteil, gleiche Seite.
+    'U10': (123.45, 123.0, 90),
+    'C27': (123.35, 119.85, 0),       # CO 10 µF über OUT/GND (Pad 1 OUT links, Pad 2 GND rechts)
+    'C20': (122.45, 125.95, 0),       # CIN 1 µF unter IN (Pad 1 IN links, Pad 2 GND rechts)
+    'D22': (122.2, 127.8, 0),        # Sperrdiode: Kathode (Pad 1) links zu C20/IN, Anode rechts zu R15
     # 1-Wire
     'D9': (155.75, 135.0, 90),       # Pins unten zu J3.2/J3.1, GND oben
     'C23': (158.6, 128.0, 90), 'C24': (153.9, 128.0, 90),     # VIN / VOUT
@@ -132,7 +139,10 @@ P.update({
     'R14': (144.5, 118.2, 0),
     'R12': (149.1, 114.4, 0), 'R13': (149.1, 116.2, 0),
     # AUTOTERM
-    'R15': (128.9, 132.5, 90), 'R16': (125.8, 132.3, 90), 'R17': (131.0, 132.3, 90), 'R18': (127.4, 125.5, 0),
+    # R15/R16/R17 1,2 mm höher als vorher: Platz für D7 (SMB) zwischen den Widerständen und J2;
+    # R15 270°: Pad 1 (zu D22) oben in der 3V3-, Pad 2 (AUTOTERM_12V) unten in der VIN-Hälfte von L3 (Y-03), kurz zu D7;
+    # R18 0,5 mm tiefer: Platz für die TP16-Beschriftung (links von TP16 steht seit 16.10.2026 U10)
+    'R15': (128.9, 131.28, 270), 'R16': (125.8, 131.28, 90), 'R17': (131.0, 131.28, 90), 'R18': (127.4, 126.0, 0),
     # 1-Wire
     'R19': (157.0, 131.0, 0), 'R21': (152.6, 131.0, 0), 'R20': (152.4, 132.8, 0),
     # Taster/Ring-LED
@@ -148,8 +158,8 @@ P.update({
     'TP3': (104.4, 123.0, 0), 'TP7': (107.4, 123.0, 0), 'TP4': (110.4, 123.0, 0),  # Buck: VIN_SYS, GND, 3V3
     # TP24 (DIAG_K) direkt unter TP25 (GND): mit Pinzette überbrückbar (G-03)
     'TP24': (101.9, 120.3, 0), 'TP25': (102.0, 117.6, 0), 'TP28': (112.4, 111.9, 0),   # Diagnose: DIAG_K, GND, RUN
-    'TP19': (125.4, 120.6, 0), 'TP20': (128.2, 120.6, 0), 'TP21': (131.0, 120.6, 0),   # AUTOTERM 3,3 V
-    'TP16': (125.4, 123.3, 0), 'TP17': (128.2, 123.3, 0), 'TP18': (131.0, 123.3, 0),   # AUTOTERM 5 V
+    'TP19': (126.5, 120.6, 0), 'TP20': (129.3, 120.6, 0), 'TP21': (132.1, 120.6, 0),   # AUTOTERM 3,3 V
+    'TP16': (126.5, 123.3, 0), 'TP17': (129.3, 123.3, 0), 'TP18': (132.1, 123.3, 0),   # AUTOTERM 12 V; beide Reihen +1,1 mm für U10
     'TP14': (135.0, 122.0, 0), 'TP12': (137.8, 122.0, 0), 'TP13': (140.6, 122.0, 0),   # MCU-Reihe
     'TP8': (143.4, 122.0, 0), 'TP26': (146.2, 122.0, 0),
     'TP27': (138.8, 127.6, 0),                                                     # Ring-LED-PWM

@@ -108,7 +108,7 @@ Ergebnis: alle Flächenpads angebunden (59 Vias, Rest über Handrouting).
 | Y-03: L4-Bahnen kreuzen die L3-Teilung | keine, außer den freigestellten Diagnose-Zuleitungen 12V_PROT/VBUS_PROT (statisch, ~1 mA) |
 | Vias unter der Knopfzelle | nur GND |
 | Vias unter dem Modulkörper | keine (außer den Wärmevias des Footprints) |
-| spitze Winkel < 90° | 6 – kurze, überlappende Stichenden (RTC_INT, BUTTON_N, 1WIRE_DQ, AUTOTERM_5V_F), kosmetisch |
+| spitze Winkel < 90° | 6 – kurze, überlappende Stichenden (RTC_INT, BUTTON_N, 1WIRE_DQ, ein GND-Stich bei 164,9/131,3), kosmetisch (Stand 16.10.2026) |
 
 **DRC (KiCad 10, alle Schweregrade, mit Schaltplanabgleich): 0 Verletzungen, 0 offene Verbindungen.**
 Nach Festlegung von F1 (R-07) auch ohne Footprint-Hinweis. Bericht: [doc/DRC_Routing.rpt](doc/DRC_Routing.rpt).
@@ -174,9 +174,24 @@ Gegenprobe (Kopie mit absichtlich eingebautem Fehler): eine Bahn zwischen R9.2 (
 Netznamen D− versehen – und eine entfernte BOOT_N-Bahn werden als Kurzschluss USB_DN_C + USB_DP_C und als Unterbrechung
 BOOT_N gemeldet.
 
+## 6.10 Änderung AUTOTERM 12 V (16.10.2026)
+
+J2 Pin 1 führt 12 V. Neu sind U10 (LDO 5 V), C27, D22; D7 ist jetzt SMBJ18CA (SMB).
+
+- **Platzierung:** R15, R16, R17 1,2 mm höher, R15 gedreht; Testpunktreihen TP16–TP21 +1,1 mm; C22 und R18 leicht
+  verschoben.
+- **Routing:** U10-Block und D7-Pulspfad von Hand, Rest Labyrinth-Router.
+- **Prüfungen:** DRC 0/0 mit Schaltplanabgleich 0, Kupferprüfung OK, Y-03 ohne neue Ausnahme.
+
+Details, SPICE-Nachweis V-03 und Bilder: [Aenderung_AUTOTERM_12V.md](Aenderung_AUTOTERM_12V.md).
+
+Kennzahlen danach: L1 684 mm, L4 453 mm, 315 Vias (144 Heftvias, 63 Handrouting, 55 Flächenanbindung, 35 Nacharbeit,
+18 Freerouting).
+
 ## Reproduktion
 
 ```
+python3 tools/sync_from_schematic.py LandyHeater.kicad_pcb   # nur nach Schaltplanänderungen (z. B. AUTOTERM 12 V)
 python3 tools/place_v2.py        LandyHeater.kicad_pcb
 python3 tools/route_manual.py    LandyHeater.kicad_pcb
 python3 tools/route_planevias.py LandyHeater.kicad_pcb
@@ -202,6 +217,7 @@ Alle übrigen Schritte erzeugen ihre Gruppen bei jedem Lauf identisch neu.
 | R-05 | 6 spitze Winkel an kurzen Stichenden | kosmetisch, optional in KiCad nacharbeiten |
 | R-06 | 3D-Modelle fehlen für U4 (ESP32-S3-WROOM-1U), J1–J4 (Nano-Fit, KiCad 10 liefert keine), U2, U3, U6, L1, BT1 (eigene Footprints); Testpunkte haben keinen Körper | nur Darstellung/Höhenprüfung, keine Auswirkung auf die Fertigung – Phase 5 |
 | R-07 | F1 (PTC) | erledigt: BORN SMD0805-005/60N, LCSC C22366098, 0805 (Footprint passt); Symbol als `LandyHeater:Polyfuse_0805` mit passendem Footprint-Filter → ERC 0, DRC inkl. Schaltplanabgleich 0 |
+| R-08 | Änderung AUTOTERM 12 V nach der Routing-Freigabe (Abschnitt 6.10): Platzierung im Bereich J2/U7 angepasst, betroffene Verbindungen neu verlegt | zur Freigabe durch den Auftraggeber |
 
 ## Nächster Schritt
 

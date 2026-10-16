@@ -44,7 +44,7 @@ FIXED_TP = {'TP10', 'TP15'}   # Beschriftung steht in LABELS
 TP_NAMES = {
     'TP1': 'BAT', 'TP2': '12VP', 'TP3': 'VIN', 'TP4': '3V3', 'TP5': 'VBUS', 'TP6': 'VBP', 'TP7': 'GND', 'TP8': 'EN',
     'TP9': 'IO0', 'TP10': 'TX', 'TP11': 'RX', 'TP12': 'SDA', 'TP13': 'SCL', 'TP14': 'INT', 'TP15': 'GND',
-    'TP16': '5VA', 'TP17': 'CTX', 'TP18': 'CRX', 'TP19': 'TX3', 'TP20': 'RX3', 'TP21': 'OE', 'TP22': 'DQ',
+    'TP16': 'HZ', 'TP17': 'CTX', 'TP18': 'CRX', 'TP19': 'TX3', 'TP20': 'RX3', 'TP21': 'OE', 'TP22': 'DQ',
     'TP23': '3VS', 'TP24': 'DIAG', 'TP25': 'GND', 'TP26': 'BTN', 'TP27': 'PWM', 'TP28': 'RUN',
 }
 
