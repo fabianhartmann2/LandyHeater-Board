@@ -150,14 +150,15 @@ def onewire():
 # ---------------------------------------------------------------------------------------------------------------
 def usbsoft():
     print('\nD  USB-Sanftanlauf: Q2/Q3 AO3401A gegeneinander (gemeinsame Source, sperrt beide Richtungen), '
-          'C3 470 nF ∥ R4 1 MΩ, R3 220 kΩ über Q4 (AO3400A, Gate an VBUS R5 10 k/R6 100 k) nach GND, C4 10 nF; D4 B5819W -> VIN_SYS')
+          'C3 100 nF ∥ R4 1 MΩ, R3 1 MΩ über Q4 (AO3400A, Gate an VBUS R5 150 k/R6 100 k) nach GND, C4 10 nF; '
+          'Dämpfung R47 1 Ω + C32 4,7 µF an VBUS; D4 B5819W -> VIN_SYS (Werte nach V-07, Überspannung bis 21 V)')
     def net(vth_p, load_r=33):
         return (models(vth_p=vth_p) +
-                "Vbus vb0 0 PWL(0 0 100u 5)\nRbus vb0 vbus 0.3\nC2 vbus 0 1u\n"
+                "Vbus vb0 0 PWL(0 0 100u 5)\nRbus vb0 vbus 0.3\nC2 vbus 0 1u\nRsn vbus sn 1\nCsn sn 0 4.5u\n"
                 + pfet('17a', 'vbus', 'g17', 'cs') + pfet('17b', 'vbp', 'g17', 'cs')
-                + "Cgs g17 cs 470n\nRgs g17 cs 1Meg\nRg g17 dq18 220k\nCgd g17 vbp 10n\n"
-                + "R18a vbus g18 10k\nR18b g18 0 100k\n" + nfet('18', 'dq18', 'g18', '0')
-                + "C5 vbp 0 1u\nD4 vbp vin B5819\n"
+                + "Cgs g17 cs 100n\nRgs g17 cs 1Meg\nRg g17 dq18 1Meg\nCgd g17 vbp 10n\n"
+                + "R18a vbus g18 150k\nR18b g18 0 100k\n" + nfet('18', 'dq18', 'g18', '0')
+                + "C5 vbp 0 4.7u\nD4 vbp vin B5819\n"
                 "C1 vin c1n 47u\nRc1 c1n 0 0.3\nC6 vin 0 8u\nC7 vin 0 100n\n"
                 # Buck: Last erst ab VIN > 3,5 V (UVLO), 0,5 W bei 3,3 V Ausgang als Strom VIN-abhängig
                 "Bbuck vin 0 I = 0.5/0.88/max(V(vin),3.5) * 0.5 * (1 + tanh((V(vin) - 3.5) / 0.05))\n")
@@ -176,7 +177,7 @@ def usbsoft():
     # Rückspeisung: 12 V an VIN_SYS, USB offen
     ngs.run("* back\n" + models() + "Vin vin 0 14.8\nD4 vbp vin B5819\n" + pfet('17a', 'vbus', 'g17', 'cs')
             + pfet('17b', 'vbp', 'g17', 'cs')
-            + "Cgs g17 cs 470n\nRgs g17 cs 1Meg\nRg g17 dq18 220k\nCgd g17 vbp 10n\nR18a vbus g18 10k\nR18b g18 0 100k\n"
+            + "Cgs g17 cs 100n\nRgs g17 cs 1Meg\nRg g17 dq18 1Meg\nCgd g17 vbp 10n\nR18a vbus g18 150k\nR18b g18 0 100k\n"
             + nfet('18', 'dq18', 'g18', '0') + "C5 vbp 0 1u\nRvb vbus 0 100k\nR27 vbp 0 1G\n.op\n")
     print(f"   12 V an VIN_SYS, USB offen: VBUS {last('vbus') * 1e3:.3f} mV an 100 kΩ (P-05: keine Rückspeisung; D4-Leckstrom "
           f"im Modell {abs(ngs.vec('vin#branch')[0]) * 1e6:.1f} µA, gesperrt durch Q2/Q3)")

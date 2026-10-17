@@ -12,7 +12,7 @@ LCSC-Nummer, Live-Prüfung ohne Befund (außer J3/J4, siehe Abschnitt 6). PDF: [
 |---|---|---|---|---|
 | 2 Versorgung | Verpolschutz | SS16 (60 V) | SS210 (100 V, 2 A) | D2 |
 | | Eingang/Filter | C26 1 µF 0603 | C26 2,2 µF X7R 1206 | C26 |
-| | USB-Pfad | eFuse TPS259470L + TPD2EUSB30 | Sanftanlauf: AO3401A gegeneinander (gemeinsame Source), C3 470 nF ∥ R4 1 MΩ, R3 220 kΩ über Q4 AO3400A (Gate an VBUS über R5/R6), C4 10 nF Gate–Drain; ESD SRV05-4 | Q2, Q3, Q4, R3–R6, C3, C4, C5, U1 |
+| | USB-Pfad | eFuse TPS259470L + TPD2EUSB30 | Sanftanlauf: AO3401A gegeneinander (gemeinsame Source), C3 100 nF ∥ R4 1 MΩ, R3 1 MΩ über Q4 AO3400A (Gate an VBUS über R5 150 kΩ / R6 100 kΩ), C4 10 nF Gate–Drain; Dämpfung R47 1 Ω + C32 4,7 µF an VBUS; ESD SRV05-4 mit VP an 3V3_CORE; überspannungsfest bis 21 V (V-07) | Q2, Q3, Q4, R3–R6, R47, C3, C4, C5, C32, U1 |
 | | ODER-Diode USB | SS16 | B5819W (SOD-123) | D4 |
 | | Buck-Eingang | C6 10 µF X7R (Extended) | C6 + C28 je 4,7 µF 50 V X7R 1206 | C6, C28 |
 | | Buck-Ausgang | 4 × 22 µF X7R 16 V (Extended) | C10, C11, C29–C31 je 4,7 µF 50 V X7R 1206 | |
@@ -57,8 +57,25 @@ Beide Richtungen sind invertiert → Firmware: UART-Signalinvertierung (TX und R
 **C 1-Wire-Versorgung (P-07).** 3 × DS18B20 (4,5 mA): 3,255 V. Kurzschluss am Stecker: 58–60 mA, 3V3_CORE bleibt
 3,297 V. Default aus (R19 Pull-down): 0 mA, auch bei Kurzschluss.
 
-**D USB-Sanftanlauf (P-04, P-05).** Ladestrom 56–69 mA, VIN_SYS > 4 V nach 19–47 ms, 5,1 µC in der ersten ms
-(USB 2.0: ≤ 10 µF Ersatzkapazität = 50 µC). 12 V an VIN_SYS bei offenem USB: VBUS 0,002 mV (keine Rückspeisung).
+**D USB-Sanftanlauf (P-04, P-05)**, Werte nach V-07: VIN_SYS > 4 V nach 22–68 ms, Einschaltladung 27 µC in der ersten ms
+(USB 2.0: ≤ 10 µF Ersatzkapazität = 50 µC; überwiegend C2 + C32 am Stecker). 12 V an VIN_SYS bei offenem USB:
+VBUS 0,002 mV (keine Rückspeisung).
+
+**V-07 USB-Überspannung** (`sim/v07_usb_ueberspannung.py`): Ziel ist, dass ein defektes oder nicht normgerechtes
+Netzteil bis 20 V (+5 %) nichts beschädigt. Eine Abschaltung bräuchte eine Referenz (Z-Diode/TL431, nur Extended);
+stattdessen sind alle Bauteile im USB-Pfad so bemessen, dass sie 21 V dauerhaft vertragen. Rev-C-Erstentwurf
+zum Vergleich: VGS Q2/Q3 bis 15,5 V, VGS Q4 bis 19,8 V, VDS bis 37,7 V, U1 an VBUS → Zerstörung.
+
+| Fall (Kabel 1 µH, Sprung 1 µs) | VBUS max | VGS Q2/Q3 | VGS Q4 | VDS max | VIN_SYS |
+|---|---|---|---|---|---|
+| 20 V einstecken | 25,3 V | 9,7 V | 8,0 V | 24,3 V | 19,7 V |
+| 21 V einstecken (auch mit 14 V Batterie) | 26,4 V | 10,2 V | 8,4 V | 25,3 V | 20,7 V |
+| Betrieb 5 V → 21 V in 100 µs | 21,0 V | 9,9 V | 8,4 V | 7,4 V | 20,7 V |
+| Grenze (Datenblatt) | – | 12 V | 12 V | 30 V | 36 V |
+
+Normalbetrieb: bei 5 V und 450 mA fallen über Q2+Q3 100–177 mV ab; bei 4,4 V (USB-Minimum am Gerät) und 500 mA
+bleibt VIN_SYS ≥ 3,67 V (LMR43610 regelt ab ≈ 3,4 V bei 0,5 A). ESD 8 kV auf VBUS ohne Klemmdiode: C2 + C32 begrenzen
+auf ≈ 1 V Anstieg. Bei 20 V an USB läuft das Board weiter (VIN_SYS 19,7 V; Buck 36 V, D4 40 V, C5/C32 50 V).
 
 **V-01 Eingangstransienten (P-03), Rev-C-Bestückung** (SS210, C26 2,2 µF, C6 + C28):
 
@@ -168,7 +185,7 @@ Pufferzeit RTC (P-08): CR1225 ≈ 48 mAh / (0,5 µA RTC + ≤ 0,5 µA Leckstrom 
 
 ## 7. Offene Punkte und Risiken
 
-1. **Q13 bei Kurzschluss der Ring-LED-Leitung**: 154 mW bei 14,8 V, Tj ≈ 85 °C + 154 mW × 417 K/W ≈ 149 °C
+1. **Q13 bei Kurzschluss der Ring-LED-Leitung** (auch bei Betrieb an einem fehlerhaften 20-V-USB-Netzteil mit LED an): 154 mW bei 14,8 V, Tj ≈ 85 °C + 154 mW × 417 K/W ≈ 149 °C
    (Grenze 150 °C) bei 85 °C Umgebung; Kurzschluss bei 12 V: 122 mW, 51 K Erwärmung; Normalbetrieb 12 V: 85 mW. **Layoutauflage Phase 3**: Kollektor-
    und Emitterpad von Q13 mit ≥ 1 cm² Kupfer (RθJA ≈ 250 K/W → Tj ≈ 124 °C). Doppelfehler (Kurzschluss + 85 °C),
    M-02 ist SOLL.
