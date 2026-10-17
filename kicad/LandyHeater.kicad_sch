@@ -6,10 +6,10 @@
 
   (title_block
     (title "LandyHeater Controller")
-    (date "2026-10-12")
-    (rev "B")
+    (date "2026-10-17")
+    (rev "C")
     (company "Fabian Hartmann")
-    (comment 1 "Grundlage: docs/Anforderungsdokument_Neuentwicklung.md v2.0")
+    (comment 1 "Grundlage: docs/Anforderungsdokument_Neuentwicklung.md v2.2")
   )
 
   (lib_symbols

@@ -1,0 +1,151 @@
+# Rev C (Kostensenkung) – Phase 2: Schaltplan
+
+Stand 17.10.2026, Branch `claude/revC-costdown`. Grundlage: [Phase 1 Bauteilkonzept](RevC_Phase1_Bauteilkonzept.md)
+(freigegeben 17.10.2026), [Anforderungsdokument v2.2](../docs/Anforderungsdokument_Neuentwicklung.md) Teil A.
+
+Ergebnis: Schaltplan Rev C vollständig, **ERC 0 Verstöße**, Netzliste geprüft (N-05), alle bestückten Teile mit
+LCSC-Nummer, Live-Prüfung ohne Befund (außer J3/J4, siehe Abschnitt 6). PDF: [doc/Schaltplan_RevC.pdf](doc/Schaltplan_RevC.pdf).
+
+## 1. Änderungen je Blatt
+
+| Blatt | Block | Rev B | Rev C | Referenzen |
+|---|---|---|---|---|
+| 2 Versorgung | Verpolschutz | SS16 (60 V) | SS210 (100 V, 2 A) | D2 |
+| | Eingang/Filter | C26 1 µF 0603 | C26 2,2 µF X7R 1206 | C26 |
+| | USB-Pfad | eFuse TPS259470L + TPD2EUSB30 | Sanftanlauf: AO3401A gegeneinander (gemeinsame Source), C3 470 nF ∥ R4 1 MΩ, R3 220 kΩ über Q4 AO3400A (Gate an VBUS über R5/R6), C4 10 nF Gate–Drain; ESD SRV05-4 | Q2, Q3, Q4, R3–R6, C3, C4, C5, U1 |
+| | ODER-Diode USB | SS16 | B5819W (SOD-123) | D4 |
+| | Buck-Eingang | C6 10 µF X7R (Extended) | C6 + C28 je 4,7 µF 50 V X7R 1206 | C6, C28 |
+| | Buck-Ausgang | 4 × 22 µF X7R 16 V (Extended) | C10, C11, C29–C31 je 4,7 µF 50 V X7R 1206 | |
+| | VCC | 1 µF 16 V 0603 (Extended) | 1 µF 50 V X7R 0805 | C8 |
+| 3 ESP32/RTC | Reset | TPS3808 | RC 10 kΩ / 1 µF an EN, Unterspannung über ESP32-Brownout (freigegeben) | R7, C15 |
+| | RTC | RV-8263-C8 | PCF8563T + Quarz Q13FC13500004 (12,5 pF, 70 kΩ), Trimm C16 18 pF an OSCI, CLKO offen | U6, Y1, C16 |
+| | RTC-Versorgung | intern | Dioden-ODER 3V3 / Knopfzelle mit 2 × 1N4148WS | D5, D6 |
+| | Modul-Abblockung | 22 µF X7R (Extended) | 2 × 22 µF X5R 25 V 1206 (Basic), P-06 | C12, C13 |
+| | Taster RESET/BOOT | KMR221G | TS-1187A-B-A-B | SW1, SW2 |
+| 4 AUTOTERM/1-Wire | Pegelwandler | TXU0202 | diskret, siehe 2.A | Q5–Q9, R16–R18, R36–R39 |
+| | 5-V-Regler | TPS7B6950-Q1 | 78L05 (UTC, SOT-89) | U10 |
+| | ESD AUTOTERM | PESD | SRV05-4 | U11 |
+| | 1-Wire-Schalter | TPS22945 | AO3401A, Strombegrenzung MMBT5401 + 10 Ω, Ansteuerung 2N7002 | Q10–Q12, R40–R42 |
+| | ESD 1-Wire | PESD3V3S2UT | SRV05-4 (DQ, 3V3_SENSOR_SW; VP an 3V3_CORE) | U12 |
+| 5 Taster/LED | Ring-LED | BCR421 + PTC | High-Side-Stromquelle MMBT5401, Rs = 51 Ω + 10 Ω; PWM schaltet Quelle (Q15) und Rückleiter (Q16) | Q13–Q16, R43–R46, R24, R25 |
+| | ESD Taster | PESD3V3S2UT | SRV05-4 | U13 |
+| | Diagnose-Sperrdioden | BAS116 | 1N4148WS | D15–D18 |
+| | LEDs | LTST-C190KRKT | KT-0603R | D11–D14, D19–D21 |
+| | DIAG-Taster, Q1 | KMR221G, 2N7002K | TS-1187A, 2N7002 | SW3, Q1 |
+
+## 2. Simulationsnachweise (ngspice, reproduzierbar)
+
+`sim/v05_revc_bloecke.py` (KiCad-Python) und `sim/v01_transienten.py`. MOSFET-Schwellen an beiden Datenblattgrenzen.
+
+**A AUTOTERM-UART (A-03, A-05).** TX: Leitung → Q6 (Gate = OE) → Q5 (Gate = GPIO) → GND; Pull-up 4,7 kΩ an 5V_F
+über Q7 (P-FET), nur bei OE HIGH. RX: Leitung → R17 1 kΩ → Q9 2N7002, Drain mit 10 kΩ an OE.
+
+| Fall | Ergebnis |
+|---|---|
+| TX, OE frei, 9600 Bd | HIGH ≥ 4,77 V, LOW 0,00 V, Anstieg 4,5–5,3 µs (≤ 5 % der Bitzeit) |
+| TX, OE gesperrt | Leitung 0 V an 100 kΩ, **0,0 µA** in die Heizung |
+| TX, Heizung aus (5 V fehlt) | 0,8–1,2 µA (nur Leckströme) |
+| RX | HIGH 3,30 V, LOW 0,00 V; Last der Heizungsleitung 49 µA statisch |
+| Rückspeisung | kein DC-Pfad von 3V3/5V in die Heizung bei OE LOW |
+
+Beide Richtungen sind invertiert → Firmware: UART-Signalinvertierung (TX und RX).
+
+**B Ring-LED (B-03).** Strom 10,1–11,2 mA bei VIN_SYS 4,4–28,6 V; aus: 0 mA; Kurzschluss LED+ nach GND: begrenzt auf
+10,2–11,2 mA. Temperatur/Streuung VBE 0,5…0,7 V → 8,2…11,5 mA (< 20 mA). Verlustleistung Q13 siehe Abschnitt 7.
+
+**C 1-Wire-Versorgung (P-07).** 3 × DS18B20 (4,5 mA): 3,255 V. Kurzschluss am Stecker: 58–60 mA, 3V3_CORE bleibt
+3,297 V. Default aus (R19 Pull-down): 0 mA, auch bei Kurzschluss.
+
+**D USB-Sanftanlauf (P-04, P-05).** Ladestrom 56–69 mA, VIN_SYS > 4 V nach 19–47 ms, 5,1 µC in der ersten ms
+(USB 2.0: ≤ 10 µF Ersatzkapazität = 50 µC). 12 V an VIN_SYS bei offenem USB: VBUS 0,002 mV (keine Rückspeisung).
+
+**V-01 Eingangstransienten (P-03), Rev-C-Bestückung** (SS210, C26 2,2 µF, C6 + C28):
+
+| Puls | V(J1) | VIN_SYS max/min | UR D2 | E D1 |
+|---|---|---|---|---|
+| 2a +112 V / 2 Ω / 100 µs | 37,6 V | 28,1 / 13,5 V | 13,2 V | 21,2 mJ |
+| 1 −150 V / 10 Ω / 2 ms | −31,3 V | 13,5 / 4,8 V | 44,8 V | 189 mJ |
+| 3a −220 V / 50 Ω | −25,3 V | 13,5 V | 38,8 V | – |
+| 3b +150 V / 50 Ω | 14,2 V | 13,5 V | 12,5 V | – |
+
+VIN_SYS ≤ 28,1 V (LMR43610 ≤ 36 V); D2 sperrt ≤ 44,8 V (SS210 100 V). Ohne C1 stiege VIN_SYS auf 33,5–35,5 V und
+fiele bei Puls 1 auf 1–2 V → **C1 (47 µF Elko, Extended) bleibt**.
+
+## 3. Datenblattprüfung (Auszug)
+
+| Bauteil | Prüfpunkt | Wert | Ergebnis |
+|---|---|---|---|
+| PCF8563T (NXP) | Quarz CL 7–12,5 pF, Rs ≤ 100 kΩ, Ctrim 5–25 pF an OSCI | 12,5 pF, 70 kΩ, 18 pF | ✓ |
+| PCF8563T | IDD 0,25–0,5 µA; I²C-Eingänge bis 6,5 V unabhängig von VDD (P-09) | | ✓ |
+| 78L05 (UTC) | VIN max 30 V, Dropout 1,7 V | AUTOTERM_12V ≤ 22,4 V (V-03) | ✓ |
+| SRV05-4 | 5 V Arbeitsspannung, 3,5 pF, IEC 61000-4-2 8 kV Kontakt, IR ≤ 5 µA | USB, UART, 1-Wire, Taster | ✓ |
+| MMBT5401 | 150 V, 600 mA, Pd 300 mW, RθJA 417 K/W | siehe Abschnitt 7 | ✓ mit Layoutauflage |
+| AO3401A / AO3400A | 30 V, VGS ±12 V | Gate-Ansteuerung ≤ 12 V nur bei Q7 (5 V) und Q2/Q3 (≤ 5,5 V) | ✓ |
+| 2N7002 | 60 V, VGS(th) ≤ 2,5 V | Gate 3,3 V aus GPIO | ✓ |
+| 1N4148WS | IR ≤ 25 nA bei 20 V (G-05 ≤ 5 µA) | | ✓ |
+| KT-0603R | IF max 20 mA | Diagnose/Status 0,5–1,5 mA | ✓ |
+
+## 4. Abweichungen vom Phase-1-Konzept
+
+| Konzept | Umsetzung | Grund |
+|---|---|---|
+| 1-Wire-Begrenzer MMBT3904 (NPN) | MMBT5401 (PNP, Basic) | High-Side-Messung an 3V3_CORE braucht einen PNP; gleicher Typ wie in der LED-Quelle (eine BOM-Zeile) |
+| RTC-Backup BAT54C (Preferred) | 2 × 1N4148WS (Basic) | Teil schon in der BOM; bei 0,5 µA Vf ≈ 0,35 V, RTC_VDD ≈ 2,9 V; Zelle liefert bei vorhandener 3V3 praktisch nichts |
+| Taster TS-1088-AR02016 | TS-1187A-B-A-B (Basic, C318884) | KiCad-Footprint vorhanden, 5,1 × 5,1 mm, besser bedienbar (M-08) |
+| Rs Ring-LED 62 Ω | R43 51 Ω + R46 10 Ω | 62 Ω nur als Extended; Reihenschaltung zweier Basic-Werte ergibt 61 Ω |
+| C10–C13 5 × 4,7 µF | 5 × 4,7 µF am Buck + C12/C13 22 µF X5R am Modul | P-06 verlangt ≥ 22 µF am WROOM-3V3-Pin; wirksam ≈ 50 µF gesamt (Rev B ≈ 70 µF) |
+| C1 offen | C1 bleibt (Extended) | V-01, Abschnitt 2 |
+
+## 5. Ruhestrom (A4, Standby < 0,5 mA bei 12 V)
+
+| Verbraucher | typisch | ungünstig |
+|---|---|---|
+| ESP32-S3 Deep-Sleep (RTC-Timer, RTC-Speicher) | 8 µA | 10 µA |
+| PCF8563T | 0,25 µA | 0,5 µA |
+| SRV05-4 U12, U13 (VP an 3V3) | < 0,1 µA | 10 µA |
+| Leckstrom Q10, Q12, Q1 (aus) | < 0,1 µA | 3 µA |
+| Summe 3V3 | ≈ 8,5 µA | ≈ 24 µA |
+| an 12 V (η ≈ 70 %) | ≈ 3,3 µA | ≈ 9,4 µA |
+| LMR43610 Ruhestrom | 1,5 µA | 2 µA |
+| D1 SMBJ18CA bei 12 V | < 0,1 µA | 1 µA |
+| C1 Elko (0,01·C·U bei Nennspannung) | 1–2 µA | 16 µA |
+| LED-Quelle aus (Q15 Leckstrom) | < 0,1 µA | 1 µA |
+| **Summe 12 V** | **≈ 7 µA** | **≈ 30 µA** |
+
+Alle Pull-downs (OE, SENSOR_EN, LED-PWM, DIAG_RUN, Status) liegen auf LOW-Pegel und führen keinen Strom; DIAG_K
+ist ohne Tastendruck offen. Der 78L05 (2–5,5 mA) wird aus der Heizungsleitung versorgt, nicht aus J1.
+Pufferzeit RTC (P-08): CR1225 ≈ 48 mAh / (0,5 µA RTC + ≤ 0,5 µA Leckstrom D5) ≈ 5 Jahre.
+
+## 6. Prüfungen
+
+- **ERC**: 0 Verstöße.
+- **Netzliste (N-05)**: alle geänderten Netze einzeln geprüft (u. a. `AUTOTERM_OE`, `AUTOTERM_RX_3V3`, `Net-(Q10-G)`,
+  `Net-(Q10-S)`, `3V3_SENSOR_SW`, `1WIRE_DQ_C`, `BUTTON_N_C`, `LED_CC_PLUS`, `LED_PWM_MINUS`, `Net-(Q13-B)`,
+  `Net-(Q13-E)`, `RTC_VDD`, `VBAT`).
+- **Bauteilliste**: `tools/set_bom_fields.py` setzt LCSC/MPN/Hersteller verbindlich; Live-Prüfung
+  [doc/RevC_BOM_Pruefung.md](doc/RevC_BOM_Pruefung.md). J3/J4 (Molex Nano-Fit) bei JLCPCB ohne Lager – werden wie
+  bisher von Hand bestückt und selbst beschafft.
+
+| Typ (JLCPCB-bestückt) | Rev B | Rev C |
+|---|---|---|
+| Extended | 28 | **7**: U4 ESP32, J5 USB-C, U3 LMR43610, L1, D1/D7 SMBJ18CA, BT1-Halter, C1 Elko |
+| Preferred (gebührenfrei) | 1 | 2: SRV05-4 (4 ×), PCF8563T |
+| Basic | übrige | alle übrigen |
+| Rüstgebühr (≈ $3 je Extended) | $74,40 | ≈ $21 |
+
+## 7. Offene Punkte und Risiken
+
+1. **Q13 bei Kurzschluss der Ring-LED-Leitung**: 154 mW bei 14,8 V, Tj ≈ 85 °C + 154 mW × 417 K/W ≈ 149 °C
+   (Grenze 150 °C) bei 85 °C Umgebung; Kurzschluss bei 12 V: 122 mW, 51 K Erwärmung; Normalbetrieb 12 V: 85 mW. **Layoutauflage Phase 3**: Kollektor-
+   und Emitterpad von Q13 mit ≥ 1 cm² Kupfer (RθJA ≈ 250 K/W → Tj ≈ 124 °C). Doppelfehler (Kurzschluss + 85 °C),
+   M-02 ist SOLL.
+2. **AUTOTERM-Leitung**: RX belastet die Heizungsleitung statisch mit 49 µA.
+3. **Firmware**: UART TX und RX invertieren; ESP32-Brownout-Detektor einschalten (U-04); PCF8563-Treiber,
+   CLKOUT abschalten; SENSOR_EN/LED-PWM/OE erst nach Initialisierung setzen.
+4. Dokumente Rev B (`Schaltungsentwurf.md`, `Bauteilliste.md`) beschreiben Rev B; dieser Bericht ist die Änderungsbasis
+   für Rev C.
+
+## 8. Nächster Schritt
+
+Nach Freigabe: Phase 3 – Platine Rev C neu platzieren (Abgleich aus dem Schaltplan, Footprints neu), Platzierungs-
+meilenstein zur Freigabe, danach Routing.

@@ -2,6 +2,9 @@
 
 Stand: 2026-10-12 · Grundlage: [Anforderungsdokument](../docs/Anforderungsdokument_Neuentwicklung.md) Teil A, [Bauteilliste](Bauteilliste.md)
 
+> **Rev C (17.10.2026):** Kostensenkung mit JLCPCB-Basic-Teilen. Die Änderungen gegenüber diesem Stand (Rev B) und ihre
+> Nachweise stehen in [RevC_Phase2_Schaltplan.md](RevC_Phase2_Schaltplan.md).
+
 Sollvorgabe für den Schaltplan und die Netzlistenprüfung nach N-05. Referenzen entsprechen dem gezeichneten Schaltplan. Abweichungen von Teil B sind am Ende begründet.
 
 ## Seitenaufteilung

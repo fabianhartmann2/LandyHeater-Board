@@ -6,8 +6,8 @@
 	(paper "A4")
 	(title_block
 		(title "Versorgung: 12 V, USB-C, 3,3 V")
-		(date "2026-10-12")
-		(rev "B")
+		(date "2026-10-17")
+		(rev "C")
 		(company "Fabian Hartmann")
 		(comment 1 "Schaltungsentwurf.md Seite 2")
 	)
@@ -3796,10 +3796,1443 @@
 			)
 			(embedded_fonts no)
 		)
-	)
+	
+        	(symbol "Transistor_FET:AO3401A"
+    		(pin_names
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "Q"
+    			(at 5.08 1.905 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Value" "AO3401A"
+    			(at 5.08 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+    			(at 5.08 -1.905 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    					(italic yes)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+    			(at 5.08 -3.81 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "P-Channel MOSFET"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "SOT?23*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "AO3401A_0_1"
+    			(polyline
+    				(pts
+    					(xy 0.254 1.905) (xy 0.254 -1.905)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.254 0) (xy -2.54 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 2.286) (xy 0.762 1.27)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 1.778) (xy 3.302 1.778) (xy 3.302 -1.778) (xy 0.762 -1.778)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 0.508) (xy 0.762 -0.508)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 -1.27) (xy 0.762 -2.286)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center 1.651 0)
+    				(radius 2.794)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.286 0) (xy 1.27 0.381) (xy 1.27 -0.381) (xy 2.286 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.54 2.54) (xy 2.54 1.778)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center 2.54 1.778)
+    				(radius 0.254)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center 2.54 -1.778)
+    				(radius 0.254)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.302 -0.381) (xy 2.921 0.254) (xy 3.683 0.254) (xy 3.302 -0.381)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "AO3401A_1_1"
+    			(pin input line
+    				(at -5.08 0 0)
+    				(length 2.54)
+    				(name "G"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 2.54 -5.08 90)
+    				(length 2.54)
+    				(name "S"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 2.54 5.08 270)
+    				(length 2.54)
+    				(name "D"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+  
+        	(symbol "Transistor_FET:AO3400A"
+    		(pin_names
+    			(offset 0)
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "Q"
+    			(at 5.08 1.905 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Value" "AO3400A"
+    			(at 5.08 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+    			(at 5.08 -1.905 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    					(italic yes)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+    			(at 5.08 -3.81 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "N-Channel MOSFET"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "AO3400A_0_1"
+    			(polyline
+    				(pts
+    					(xy 0.254 1.905) (xy 0.254 -1.905)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.254 0) (xy -2.54 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 2.286) (xy 0.762 1.27)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 0.508) (xy 0.762 -0.508)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 -1.27) (xy 0.762 -2.286)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center 1.651 0)
+    				(radius 2.794)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.54 2.54) (xy 2.54 1.778)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center 2.54 1.778)
+    				(radius 0.254)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center 2.54 -1.778)
+    				(radius 0.254)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 2.921 0.381) (xy 3.683 0.381)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "AO3400A_1_1"
+    			(pin input line
+    				(at -5.08 0 0)
+    				(length 2.54)
+    				(name "G"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 2.54 -5.08 90)
+    				(length 2.54)
+    				(name "S"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 2.54 5.08 270)
+    				(length 2.54)
+    				(name "D"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    		(property "ki_fp_filters" "SOT?23*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    	)
+  
+        	(symbol "Power_Protection:SRV05-4"
+    		(pin_names
+    			(offset 0)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "U"
+    			(at -5.08 11.43 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify right)
+    			)
+    		)
+    		(property "Value" "SRV05-4"
+    			(at 2.54 11.43 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    		)
+    		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+    			(at 17.78 -11.43 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" "http://www.onsemi.com/pub/Collateral/SRV05-4-D.PDF"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "ESD protection diodes"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "SOT?23*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "SRV05-4_0_0"
+    			(rectangle
+    				(start -5.715 6.477)
+    				(end 5.715 -6.604)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -3.175 -6.604) (xy -3.175 6.477)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.175 6.477) (xy 3.175 -6.604)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "SRV05-4_0_1"
+    			(polyline
+    				(pts
+    					(xy -7.747 2.54) (xy -3.175 2.54)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(rectangle
+    				(start -7.62 10.16)
+    				(end 7.62 -10.16)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type background)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -7.62 -2.54) (xy -5.715 -2.54)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center -5.715 -2.54)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -5.08 5.08) (xy -6.35 5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -5.08 3.81) (xy -6.35 3.81) (xy -5.715 5.08) (xy -5.08 3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -5.08 -3.81) (xy -6.35 -3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -5.08 -5.08) (xy -6.35 -5.08) (xy -5.715 -3.81) (xy -5.08 -5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center -3.175 6.477)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center -3.175 2.54)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center -3.175 -6.604)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -2.54 5.08) (xy -3.81 5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -2.54 3.81) (xy -3.81 3.81) (xy -3.175 5.08) (xy -2.54 3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -2.54 -3.81) (xy -3.81 -3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy -2.54 -5.08) (xy -3.81 -5.08) (xy -3.175 -3.81) (xy -2.54 -5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0 10.16) (xy 0 -10.16)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center 0 6.477)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center 0 -6.604)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.635 0.889) (xy -0.635 0.889) (xy -0.635 0.635)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 0.635 -0.381) (xy -0.635 -0.381) (xy 0 0.889) (xy 0.635 -0.381)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center 3.175 6.477)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center 3.175 -2.54)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(circle
+    				(center 3.175 -6.604)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.81 5.08) (xy 2.54 5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.81 3.81) (xy 2.54 3.81) (xy 3.175 5.08) (xy 3.81 3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.81 -3.81) (xy 2.54 -3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 3.81 -5.08) (xy 2.54 -5.08) (xy 3.175 -3.81) (xy 3.81 -5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(circle
+    				(center 5.715 2.54)
+    				(radius 0.2794)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type outline)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 6.35 5.08) (xy 5.08 5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 6.35 3.81) (xy 5.08 3.81) (xy 5.715 5.08) (xy 6.35 3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 6.35 -3.81) (xy 5.08 -3.81)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 6.35 -5.08) (xy 5.08 -5.08) (xy 5.715 -3.81) (xy 6.35 -5.08)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 7.62 2.54) (xy 5.715 2.54)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 7.62 -2.54) (xy 3.175 -2.54)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "SRV05-4_1_1"
+    			(pin passive line
+    				(at -12.7 2.54 0)
+    				(length 5.08)
+    				(name "IO1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 -12.7 90)
+    				(length 2.54)
+    				(name "VN"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at -12.7 -2.54 0)
+    				(length 5.08)
+    				(name "IO2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 12.7 2.54 180)
+    				(length 5.08)
+    				(name "IO3"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 0 12.7 270)
+    				(length 2.54)
+    				(name "VP"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "5"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 12.7 -2.54 180)
+    				(length 5.08)
+    				(name "IO4"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "6"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+  
+        	(symbol "Device:D_Schottky"
+    		(pin_numbers
+    			(hide yes)
+    		)
+    		(pin_names
+    			(offset 1.016)
+    			(hide yes)
+    		)
+    		(exclude_from_sim no)
+    		(in_bom yes)
+    		(on_board yes)
+    		(in_pos_files yes)
+    		(duplicate_pin_numbers_are_jumpers no)
+    		(property "Reference" "D"
+    			(at 0 2.54 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Value" "D_Schottky"
+    			(at 0 -2.54 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Footprint" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Datasheet" ""
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "Description" "Schottky diode"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_keywords" "diode Schottky"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+    			(at 0 0 0)
+    			(show_name no)
+    			(do_not_autoplace no)
+    			(hide yes)
+    			(effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    		)
+    		(symbol "D_Schottky_0_1"
+    			(polyline
+    				(pts
+    					(xy -1.905 0.635) (xy -1.905 1.27) (xy -1.27 1.27) (xy -1.27 -1.27) (xy -0.635 -1.27) (xy -0.635 -0.635)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+    				)
+    				(stroke
+    					(width 0.254)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    			(polyline
+    				(pts
+    					(xy 1.27 0) (xy -1.27 0)
+    				)
+    				(stroke
+    					(width 0)
+    					(type default)
+    				)
+    				(fill
+    					(type none)
+    				)
+    			)
+    		)
+    		(symbol "D_Schottky_1_1"
+    			(pin passive line
+    				(at -3.81 0 0)
+    				(length 2.54)
+    				(name "K"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "1"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    			(pin passive line
+    				(at 3.81 0 180)
+    				(length 2.54)
+    				(name "A"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    				(number "2"
+    					(effects
+    						(font
+    							(size 1.27 1.27)
+    						)
+    					)
+    				)
+    			)
+    		)
+    		(embedded_fonts no)
+    	)
+  )
 	(rectangle
 		(start 20.32 99.06)
-		(end 160.02 160.02)
+		(end 160.02 165.1)
 		(stroke
 			(width 0.254)
 			(type dash)
@@ -3869,7 +5302,7 @@
 		)
 		(uuid "66550b6c-c20c-4ad8-877d-b13e3780dfd2")
 	)
-	(text "USB-C: Rd, ESD, eFuse (UVLO 4,3 V, OVLO 5,8 V, 1 A)"
+	(text "USB-C: Rd, ESD, Sanftanlauf mit Rückstromsperre (Q2/Q3)"
 		(exclude_from_sim no)
 		(at 21.59 102.87 0)
 		(effects
@@ -3881,7 +5314,7 @@
 		)
 		(uuid "ae09c93f-db24-49dc-a3d6-7cf649298798")
 	)
-	(text "3,3-V-Regler (Auto-PFM, 2,2 MHz)"
+	(text "3,3-V-Regler (Auto-PFM, 1 MHz); C10, C11, C29–C31 je 4,7 µF X7R"
 		(exclude_from_sim no)
 		(at 168.91 46.99 0)
 		(effects
@@ -3918,12 +5351,6 @@
 		(uuid "1052ca7d-ecbe-474e-bde8-3ee0771d5377")
 	)
 	(junction
-		(at 73.66 109.22)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "2cd1a7b9-1e1f-4b49-bf1c-02d3b5a2b0e5")
-	)
-	(junction
 		(at 91.44 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3958,12 +5385,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "43df0184-24ea-4c4f-9d22-0ad4d695084c")
-	)
-	(junction
-		(at 157.48 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "442a82cf-2572-4148-93c4-b5e0ccaae420")
 	)
 	(junction
 		(at 69.85 58.42)
@@ -4008,28 +5429,10 @@
 		(uuid "8bb3f82f-e00e-497f-b6b4-53c9ac270c5a")
 	)
 	(junction
-		(at 106.68 125.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "90aecab2-5faf-4d7f-b3f4-6edef265a72e")
-	)
-	(junction
 		(at 185.42 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "a685dbfb-6b73-4f75-8931-ae23af623ce8")
-	)
-	(junction
-		(at 106.68 118.11)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b03e1538-9bae-43f0-adbe-b24aabf0a702")
-	)
-	(junction
-		(at 152.4 113.03)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "bade6e54-3b56-493e-9e0f-6748203606ee")
 	)
 	(junction
 		(at 246.38 68.58)
@@ -4072,16 +5475,8 @@
 		(uuid "6c6972ec-476b-45af-b4c2-e0b95c96aeae")
 	)
 	(no_connect
-		(at 137.16 120.65)
-		(uuid "785ec62d-d87c-44c3-a548-8eebbd6fd88f")
-	)
-	(no_connect
 		(at 199.39 76.2)
 		(uuid "936cc572-1930-4afd-87dd-42f64bcfe775")
-	)
-	(no_connect
-		(at 137.16 118.11)
-		(uuid "95476a18-8670-4c34-8f10-0fe05948cfa4")
 	)
 	(no_connect
 		(at 50.8 139.7)
@@ -4109,16 +5504,6 @@
 	)
 	(wire
 		(pts
-			(xy 88.9 137.16) (xy 88.9 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0c263b1a-bec8-4d5d-a117-c7f7c4b28dd4")
-	)
-	(wire
-		(pts
 			(xy 222.25 73.66) (xy 248.92 73.66)
 		)
 		(stroke
@@ -4126,16 +5511,6 @@
 			(type default)
 		)
 		(uuid "1614060a-cfd7-492e-b5eb-79fb3eb57975")
-	)
-	(wire
-		(pts
-			(xy 116.84 130.81) (xy 114.3 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "170aa2ab-d45e-4e35-bca1-7cd3e406da1e")
 	)
 	(wire
 		(pts
@@ -4176,26 +5551,6 @@
 			(type default)
 		)
 		(uuid "2804f66c-2376-4a21-8739-e982df86cd5f")
-	)
-	(wire
-		(pts
-			(xy 162.56 113.03) (xy 162.56 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e05b99e-d123-4dd5-8177-068f8b0afbf1")
-	)
-	(wire
-		(pts
-			(xy 137.16 130.81) (xy 142.24 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30cb90ce-7ac8-45c9-9021-3ae1b025000a")
 	)
 	(wire
 		(pts
@@ -4309,16 +5664,6 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 118.11) (xy 116.84 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "793b57af-edf9-4201-819a-30323da8709b")
-	)
-	(wire
-		(pts
 			(xy 35.56 147.32) (xy 35.56 149.86)
 		)
 		(stroke
@@ -4369,46 +5714,6 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 113.03) (xy 116.84 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "97d03b33-2ecd-448d-a2bd-5b86ddba4309")
-	)
-	(wire
-		(pts
-			(xy 50.8 109.22) (xy 111.76 109.22)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fc326ba-458f-49b8-9f63-91fc3cc239d0")
-	)
-	(wire
-		(pts
-			(xy 68.58 137.16) (xy 68.58 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a6fed172-2bf8-4f2e-8241-4c4217fb47fc")
-	)
-	(wire
-		(pts
-			(xy 111.76 109.22) (xy 111.76 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ada772a8-c3f8-4802-9ad6-cae095ec0625")
-	)
-	(wire
-		(pts
 			(xy 33.02 58.42) (xy 54.61 58.42)
 		)
 		(stroke
@@ -4429,16 +5734,6 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 125.73) (xy 149.86 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c4f19a04-c1cc-410f-8efb-6e4a6f26a38a")
-	)
-	(wire
-		(pts
 			(xy 231.14 68.58) (xy 233.68 68.58)
 		)
 		(stroke
@@ -4456,16 +5751,6 @@
 			(type default)
 		)
 		(uuid "cc0e1c31-f358-4310-a28e-386b0cd67cb5")
-	)
-	(wire
-		(pts
-			(xy 162.56 113.03) (xy 165.1 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cc8b2886-73b0-4286-acab-2a1120ea30d6")
 	)
 	(wire
 		(pts
@@ -4506,16 +5791,6 @@
 			(type default)
 		)
 		(uuid "da5ffca1-4403-4029-912e-7c29b23340a2")
-	)
-	(wire
-		(pts
-			(xy 106.68 125.73) (xy 116.84 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ea13b36f-9e80-4c08-8b3b-3baf1c8b9c5f")
 	)
 	(wire
 		(pts
@@ -4577,16 +5852,6 @@
 		)
 		(uuid "fcea4f5d-96bd-4cae-8926-180c78ef2f51")
 	)
-	(wire
-		(pts
-			(xy 137.16 113.03) (xy 162.56 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd376969-37c8-4996-931d-987035aa4380")
-	)
 	(label "SW_BUCK"
 		(at 231.14 66.04 90)
 		(effects
@@ -4636,29 +5901,6 @@
 			(justify left bottom)
 		)
 		(uuid "d953e047-31e1-4371-a7db-5b66eb7869fb")
-	)
-	(global_label "VBUS_PROT"
-		(shape output)
-		(at 165.1 113.03 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "671208cc-a7d1-4d60-82b0-060f33cb681e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "12V_PROT"
 		(shape output)
@@ -4725,276 +5967,6 @@
 			(effects
 				(font
 					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "LandyHeater:TPS259470LRPWR")
-		(at 127 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim yes)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "04c08398-552b-4f73-a4f2-e58df421db06")
-		(property "Reference" "U2"
-			(at 127 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TPS259470LRPWR"
-			(at 127 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LandyHeater:TI_RPW0010A_VQFN-HR-10_2x2mm"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps25947.pdf"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "eFuse 2,7..23 V, Strombegrenzung, einstellbare OVLO, echte Rueckstromsperre, Latch-Off"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Hinweis" "Kein ngspice-taugliches Herstellermodell (nur verschluesselt oder nicht verfuegbar)"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TPS259470LRPWR"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C3662793"
-			(at 127 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "59b7720a-57ca-41db-a8f7-bdfe8800bbd1")
-		)
-		(pin "10"
-			(uuid "6b23d4d5-ec1d-496a-a62b-ba3281118150")
-		)
-		(pin "2"
-			(uuid "b71b2d58-9410-4959-9a12-43c17461fb02")
-		)
-		(pin "3"
-			(uuid "a2e58999-8ac6-4f6e-aa80-def01dbaa8f6")
-		)
-		(pin "4"
-			(uuid "4ebef57b-4631-4810-81b6-74538f2c55db")
-		)
-		(pin "5"
-			(uuid "b0bbf240-382f-4c2c-a071-cd2f41b90490")
-		)
-		(pin "6"
-			(uuid "29589b46-47c4-46fd-9455-f7963ef81cf8")
-		)
-		(pin "7"
-			(uuid "26031fb2-5352-4f88-bde1-0947eff9dec1")
-		)
-		(pin "8"
-			(uuid "51512653-d06f-4b50-a8bb-489cf332c52a")
-		)
-		(pin "9"
-			(uuid "0f06dc94-6cfb-4afd-9d0f-3efe25f5b0e8")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "U2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 114.3 134.62 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "04df4a90-d5d6-4f87-9a55-2ee0dbb8d530")
-		(property "Reference" "C3"
-			(at 117.7 133.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10nF"
-			(at 118.8 135.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 115.27 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 114.3 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "X7R 50 V 0603"
-			(at 114.3 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C57112"
-			(at 114.3 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603B103K500NT"
-			(at 114.3 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "FH"
-			(at 114.3 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "05f6cb02-553d-4b5c-a60c-6b3122faaac4")
-		)
-		(pin "2"
-			(uuid "04c94f64-9fc4-4593-9c1d-df5e7941a660")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "C3")
-					(unit 1)
 				)
 			)
 		)
@@ -5443,83 +6415,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 142.24 138.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "17b1a6bc-7da7-4ce1-bad1-82e7d0c632e1")
-		(property "Reference" "#PWR020"
-			(at 142.24 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 142.24 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 142.24 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "cfc7b972-8aaa-43fc-9d73-6dbee9146e33")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR020")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:FerriteBead")
 		(at 76.2 58.42 90)
 		(unit 1)
@@ -5654,83 +6549,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 152.4 120.65 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "21fcc719-c4af-4b7e-a7d8-402cbc78da2f")
-		(property "Reference" "#PWR022"
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 152.4 125.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 152.4 120.65 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e13077d7-d342-43c7-ab46-d8d140a97850")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR022")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 246.38 68.58 0)
 		(unit 1)
@@ -5840,7 +6658,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "4.7uF"
 			(at 249.5 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5883,7 +6701,7 @@
 				)
 			)
 		)
-		(property "Spez" "X7R 10 V 1206"
+		(property "Spez" "X7R 50 V 1206"
 			(at 254 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5894,7 +6712,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5252682"
+		(property "LCSC" "C29823"
 			(at 254 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5905,7 +6723,7 @@
 				)
 			)
 		)
-		(property "MPN" "CS3216X7R226K160NRI"
+		(property "MPN" "1206B475K500NT"
 			(at 254 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -5916,7 +6734,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "SAMWHA"
+		(property "Manufacturer" "FH"
 			(at 254 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -6599,129 +7417,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 106.68 129.54 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4ade1736-dff2-4824-aca2-950042e0fd6a")
-		(property "Reference" "R5"
-			(at 110.08 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "30k"
-			(at 111.73 130.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 104.9 129.54 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 106.68 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "0603, 1 %, 0,1 W"
-			(at 106.68 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22984"
-			(at 106.68 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF3002T5E"
-			(at 106.68 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 106.68 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "4c3c7656-8374-40cb-a22e-329cad51153f")
-		)
-		(pin "2"
-			(uuid "cf47bf23-f6cb-40ad-bf8f-e3420667a7a0")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "R5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 182.88 147.32 0)
 		(unit 1)
@@ -6811,418 +7506,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 157.48 113.03 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim yes)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4ff85f60-680c-44c0-aca4-ee2be71f1b66")
-		(property "Reference" "TP6"
-			(at 158.75 108.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "VBUS_PROT"
-			(at 158.75 110.49 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
-			(at 162.56 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 162.56 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 157.48 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Hinweis" "Mechanisches Bauteil, kein elektrisches Modell erforderlich"
-			(at 157.48 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1c289ca8-3a41-46b6-ad84-52edacbb0bbc")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "TP6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 78.74 147.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "52d22f73-7cce-4d5c-92cd-5b61062796d0")
-		(property "Reference" "#PWR014"
-			(at 78.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 78.74 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 78.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 78.74 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "59a66be6-6f31-44ad-83ea-92aa3bea86b4")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR014")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 152.4 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "52e661cf-6a69-4f45-81d3-b631eb3c6288")
-		(property "Reference" "C5"
-			(at 155.8 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7uF"
-			(at 157.45 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 153.37 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 152.4 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 152.4 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "X5R/X7R 10 V 0603"
-			(at 152.4 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C19666"
-			(at 152.4 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CL10A475KO8NNNC"
-			(at 152.4 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 152.4 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "55e56305-b311-47c3-a595-af58af2f5cc4")
-		)
-		(pin "2"
-			(uuid "eb2d4246-ab76-4c16-ab39-3bfb70a59ca1")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 106.68 121.92 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "582ca892-29ce-427a-95b2-e749c1c092ce")
-		(property "Reference" "R4"
-			(at 110.08 120.65 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 110.63 123.19 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 104.9 121.92 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "0603, 1 %, 0,1 W"
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25804"
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1002T5E"
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 106.68 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9124bca5-8a71-42fe-ab58-b7730a757572")
-		)
-		(pin "2"
-			(uuid "5cf3a1e0-c33b-41ba-923d-6cca4500ecf5")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 81.28 116.84 0)
 		(unit 1)
@@ -7294,83 +7577,6 @@
 			(project "LandyHeater"
 				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
 					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 149.86 133.35 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5e0100f4-98a0-4025-806c-131755b8fe21")
-		(property "Reference" "#PWR021"
-			(at 149.86 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 149.86 138.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 149.86 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 149.86 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0ad9be03-fd4a-4fb9-97fb-ad62756434b6")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -7764,83 +7970,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 127 140.97 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7a24c6bb-fca8-4732-90c2-2366d4bffe14")
-		(property "Reference" "#PWR019"
-			(at 127 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 127 146.05 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 127 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 127 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 127 140.97 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d9e9172f-d953-4fbc-8b4d-f7d0385d06c8")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 63.5 147.32 0)
 		(unit 1)
 		(body_style 1)
@@ -8081,7 +8210,7 @@
 				)
 			)
 		)
-		(property "Value" "22uF"
+		(property "Value" "4.7uF"
 			(at 266.12 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8124,7 +8253,7 @@
 				)
 			)
 		)
-		(property "Spez" "X7R 10 V 1206"
+		(property "Spez" "X7R 50 V 1206"
 			(at 261.62 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8135,7 +8264,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5252682"
+		(property "LCSC" "C29823"
 			(at 261.62 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8146,7 +8275,7 @@
 				)
 			)
 		)
-		(property "MPN" "CS3216X7R226K160NRI"
+		(property "MPN" "1206B475K500NT"
 			(at 261.62 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8157,7 +8286,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "SAMWHA"
+		(property "Manufacturer" "FH"
 			(at 261.62 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8261,83 +8390,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 73.66 116.84 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "968a2aa0-47d3-4255-9dd9-8e00fddcbab6")
-		(property "Reference" "#PWR015"
-			(at 73.66 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 73.66 121.92 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1da55293-e797-479a-8c76-ef376a6c9606")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR015")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Diode:SS16")
 		(at 58.42 58.42 180)
 		(unit 1)
@@ -8358,7 +8410,7 @@
 				)
 			)
 		)
-		(property "Value" "SS16"
+		(property "Value" "SS210"
 			(at 58.42 62.23 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8390,7 +8442,7 @@
 				)
 			)
 		)
-		(property "Description" "60V 1A Schottky Diode, SMA"
+		(property "Description" "Schottky 100 V, 2 A, SMA (Verpolschutz, V-01)"
 			(at 58.42 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8412,7 +8464,7 @@
 				)
 			)
 		)
-		(property "MPN" "SS16"
+		(property "MPN" "SS210"
 			(at 58.42 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8423,7 +8475,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "MDD"
+		(property "Manufacturer" "MDD(Microdiode Semiconductor)"
 			(at 58.42 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8434,7 +8486,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2481"
+		(property "LCSC" "C14996"
 			(at 58.42 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -8491,7 +8543,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
 			(at 227.03 76.2 0)
 			(hide yes)
 			(show_name no)
@@ -8524,7 +8576,7 @@
 				)
 			)
 		)
-		(property "Spez" "X7R 16 V 0603"
+		(property "Spez" "X7R 50 V 0805"
 			(at 226.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -8535,7 +8587,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C106248"
+		(property "LCSC" "C28323"
 			(at 226.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -8546,7 +8598,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R7BB105"
+		(property "MPN" "CL21B105KBFNNNE"
 			(at 226.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -8557,7 +8609,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 226.06 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -8667,419 +8719,6 @@
 			(project "LandyHeater"
 				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
 					(reference "TP2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 142.24 134.62 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "9b64dd60-25f8-48ca-9fa9-d9e1de5fb44f")
-		(property "Reference" "C4"
-			(at 145.64 133.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1nF"
-			(at 146.19 135.89 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 143.21 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 142.24 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "DNP, X7R 50 V 0603"
-			(at 142.24 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9cbcb44a-5296-4bac-9595-189a53059008")
-		)
-		(pin "2"
-			(uuid "dd978b69-f99d-4381-bbfe-3e7e2543797f")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "C4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 149.86 129.54 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9f490eb4-297a-4e08-925b-91610c94ca63")
-		(property "Reference" "R6"
-			(at 153.26 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3.3k"
-			(at 154.91 130.81 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 148.08 129.54 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 149.86 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 149.86 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "0603, 1 %, 0,1 W"
-			(at 149.86 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22978"
-			(at 149.86 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF3301T5E"
-			(at 149.86 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 149.86 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d79b91c4-7d90-4014-9509-b136ab2b806b")
-		)
-		(pin "2"
-			(uuid "4c624b0c-c8f2-49d0-aa13-c0e1fa0bda8b")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "R6")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:SS16")
-		(at 162.56 96.52 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim yes)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a0384d38-5bd6-4402-95f4-e09cc4c2bc81")
-		(property "Reference" "D4"
-			(at 165.96 95.25 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SS16"
-			(at 167.06 97.79 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 158.12 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf"
-			(at 162.56 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "60V 1A Schottky Diode, SMA"
-			(at 162.56 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Hinweis" "Kein Modell eingebunden; fuer die Schaltungsfunktion nicht simulationsrelevant"
-			(at 162.56 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SS16"
-			(at 162.56 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "MDD"
-			(at 162.56 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C2481"
-			(at 162.56 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3d273f0e-8b5d-451c-8618-89c74ee8cb39")
-		)
-		(pin "2"
-			(uuid "fbec13fb-9163-42fd-8ebc-0527b7c9de11")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "D4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 106.68 133.35 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "a3d551db-5483-46a5-8362-65fd9bb60d41")
-		(property "Reference" "#PWR017"
-			(at 106.68 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 106.68 138.43 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 106.68 133.35 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "04c599cc-1fc5-45ec-93a6-d4f8813b0a61")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -9364,255 +9003,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Power_Protection:TPD2EUSB30")
-		(at 78.74 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim yes)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b27b7229-bd61-4a44-8a9e-cecc5594f404")
-		(property "Reference" "U1"
-			(at 78.74 133.35 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TPD2EUSB30DRTR"
-			(at 78.74 132.08 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:Texas_DRT-3"
-			(at 59.69 129.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tpd2eusb30a.pdf"
-			(at 78.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "2-Channel ESD Protection for Super-Speed USB 3.0 Interface, DRT-3"
-			(at 78.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Hinweis" "Kein ngspice-taugliches Herstellermodell (nur verschluesselt oder nicht verfuegbar)"
-			(at 78.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TPD2EUSB30DRTR"
-			(at 78.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Texas Instruments"
-			(at 78.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C97502"
-			(at 78.74 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e70c86d0-80fb-44cb-b3e3-56959fbc88f3")
-		)
-		(pin "2"
-			(uuid "aaa4346f-fa4f-4a7c-9a10-ac6854a72990")
-		)
-		(pin "3"
-			(uuid "912023f8-495a-4875-a404-11e7100d5fb8")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "U1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 106.68 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b6a84a05-6a65-4c42-95de-0eda4151437f")
-		(property "Reference" "R3"
-			(at 110.08 113.03 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100k"
-			(at 111.18 115.57 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 104.9 114.3 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 106.68 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Spez" "0603, 1 %, 0,1 W"
-			(at 106.68 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25803"
-			(at 106.68 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "0603WAF1003T5E"
-			(at 106.68 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "UNI-ROYAL"
-			(at 106.68 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a0fdf997-2bb8-47cd-9918-a127f3e361ab")
-		)
-		(pin "2"
-			(uuid "247647d7-73bb-4b75-bebc-5ec98ce5aa36")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "R3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:+3V3")
 		(at 266.7 68.58 0)
 		(unit 1)
@@ -9764,7 +9154,7 @@
 				)
 			)
 		)
-		(property "MPN" "SMBJ18CA"
+		(property "MPN" "SMBJ18CA/TR13"
 			(at 43.18 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -10039,129 +9429,6 @@
 			(project "LandyHeater"
 				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
 					(reference "#FLG04")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Diode:ESD5Zxx")
-		(at 73.66 113.03 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim yes)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d4d9698d-11f2-4cdb-a31b-bbabc19b725f")
-		(property "Reference" "D3"
-			(at 70.26 111.76 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ESD5Z5.0"
-			(at 66.96 114.3 270)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-523"
-			(at 69.21 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pdf/datasheet/esd5z2.5t1-d.pdf"
-			(at 73.66 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "ESD Protection Diode, SOD-523"
-			(at 73.66 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Sim.Hinweis" "Kein Modell eingebunden; fuer die Schaltungsfunktion nicht simulationsrelevant"
-			(at 73.66 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "ESD5Z5.0T1G"
-			(at 73.66 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "onsemi"
-			(at 73.66 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C82044"
-			(at 73.66 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "8d487e48-4257-44e3-89c9-50c13bf7d1b3")
-		)
-		(pin "2"
-			(uuid "75b1281b-1f80-45da-9071-471af7f56ba1")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -10792,7 +10059,7 @@
 				)
 			)
 		)
-		(property "Value" "10uF"
+		(property "Value" "4.7uF"
 			(at 180.31 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10846,7 +10113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C531431"
+		(property "LCSC" "C29823"
 			(at 175.26 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10857,7 +10124,7 @@
 				)
 			)
 		)
-		(property "MPN" "CGA5L1X7R1H106KT0Y0N"
+		(property "MPN" "1206B475K500NT"
 			(at 175.26 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -10868,7 +10135,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK"
+		(property "Manufacturer" "FH"
 			(at 175.26 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11018,83 +10285,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 114.3 138.43 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fdd4d5e1-818e-46b3-9933-9d7daa43e515")
-		(property "Reference" "#PWR018"
-			(at 114.3 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 114.3 143.51 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 114.3 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 114.3 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 114.3 138.43 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "08c27bd6-b14d-4a23-bfa4-3ac3017850ba")
-		)
-		(instances
-			(project "LandyHeater"
-				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
-					(reference "#PWR018")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 69.85 62.23 0)
 		(unit 1)
@@ -11115,7 +10305,7 @@
 				)
 			)
 		)
-		(property "Value" "1uF"
+		(property "Value" "2.2uF"
 			(at 74.9 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11125,7 +10315,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 70.81 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -11158,7 +10348,7 @@
 				)
 			)
 		)
-		(property "Spez" "X7R 50 V 0603, 1 uF (Stoerspannung 1 MHz, V-04)"
+		(property "Spez" "X7R 50 V 1206, 2,2 uF (Stoerspannung 1 MHz, V-04)"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11169,7 +10359,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5199872"
+		(property "LCSC" "C50254"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11180,7 +10370,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B105KB8NQNC"
+		(property "MPN" "CL31B225KBHNNNE"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11294,9 +10484,2922 @@
 			)
 		)
 	)
-	(sheet_instances
+	  (symbol (lib_id "Transistor_FET:AO3401A") (at 114.3 111.76 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "6495efa9-0268-46a6-a853-daecf88925f1")
+    (property "Reference" "Q2"
+      (at 116.205 106.68 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Value" "AO3401A"
+      (at 114.3 106.68 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 112.395 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    					(italic yes)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+      (at 110.49 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+      (at 114.3 111.76 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "LCSC" "C15127"
+    	(at 114.3 111.76 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "AO3401A"
+    	(at 114.3 111.76 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "AOS"
+    	(at 114.3 111.76 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "57ff073c-a752-4595-b186-9f60f391d10a"))
+    (pin "2" (uuid "c5248e39-5a5a-442e-a4e7-6ca27b4a89fe"))
+    (pin "3" (uuid "ad05ed0b-9bac-4d3e-addd-36b40b0fbac0"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "Q2")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Transistor_FET:AO3401A") (at 137.16 111.76 90) (mirror y) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "353556a9-7d97-4c6f-88c5-ad2a9f703202")
+    (property "Reference" "Q3"
+      (at 139.065 106.68 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Value" "AO3401A"
+      (at 137.16 106.68 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 135.255 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    					(italic yes)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3401A.pdf"
+      (at 133.35 106.68 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Description" "-4.0A Id, -30V Vds, P-Channel MOSFET, SOT-23"
+      (at 137.16 111.76 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "LCSC" "C15127"
+    	(at 137.16 111.76 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "AO3401A"
+    	(at 137.16 111.76 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "AOS"
+    	(at 137.16 111.76 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "97406350-2c41-4465-9038-d8273c23f16a"))
+    (pin "2" (uuid "16661c5e-6af3-4994-b663-c9fccf7c49c4"))
+    (pin "3" (uuid "66f0d240-52e6-4850-9c30-6eb47d3d5ab4"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "Q3")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Transistor_FET:AO3400A") (at 111.76 129.54 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "d7ac2322-528a-426f-baeb-967a7ff0417b")
+    (property "Reference" "Q4"
+      (at 116.84 128.27 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+				(justify left)
+    			)
+    )
+    (property "Value" "AO3400A"
+      (at 116.84 130.81 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+				(justify left)
+    			)
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+      (at 116.84 127.635 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    					(italic yes)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+      (at 116.84 125.73 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    				(justify left)
+    			)
+    )
+    (property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+      (at 111.76 129.54 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "LCSC" "C20917"
+    	(at 111.76 129.54 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "AO3400A"
+    	(at 111.76 129.54 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "AOS"
+    	(at 111.76 129.54 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "ba6f754b-cf3b-4a34-a180-2435abba4866"))
+    (pin "2" (uuid "9b02d770-01a4-41db-a778-ce143faf5146"))
+    (pin "3" (uuid "8680ed5c-d4e3-415f-bb90-f7ffb9e14ea0"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "Q4")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:R") (at 114.3 120.65 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "9f330706-f411-407d-b3ad-06483d2fadf8")
+    (property "Reference" "R3"
+      (at 115.57 119.38 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "220k"
+      (at 115.57 121.92 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 112.522 120.65 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 114.3 120.65 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Resistor"
+      (at 114.3 120.65 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C22961"
+    	(at 114.3 120.65 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "0603WAF2203T5E"
+    	(at 114.3 120.65 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "UNI-ROYAL"
+    	(at 114.3 120.65 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "c966f0a3-1ddc-40a7-92b2-1c6470cfd3fc"))
+    (pin "2" (uuid "ea1419d4-628c-4737-8e31-32a978f8cf3d"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "R3")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:R") (at 127 113.03 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "d8121468-926f-4cf8-b959-67e4951aee40")
+    (property "Reference" "R4"
+      (at 127 104.14 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Value" "1M"
+      (at 127 106.68 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 125.222 113.03 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 127 113.03 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Resistor"
+      (at 127 113.03 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C22935"
+    	(at 127 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "0603WAF1004T5E"
+    	(at 127 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "UNI-ROYAL"
+    	(at 127 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "c82fbd95-9b3e-4908-b04b-a894da2ebc47"))
+    (pin "2" (uuid "f84ce9d6-c6b2-4e64-9b5e-937499102a8d"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "R4")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 121.92 113.03 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "fe6b16a1-701e-4270-a666-3002b94764c3")
+    (property "Reference" "C3"
+      (at 124.46 120.65 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "470nF"
+      (at 124.46 123.19 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 122.885 109.22 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 121.92 113.03 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 121.92 113.03 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C1623"
+    	(at 121.92 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "CL10B474KA8NNNC"
+    	(at 121.92 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "Samsung Electro-Mechanics"
+    	(at 121.92 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "0db575cd-9911-49a9-bfd4-fe81b59faebb"))
+    (pin "2" (uuid "93147a64-3265-4486-b8d2-2ee048b252fd"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C3")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 143.51 116.84 90) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "071926e8-cfce-4409-9e8a-86c2ce126ece")
+    (property "Reference" "C4"
+      (at 143.51 113.665 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Value" "10nF"
+      (at 143.51 120.65 90)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 139.7 115.875 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 143.51 116.84 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 143.51 116.84 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C57112"
+    	(at 143.51 116.84 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "0603B103K500NT"
+    	(at 143.51 116.84 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "FH"
+    	(at 143.51 116.84 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "ab41d5af-7c5d-4756-863f-dab9520d3164"))
+    (pin "2" (uuid "74baa8b9-220f-45a8-8823-5c4573df2616"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C4")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:R") (at 106.68 114.3 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "66983c30-d68d-4571-b47b-5acb3f5ad274")
+    (property "Reference" "R5"
+      (at 104.775 113.03 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify right)
+				)
+    )
+    (property "Value" "10k"
+      (at 104.775 115.57 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify right)
+				)
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 104.902 114.3 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 106.68 114.3 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Resistor"
+      (at 106.68 114.3 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C25804"
+    	(at 106.68 114.3 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "0603WAF1002T5E"
+    	(at 106.68 114.3 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "UNI-ROYAL"
+    	(at 106.68 114.3 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "cab1b0f3-0280-48a8-9abd-332328b79b14"))
+    (pin "2" (uuid "128332d1-708f-48b7-9a96-75520614e49c"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "R5")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:R") (at 106.68 133.35 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "3cbc3db5-a39b-445b-a40f-5229806210d2")
+    (property "Reference" "R6"
+      (at 104.775 132.08 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify right)
+				)
+    )
+    (property "Value" "100k"
+      (at 104.775 134.62 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify right)
+				)
+    )
+    (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+      (at 104.902 133.35 90)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 106.68 133.35 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Resistor"
+      (at 106.68 133.35 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C25803"
+    	(at 106.68 133.35 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "0603WAF1003T5E"
+    	(at 106.68 133.35 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "UNI-ROYAL"
+    	(at 106.68 133.35 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "8fe44ab6-68ff-4370-93c3-6e257efc93c2"))
+    (pin "2" (uuid "38aa6830-ae60-48fb-b2c0-4e573e1ca3ad"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "R6")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 152.4 113.03 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "c4578a48-f00f-4ab1-b365-dca2ffffb32e")
+    (property "Reference" "C5"
+      (at 154.305 112.395 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "4.7uF"
+      (at 154.305 114.935 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+      (at 153.365 109.22 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 152.4 113.03 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 152.4 113.03 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C19666"
+    	(at 152.4 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "CL10A475KO8NNNC"
+    	(at 152.4 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "Samsung Electro-Mechanics"
+    	(at 152.4 113.03 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "a9f72a92-bb49-4dda-975a-b45a09300a83"))
+    (pin "2" (uuid "500e4523-b871-44fe-af0d-9b473f3f2989"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C5")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Connector:TestPoint") (at 157.48 109.22 0) (unit 1)
+    (body_style 1) (exclude_from_sim yes) (in_bom no) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "0d93a723-bafc-4248-8036-06eb20cf82ed")
+    (property "Reference" "TP6"
+      (at 156.21 103.505 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify right)
+				)
+    )
+    (property "Value" "VBUS_PROT"
+      (at 156.21 106.045 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify right)
+				)
+    )
+    (property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+      (at 162.56 109.22 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 162.56 109.22 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "test point"
+      (at 157.48 109.22 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (pin "1" (uuid "007bdeac-356b-4c66-a382-0cc0413075dc"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "TP6")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Power_Protection:SRV05-4") (at 86.36 147.32 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "6318d205-d2b4-46ed-bdd2-d92dc5cb22e5")
+    (property "Reference" "U1"
+      (at 76.2 158.75 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+				(justify left)
+    			)
+    )
+    (property "Value" "SRV05-4"
+      (at 91.44 158.75 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+				(justify left)
+    			)
+    )
+    (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+      (at 104.14 135.89 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Datasheet" "http://www.onsemi.com/pub/Collateral/SRV05-4-D.PDF"
+      (at 86.36 147.32 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Description" "ESD Protection Diodes with Low Clamping Voltage, SOT-23-6"
+      (at 86.36 147.32 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "LCSC" "C85364"
+    	(at 86.36 147.32 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "SRV05-4-P-T7"
+    	(at 86.36 147.32 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "PROTEK"
+    	(at 86.36 147.32 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "fe7e819f-f8c2-4d4e-98a7-862d41cc8479"))
+    (pin "2" (uuid "c869bfb5-eba9-46e6-8810-d153b7914389"))
+    (pin "3" (uuid "10a07e6e-d69c-4618-92a1-112d6c83f2d6"))
+    (pin "4" (uuid "4d42d621-3b8d-43d9-9ed3-bbb03f2c2950"))
+    (pin "5" (uuid "4ed85415-ccde-4ff9-9ff4-3865ad890612"))
+    (pin "6" (uuid "588b9f7c-dc30-4bd6-9bd4-5a67dcf703c8"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "U1")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 240.03 88.9 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "b08715ad-5e1e-4729-895b-6249253522e6")
+    (property "Reference" "C29"
+      (at 241.935 87.63 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "4.7uF"
+      (at 241.935 90.17 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 240.995 85.09 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 240.03 88.9 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 240.03 88.9 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C29823"
+    	(at 240.03 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "1206B475K500NT"
+    	(at 240.03 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "FH"
+    	(at 240.03 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Spez" "X7R 50 V 1206"
+    	(at 240.03 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "db49c384-64bc-41df-b9d4-8bea2192e48a"))
+    (pin "2" (uuid "7e017d2b-1c11-43e4-b0d0-b2c391a61927"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C29")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 250.19 88.9 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "ecddab8c-339c-4d56-ad17-634d2a1b51f9")
+    (property "Reference" "C30"
+      (at 252.095 87.63 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "4.7uF"
+      (at 252.095 90.17 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 251.155 85.09 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 250.19 88.9 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 250.19 88.9 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C29823"
+    	(at 250.19 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "1206B475K500NT"
+    	(at 250.19 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "FH"
+    	(at 250.19 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Spez" "X7R 50 V 1206"
+    	(at 250.19 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "96b64b34-aafa-46b4-9c94-f0b45427a710"))
+    (pin "2" (uuid "8e4ac880-12cb-456d-98d6-ebd474a0bc6d"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C30")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 260.35 88.9 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "fcceb722-0baf-4a28-a15b-113f2bf9d627")
+    (property "Reference" "C31"
+      (at 262.255 87.63 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "4.7uF"
+      (at 262.255 90.17 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 261.315 85.09 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 260.35 88.9 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 260.35 88.9 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C29823"
+    	(at 260.35 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "1206B475K500NT"
+    	(at 260.35 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "FH"
+    	(at 260.35 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Spez" "X7R 50 V 1206"
+    	(at 260.35 88.9 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "17cf7a34-c5f8-44d5-b44a-0251c4faeab4"))
+    (pin "2" (uuid "703755a8-222d-4b06-8187-8e2ee464c93d"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C31")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:C") (at 177.8 85.09 0) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "e7a65350-876a-44b5-bc42-dec131747902")
+    (property "Reference" "C28"
+      (at 179.705 83.82 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Value" "4.7uF"
+      (at 179.705 86.36 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				(justify left)
+				)
+    )
+    (property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+      (at 178.765 81.28 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Datasheet" ""
+      (at 177.8 85.09 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "Description" "Unpolarized capacitor"
+      (at 177.8 85.09 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+    )
+    (property "LCSC" "C29823"
+    	(at 177.8 85.09 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "1206B475K500NT"
+    	(at 177.8 85.09 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "FH"
+    	(at 177.8 85.09 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Spez" "X7R 50 V 1206"
+    	(at 177.8 85.09 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "200edcc4-28cd-4307-9be6-1a0893526915"))
+    (pin "2" (uuid "6c8dec70-5e55-4ab7-9d57-d5cce99fdb36"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "C28")
+          (unit 1)
+        )
+      )
+    )
+  )
+    (symbol (lib_id "Device:D_Schottky") (at 162.56 96.52 270) (unit 1)
+    (body_style 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (dnp no)
+    (uuid "94a27790-a0b7-468e-b6a5-cb08e5eb22e0")
+    (property "Reference" "D4"
+      (at 160.02 96.52 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Value" "B5819W"
+      (at 165.1 96.52 0)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Footprint" "Diode_SMD:D_SOD-123"
+      (at 162.56 96.52 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Datasheet" ""
+      (at 162.56 96.52 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "Description" "Schottky diode"
+      (at 162.56 96.52 0)
+      (hide yes)
+      (show_name no)
+      (do_not_autoplace no)
+      (effects
+    				(font
+    					(size 1.27 1.27)
+    				)
+    			)
+    )
+    (property "LCSC" "C8598"
+    	(at 162.56 96.52 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "MPN" "B5819W SL"
+    	(at 162.56 96.52 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (property "Manufacturer" "JSCJ"
+    	(at 162.56 96.52 0)
+    	(hide yes)
+    	(show_name no)
+    	(do_not_autoplace no)
+    	(effects
+    		(font
+    			(size 1.27 1.27)
+    		)
+    	)
+    )
+    (pin "1" (uuid "0547b845-ac6a-4af7-bcdd-1aa79060348a"))
+    (pin "2" (uuid "83d51a60-1b36-4693-a881-f7538c0e2228"))
+    (instances
+      (project "LandyHeater"
+        (path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+          (reference "D4")
+          (unit 1)
+        )
+      )
+    )
+  )
+  (sheet_instances
 		(path "/"
 			(page "1")
 		)
 	)
-)
+
+	(wire
+		(pts
+			(xy 50.8 109.22) (xy 109.22 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3258a549-a3c0-4a4a-b7a9-d536170b59d5")
+	)
+	(wire
+		(pts
+			(xy 106.68 118.11) (xy 106.68 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03225629-3831-46c9-9653-63490fa2a5e0")
+	)
+	(wire
+		(pts
+			(xy 119.38 109.22) (xy 132.08 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "641e5a1b-46f7-4f80-944f-d638930405d3")
+	)
+	(junction
+		(at 121.92 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "17b5b7ac-2b45-41c9-b57a-225c64a648f5")
+	)
+	(junction
+		(at 127 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7593ee20-a524-42d2-bf9e-231d7d653783")
+	)
+	(wire
+		(pts
+			(xy 114.3 116.84) (xy 139.7 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5951b90-0295-48c6-922c-20fa8ed2d00b")
+	)
+	(junction
+		(at 121.92 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "823b3e14-82b1-4efa-919b-1f92628e1674")
+	)
+	(junction
+		(at 127 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5244905d-21b9-4e81-b556-ec78af34d07e")
+	)
+	(junction
+		(at 137.16 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cad9368d-c318-4f59-8227-3a854ea6e8aa")
+	)
+	(wire
+		(pts
+			(xy 147.32 116.84) (xy 147.32 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8350ce3e-1881-490f-9e85-0fdd32709ce2")
+	)
+	(wire
+		(pts
+			(xy 142.24 109.22) (xy 165.1 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef759eb2-d6d8-46f7-93e5-ef276b5c73da")
+	)
+	(junction
+		(at 147.32 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4bdd39f8-1f87-4b0d-8b6c-fca8c7c0b633")
+	)
+	(junction
+		(at 152.4 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c652ab59-b7e4-4007-8354-101ab6877249")
+	)
+	(junction
+		(at 157.48 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a197e920-a437-4f79-9408-74c5e4ca670e")
+	)
+	(junction
+		(at 162.56 109.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e0502200-5ae9-4768-939c-63617c7d1ab5")
+	)
+	(wire
+		(pts
+			(xy 162.56 109.22) (xy 162.56 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "896b77b4-4197-4704-914a-6974f7403c41")
+	)
+	(global_label "VBUS_PROT"
+		(shape output)
+		(at 165.1 109.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "3dd047d4-038c-4002-94c5-9194c4eac78d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 165.1 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 114.3 134.62 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "981a3074-8f33-465d-83eb-d591acec0727")
+		(property "Reference" "#PWR014"
+			(at 114.3 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 114.3 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 114.3 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 114.3 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 114.3 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed803dfd-0d46-40c4-9b7d-640bbf35ab0d")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 106.68 137.16 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1a200898-13c3-4e66-8ec6-cc47d5ce2a55")
+		(property "Reference" "#PWR015"
+			(at 106.68 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 106.68 142.24 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 106.68 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 106.68 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 106.68 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f76719a7-6862-48f7-a316-9384e47d5556")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 152.4 116.84 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ef5a50cd-3648-4fa4-a140-7d88d2631f02")
+		(property "Reference" "#PWR017"
+			(at 152.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 121.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 152.4 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2df5cf40-d766-4af2-9bb8-385c15f713b6")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 68.58 127) (xy 68.58 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "def5fcae-ef31-4cdb-8380-195d71901ed8")
+	)
+	(wire
+		(pts
+			(xy 68.58 144.78) (xy 73.66 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09d2903c-ca9c-4adf-a84a-e76f23639b3b")
+	)
+	(wire
+		(pts
+			(xy 88.9 121.92) (xy 88.9 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4307cc83-4cb9-4c9d-a184-85da35d1447b")
+	)
+	(wire
+		(pts
+			(xy 88.9 133.35) (xy 101.6 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5df705d-5ee2-462f-bd44-b29617989303")
+	)
+	(wire
+		(pts
+			(xy 101.6 133.35) (xy 101.6 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bc60d59-e79a-4a87-a17f-971c7459a655")
+	)
+	(wire
+		(pts
+			(xy 101.6 144.78) (xy 99.06 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58858bfa-94ea-4a2b-97e2-c6914d18a16b")
+	)
+	(wire
+		(pts
+			(xy 86.36 134.62) (xy 86.36 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb67c02c-43ca-42df-a18e-e880b699eb7b")
+	)
+	(label "USB_VBUS"
+		(at 86.36 132.08 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5a91d609-3f51-4fbb-8181-f65847fb0c19")
+	)
+	(no_connect
+		(at 73.66 149.86)
+		(uuid "a72b4330-986b-4c63-8b74-5179de6a5373")
+	)
+	(no_connect
+		(at 99.06 149.86)
+		(uuid "d0299cc4-ea2b-49ac-91cc-4ddd28e12c18")
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 86.36 160.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f631cf1c-8bee-4e28-a90a-e2af6094e0ee")
+		(property "Reference" "#PWR018"
+			(at 86.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 86.36 165.1 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 86.36 160.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "29d7ef15-1807-4563-965b-af9b4acecf02")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:+3V3")
+		(at 240.03 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "6cd0166b-2460-445b-a585-01e7564ed79c")
+		(property "Reference" "#PWR019"
+			(at 240.03 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_CORE"
+			(at 240.03 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 240.03 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 240.03 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "127e0852-fec4-4c2c-a4b3-4764b82e6811")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 240.03 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "177c6086-eaba-49ac-b802-10a33b5f9795")
+		(property "Reference" "#PWR020"
+			(at 240.03 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 240.03 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 240.03 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 240.03 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f1aeb5a4-e088-4572-b00f-77f589ca0347")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:+3V3")
+		(at 250.19 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cbadaaa3-b6ff-44f0-8eff-43414ddb6ff9")
+		(property "Reference" "#PWR021"
+			(at 250.19 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_CORE"
+			(at 250.19 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 250.19 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "07f5550b-0ac1-4289-989b-466b21521009")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 250.19 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c4c26a3c-ae35-4d46-b2e6-68b52c2681c0")
+		(property "Reference" "#PWR022"
+			(at 250.19 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 250.19 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 250.19 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 250.19 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "19215e48-d21b-481e-a69f-7cbebc03b6a1")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:+3V3")
+		(at 260.35 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1b1f8cff-0ce4-409e-b5f5-30c3e6b9fd42")
+		(property "Reference" "#PWR026"
+			(at 260.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_CORE"
+			(at 260.35 80.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 260.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 260.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "18406af1-ec52-4e52-bc3e-877b83b54c2b")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 260.35 92.71 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "29a71c1a-a3e8-4665-84f0-6f6ee687be9e")
+		(property "Reference" "#PWR027"
+			(at 260.35 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 260.35 97.79 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 260.35 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 260.35 92.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1773df92-2fed-4f74-b883-8c4ac6846808")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:VCC")
+		(at 177.8 81.28 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "10f6a661-d633-44ee-b48e-36da20592695")
+		(property "Reference" "#PWR028"
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "VIN_SYS"
+			(at 177.8 76.2 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"VCC\""
+			(at 177.8 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "22cac631-3965-46ad-8d95-e90a202c7ebe")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+(symbol
+		(lib_id "power:GND")
+		(at 177.8 88.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d64283d6-82b5-4dd1-9777-f814c2350972")
+		(property "Reference" "#PWR029"
+			(at 177.8 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 177.8 93.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 177.8 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 177.8 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 177.8 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "146d292e-db12-406f-a2e4-416e28570937")
+		)
+		(instances
+			(project "LandyHeater"
+				(path "/f79b4c10-b95d-476a-8de2-bd665410a76d/c39d3920-4fd8-4364-ab23-17d6e9c351a7"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	))
