@@ -65,18 +65,24 @@ def main():
     # BOM aus dem Schaltplan
     tmp = os.path.join(tempfile.mkdtemp(), 'n.xml')
     run('sch', 'export', 'netlist', '--format', 'kicadxml', '-o', tmp, sch)
-    groups = defaultdict(list); missing = []
+    groups = defaultdict(list); missing = []; comments = {}; mpns = {}
     for c in ET.parse(tmp).getroot().iter('comp'):
         ref = c.get('ref'); props = {p.get('name') for p in c.iter('property')}
         if skip(ref, 'dnp' in props) or 'exclude_from_bom' in props: continue
         f = {x.get('name'): x.text for x in c.iter('field')}
         code = f.get('LCSC') or ''
         if not code: missing.append(ref)
-        groups[(c.findtext('value'), (c.findtext('footprint') or '').split(':')[-1], code)].append(ref)
+        # eine Zeile je LCSC-Nummer: gleiche Teile mit verschiedenen Werten (SW1–3 RESET/BOOT/DIAG) würde JLCPCB sonst
+        # je Zeile mit der Gesamtmenge berechnen (Angebot 16.10.2026: 3 × 15 Taster statt 15)
+        fp = (c.findtext('footprint') or '').split(':')[-1]
+        key = (fp, code, '' if code else c.findtext('value'))
+        groups[key].append(ref); comments.setdefault(key, set()).add(c.findtext('value')); mpns[key] = f.get('MPN') or c.findtext('value')
     nat = lambda r: (re.match(r'[A-Z]+', r).group(0), int(re.sub(r'\D', '', r) or 0))
     with open(os.path.join(OUT, 'LandyHeater_RevB_BOM_JLCPCB.csv'), 'w', newline='') as fh:
         w = csv.writer(fh); w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
-        for (val, fp, code), refs in sorted(groups.items(), key=lambda x: nat(sorted(x[1], key=nat)[0])):
+        for key, refs in sorted(groups.items(), key=lambda x: nat(sorted(x[1], key=nat)[0])):
+            fp, code = key[0], key[1]
+            val = next(iter(comments[key])) if len(comments[key]) == 1 else mpns[key]
             w.writerow([val, ','.join(sorted(refs, key=nat)), fp, code])
 
     # CPL aus der Platine (Bauteilmitte = Footprint-Ursprung; Y nach oben wie in KiCad-Positionsdateien)
