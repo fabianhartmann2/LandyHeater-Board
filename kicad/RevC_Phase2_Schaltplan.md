@@ -71,17 +71,38 @@ Beide Richtungen sind invertiert → Firmware: UART-Signalinvertierung (TX und R
 VIN_SYS ≤ 28,1 V (LMR43610 ≤ 36 V); D2 sperrt ≤ 44,8 V (SS210 100 V). Ohne C1 stiege VIN_SYS auf 33,5–35,5 V und
 fiele bei Puls 1 auf 1–2 V → **C1 (47 µF Elko, Extended) bleibt**.
 
+**V-03 AUTOTERM-Versorgung mit 78L05** (`sim/v03_autoterm.py`, Iq 5,5 mA ungünstig, Last R36 1,06 mA):
+AUTOTERM_5V_F = 5,00 V ab 9 V an J2.1; Stromaufnahme aus der Heizungsleitung 7,2–7,9 mA bei 9–16 V (Rev B ≈ 1 mA,
+TPS7B69 Iq 15 µA). Pulse 2a/1/3a/3b und ESD 8 kV: U10-Eingang ≤ 22,0 V (78L05 ≤ 30 V), nie negativ (D22),
+5V_F bleibt 5,00 V, D7 unter seiner Pulsgrenze. 24 V DC an J2.1 ist keine Anforderung (P-01), D7 leitet dort.
+
+**V-04 Buck mit Rev-C-Kondensatoren** (`sim/v04_buck.py`, ungünstige Datenblattwerte): Spulenstrom max. 1,24 A bei
+1 A (Grenze 1,4 A, Isat 2,4 A), Ausgangswelligkeit ≤ 1,5 mV, Wirkungsgrad 86–92 %. Störspannung an der 12-V-Leitung
+bei 1 MHz **45,7 dBµV** (Rev B 51,2 dBµV), 2 MHz 24,1 dBµV.
+
+**2N7002 an der Schwellgrenze** (VGS(th) 2,5 V, Gate 3,3 V): LED-Strom unverändert 10,1–10,8 mA, Spannungsabfall
+an Q16 ≤ 0,34 V.
+
+**Nicht simuliert** (kein brauchbares Modell, Nachweis über Datenblatt/Rechnung): Regelschleife LMR43610
+(TI-Modell verschlüsselt → Tabelle 9-2), ESP32, PCF8563-Oszillator (Lastkapazität gerechnet), ESD-Klemmung SRV05-4
+(Datenblatt), RC-Reset (τ = 10 ms). Die Halbleitermodelle sind Ersatzmodelle aus Datenblattwerten (MOSFET Level 1
+an beiden Schwellgrenzen), keine Herstellermodelle.
+
 ## 3. Datenblattprüfung (Auszug)
 
 | Bauteil | Prüfpunkt | Wert | Ergebnis |
 |---|---|---|---|
+| LMR43610 (TI SNVSBY5B 9.2.2) | CIN ≥ 4,7 µF keramisch, Nennspannung ≥ VIN max (besser 2×) + 100 nF nah | C6 + C28 2 × 4,7 µF 50 V, C7 100 nF | ✓ |
+| LMR43610 Tab. 9-2 (1 MHz, 3,3 V) | COUT nominal 1 × 22 µF, minimal 2 × 10 µF, max. ≈ 10 × Auslegung | 5 × 4,7 µF + 2 × 22 µF = 67,5 µF Nennwert | ✓ |
+| LMR43610 Tab. 9-2 | CBOOT 100 nF, CVCC 1 µF | C9, C8 | ✓ |
+| LMR43610 Tab. 9-2 | L 8,2 µH | 6,8 µH (Rev B, freigegeben; 8,2 µH in der FAUL0420-Reihe nicht lieferbar) | Welligkeit 41–50 % statt 20–40 %, Spitzenstrom 1,24 A < 1,4 A – akzeptiert |
 | PCF8563T (NXP) | Quarz CL 7–12,5 pF, Rs ≤ 100 kΩ, Ctrim 5–25 pF an OSCI | 12,5 pF, 70 kΩ, 18 pF | ✓ |
 | PCF8563T | IDD 0,25–0,5 µA; I²C-Eingänge bis 6,5 V unabhängig von VDD (P-09) | | ✓ |
-| 78L05 (UTC) | VIN max 30 V, Dropout 1,7 V | AUTOTERM_12V ≤ 22,4 V (V-03) | ✓ |
+| 78L05 (UTC) | VIN max 30 V, Dropout 1,7 V, Iq 2–5,5 mA, CIN 0,33 µF / COUT 0,1 µF empfohlen | U10-Eingang ≤ 22,0 V (V-03), C20 1 µF, C27 10 µF; Iq aus der Heizungsleitung | ✓ |
 | SRV05-4 | 5 V Arbeitsspannung, 3,5 pF, IEC 61000-4-2 8 kV Kontakt, IR ≤ 5 µA | USB, UART, 1-Wire, Taster | ✓ |
 | MMBT5401 | 150 V, 600 mA, Pd 300 mW, RθJA 417 K/W | siehe Abschnitt 7 | ✓ mit Layoutauflage |
 | AO3401A / AO3400A | 30 V, VGS ±12 V | Gate-Ansteuerung ≤ 12 V nur bei Q7 (5 V) und Q2/Q3 (≤ 5,5 V) | ✓ |
-| 2N7002 | 60 V, VGS(th) ≤ 2,5 V | Gate 3,3 V aus GPIO | ✓ |
+| 2N7002 | 60 V, VGS(th) 1,0–2,5 V; RDS(on) nur bei 4,5/10 V spezifiziert | Gate 3,3 V aus GPIO; größter Strom Q16 11 mA, an der Schwellgrenze simuliert (Abschnitt 2) | ✓ |
 | 1N4148WS | IR ≤ 25 nA bei 20 V (G-05 ≤ 5 µA) | | ✓ |
 | KT-0603R | IF max 20 mA | Diagnose/Status 0,5–1,5 mA | ✓ |
 
