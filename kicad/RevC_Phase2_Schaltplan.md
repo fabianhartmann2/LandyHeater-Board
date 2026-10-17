@@ -85,11 +85,18 @@ Rechnerisch mit ±20 % Toleranz: 22–40 % bei 10–16 V. Bei USB-Betrieb (VIN_S
 physikalisch bedingt bei 9–14 %; TI legt die Auslegung auf VIN = 13,5 V (Tab. 9-2, Fußnote 2), kleinere Welligkeit
 ist für Stabilität und Strombegrenzung unkritisch.
 
+**V-06 Netzsprung 10 ↔ 14 V** (`sim/v06_netzsprung.py`, z. B. Ladegerät schaltet zu): gemitteltes Modell der
+Spitzenstromregelung des LMR43610, Regelbandbreite eingegabelt 15 kHz (ungünstig) / 50 kHz, Sprung in 1 µs bzw. 100 µs,
+Last 50 mA und 650 mA: 3V3_CORE weicht höchstens **3,8 mV** ab. Sprung zusammen mit WLAN-Sendeburst 0,1 → 0,65 A:
+3,195–3,402 V (fast ganz durch den Lastsprung). Grenze 3,0–3,6 V eingehalten. Fällt die Batterie von 14 auf 10 V,
+hält D2 die Ladung in C1; VIN_SYS sinkt nur mit dem Laststrom. Statisch garantiert TI 3,27–3,33 V für VIN 3,6–36 V;
+VIN_SYS bleibt bei allen V-01-Pulsen in 4,8–28,1 V, also im Regelbereich (Dropout 0,2 V bei 1 A).
+
 **2N7002 an der Schwellgrenze** (VGS(th) 2,5 V, Gate 3,3 V): LED-Strom unverändert 10,1–10,8 mA, Spannungsabfall
 an Q16 ≤ 0,34 V.
 
-**Nicht simuliert** (kein brauchbares Modell, Nachweis über Datenblatt/Rechnung): Regelschleife LMR43610
-(TI-Modell verschlüsselt → Tabelle 9-2), ESP32, PCF8563-Oszillator (Lastkapazität gerechnet), ESD-Klemmung SRV05-4
+**Nicht simuliert** (kein brauchbares Modell, Nachweis über Datenblatt/Rechnung): Regelschleife LMR43610 nur als
+gemitteltes Ersatzmodell (V-06; TI-Modell verschlüsselt, interne Kompensation nicht veröffentlicht), ESP32, PCF8563-Oszillator (Lastkapazität gerechnet), ESD-Klemmung SRV05-4
 (Datenblatt), RC-Reset (τ = 10 ms). Die Halbleitermodelle sind Ersatzmodelle aus Datenblattwerten (MOSFET Level 1
 an beiden Schwellgrenzen), keine Herstellermodelle.
 
