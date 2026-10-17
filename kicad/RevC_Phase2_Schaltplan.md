@@ -86,7 +86,8 @@ auf ≈ 1 V Anstieg. Bei 20 V an USB läuft das Board weiter (VIN_SYS 19,7 V; Bu
 | 3a −220 V / 50 Ω | −25,3 V | 13,5 V | 38,8 V | – |
 | 3b +150 V / 50 Ω | 14,2 V | 13,5 V | 12,5 V | – |
 
-VIN_SYS ≤ 28,1 V (LMR43610 ≤ 36 V); D2 sperrt ≤ 44,8 V (SS210 100 V). Ohne C1 stiege VIN_SYS auf 33,5–35,5 V und
+VIN_SYS ≤ 28,1 V (LMR43610 ≤ 36 V); D2 sperrt ≤ 44,8 V (SS210 100 V). V-01 rechnet mit 1 W Dauerlast; mit WLAN-Last
+reicht die Pufferung bei Puls 1 ohne USB nicht (V-08). Ohne C1 stiege VIN_SYS auf 33,5–35,5 V und
 fiele bei Puls 1 auf 1–2 V → **C1 (47 µF Elko, Extended) bleibt**.
 
 **V-03 AUTOTERM-Versorgung mit 78L05** (`sim/v03_autoterm.py`, Iq 5,5 mA ungünstig, Last R36 1,06 mA):
@@ -106,8 +107,31 @@ ist für Stabilität und Strombegrenzung unkritisch.
 Spitzenstromregelung des LMR43610, Regelbandbreite eingegabelt 15 kHz (ungünstig) / 50 kHz, Sprung in 1 µs bzw. 100 µs,
 Last 50 mA und 650 mA: 3V3_CORE weicht höchstens **3,8 mV** ab. Sprung zusammen mit WLAN-Sendeburst 0,1 → 0,65 A:
 3,195–3,402 V (fast ganz durch den Lastsprung). Grenze 3,0–3,6 V eingehalten. Fällt die Batterie von 14 auf 10 V,
-hält D2 die Ladung in C1; VIN_SYS sinkt nur mit dem Laststrom. Statisch garantiert TI 3,27–3,33 V für VIN 3,6–36 V;
-VIN_SYS bleibt bei allen V-01-Pulsen in 4,8–28,1 V, also im Regelbereich (Dropout 0,2 V bei 1 A).
+hält D2 die Ladung in C1; VIN_SYS sinkt nur mit dem Laststrom. Statisch garantiert TI 3,27–3,33 V für VIN 3,6–36 V.
+
+**V-08 Gesamtsimulation der Versorgung** (`sim/v08_gesamt_versorgung.py`): 12-V-Eingang mit D1/D2/C26/FB1/C1,
+USB-Pfad (Endstand V-07), D4, Buck (Modell V-06 mit UVLO-Hysterese 3,6/3,0 V und Sanftanlauf bzw. Recovery from
+Dropout nach Datenblatt 8.3.8), Lasten gleichzeitig: ESP32 80 mA mit WLAN-Bursts 0,45 A, 1-Wire 4,5 mA, Ring-LED an.
+
+| Szenario | 3V3_CORE | VIN_SYS | Ergebnis |
+|---|---|---|---|
+| 12 V allein / USB 5 V allein / USB 4,4 V allein | 3,231–3,370 V | 11,6 / 4,5 / 3,9 V | ok |
+| USB an, 12 V zu- bzw. abgeschaltet (Quellenwechsel, P-06) | 3,231–3,370 V | 4,5…11,7 V | ok |
+| 12 V an, USB ein- bzw. ausgesteckt | 3,231–3,368 V | 11,6 V | ok |
+| USB an, Batterie 10 → 14 V in 1 µs | 3,231–3,368 V | 9,6…13,7 V | ok |
+| 12 V 2 ms unterbrochen (mit/ohne USB) | 3,231–3,368 V | ≥ 10,2 V | ok |
+| Puls 2a (+112 V) mit USB | 3,231–3,368 V | ≤ 28,1 V | ok |
+| Puls 1 (−150 V, 12 V 10 ms getrennt) mit USB | 3,231–3,369 V | ≥ 4,5 V | ok |
+| Puls 1 ohne USB / 12 V 20 ms unterbrochen ohne USB | bricht ein, danach 3,300 V ohne Überschwingen | – | Brownout-Reset (erwartet) |
+
+Die Schwankung 3,231–3,370 V kommt von den WLAN-Lastsprüngen, nicht von den Quellenereignissen. Keine Rückspeisung
+nach VBUS ohne USB (0,000 V), Ring-LED-Strom in allen Fällen 9,2–11,1 mA. **Pufferzeit** bei Ausfall der 12 V ohne
+USB: **7,1 ms** bis 3V3 < 3,0 V (C1 47 µF, WLAN-Last). Längere Unterbrechungen (z. B. ISO-Puls 1 mit getrennter
+Versorgung) führen ohne USB zu einem definierten Reset über den ESP32-Brownout (U-04); 3V3 überschreitet beim
+Wiederanlauf nie 3,6 V.
+
+**Regressionstest 17.10.2026:** V-01, V-03, V-04, V-05, V-06, V-07 und V-08 mit dem Endstand des Schaltplans neu
+gerechnet – alle Ergebnisse wie oben, keine Grenzverletzung (die Zeilen „ALT“ in V-07 zeigen den verworfenen Erstentwurf).
 
 **2N7002 an der Schwellgrenze** (VGS(th) 2,5 V, Gate 3,3 V): LED-Strom unverändert 10,1–10,8 mA, Spannungsabfall
 an Q16 ≤ 0,34 V.
