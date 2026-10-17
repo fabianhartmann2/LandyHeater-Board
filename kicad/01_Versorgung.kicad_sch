@@ -9947,7 +9947,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8uH"
+		(property "Value" "8.2uH"
 			(at 237.49 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9957,7 +9957,7 @@
 				)
 			)
 		)
-		(property "Footprint" "LandyHeater:L_CJiang_FAUL0420"
+		(property "Footprint" "Inductor_SMD:L_Changjiang_FNR5040S"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -9979,7 +9979,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor 6,8 uH, Isat 2,4 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)"
+		(property "Description" "Inductor 8,2 uH +-20 %, DCR max 62 mOhm, Isat min 2,7 A >= IPEAKMAX 2,1 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -9990,7 +9990,7 @@
 				)
 			)
 		)
-		(property "MPN" "FAUL0420-6R8MT"
+		(property "MPN" "FNR5040S8R2MT"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10012,7 +10012,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3040386"
+		(property "LCSC" "C167966"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)

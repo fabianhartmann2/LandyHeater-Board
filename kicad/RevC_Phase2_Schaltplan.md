@@ -17,6 +17,7 @@ LCSC-Nummer, Live-Prüfung ohne Befund (außer J3/J4, siehe Abschnitt 6). PDF: [
 | | Buck-Eingang | C6 10 µF X7R (Extended) | C6 + C28 je 4,7 µF 50 V X7R 1206 | C6, C28 |
 | | Buck-Ausgang | 4 × 22 µF X7R 16 V (Extended) | C10, C11, C29–C31 je 4,7 µF 50 V X7R 1206 | |
 | | VCC | 1 µF 16 V 0603 (Extended) | 1 µF 50 V X7R 0805 | C8 |
+| | Buck-Spule | FAUL0420-6R8MT 6,8 µH | FNR5040S8R2MT 8,2 µH, 5 × 5 × 4 mm (TI Tab. 9-2, Welligkeit 20–40 %) | L1 |
 | 3 ESP32/RTC | Reset | TPS3808 | RC 10 kΩ / 1 µF an EN, Unterspannung über ESP32-Brownout (freigegeben) | R7, C15 |
 | | RTC | RV-8263-C8 | PCF8563T + Quarz Q13FC13500004 (12,5 pF, 70 kΩ), Trimm C16 18 pF an OSCI, CLKO offen | U6, Y1, C16 |
 | | RTC-Versorgung | intern | Dioden-ODER 3V3 / Knopfzelle mit 2 × 1N4148WS | D5, D6 |
@@ -76,9 +77,13 @@ AUTOTERM_5V_F = 5,00 V ab 9 V an J2.1; Stromaufnahme aus der Heizungsleitung 7,2
 TPS7B69 Iq 15 µA). Pulse 2a/1/3a/3b und ESD 8 kV: U10-Eingang ≤ 22,0 V (78L05 ≤ 30 V), nie negativ (D22),
 5V_F bleibt 5,00 V, D7 unter seiner Pulsgrenze. 24 V DC an J2.1 ist keine Anforderung (P-01), D7 leitet dort.
 
-**V-04 Buck mit Rev-C-Kondensatoren** (`sim/v04_buck.py`, ungünstige Datenblattwerte): Spulenstrom max. 1,24 A bei
-1 A (Grenze 1,4 A, Isat 2,4 A), Ausgangswelligkeit ≤ 1,5 mV, Wirkungsgrad 86–92 %. Störspannung an der 12-V-Leitung
-bei 1 MHz **45,7 dBµV** (Rev B 51,2 dBµV), 2 MHz 24,1 dBµV.
+**V-04 Buck mit Rev-C-Bestückung** (`sim/v04_buck.py`, ungünstige Datenblattwerte, L −20 %): L1 8,2 µH
+FNR5040S8R2MT → Stromwelligkeit **33–40 %** bei 10–14,8 V (16 V: 41 %; mit 6,8 µH waren es 41–50 %), Spulenstrom
+max. 1,20 A bei 1 A (Grenze 1,4 A, Isat ≥ 2,7 A), Ausgangswelligkeit ≤ 1,3 mV, Wirkungsgrad 90–94 % (6,8 µH: 86–92 %).
+Störspannung an der 12-V-Leitung bei 1 MHz **45,5 dBµV** (Rev B 51,2 dBµV), 2 MHz 24,1 dBµV.
+Rechnerisch mit ±20 % Toleranz: 22–40 % bei 10–16 V. Bei USB-Betrieb (VIN_SYS ≈ 4,6 V) liegt die Welligkeit
+physikalisch bedingt bei 9–14 %; TI legt die Auslegung auf VIN = 13,5 V (Tab. 9-2, Fußnote 2), kleinere Welligkeit
+ist für Stabilität und Strombegrenzung unkritisch.
 
 **2N7002 an der Schwellgrenze** (VGS(th) 2,5 V, Gate 3,3 V): LED-Strom unverändert 10,1–10,8 mA, Spannungsabfall
 an Q16 ≤ 0,34 V.
@@ -95,7 +100,7 @@ an beiden Schwellgrenzen), keine Herstellermodelle.
 | LMR43610 (TI SNVSBY5B 9.2.2) | CIN ≥ 4,7 µF keramisch, Nennspannung ≥ VIN max (besser 2×) + 100 nF nah | C6 + C28 2 × 4,7 µF 50 V, C7 100 nF | ✓ |
 | LMR43610 Tab. 9-2 (1 MHz, 3,3 V) | COUT nominal 1 × 22 µF, minimal 2 × 10 µF, max. ≈ 10 × Auslegung | 5 × 4,7 µF + 2 × 22 µF = 67,5 µF Nennwert | ✓ |
 | LMR43610 Tab. 9-2 | CBOOT 100 nF, CVCC 1 µF | C9, C8 | ✓ |
-| LMR43610 Tab. 9-2 | L 8,2 µH | 6,8 µH (Rev B, freigegeben; 8,2 µH in der FAUL0420-Reihe nicht lieferbar) | Welligkeit 41–50 % statt 20–40 %, Spitzenstrom 1,24 A < 1,4 A – akzeptiert |
+| LMR43610 Tab. 9-2, 9.2.2.3 | L 8,2 µH, Welligkeit 20–40 %, Isat ≥ IPEAKMAX (max. 2,1 A) | FNR5040S8R2MT 8,2 µH ±20 %, Isat min. 2,7 A, DCR max. 62 mΩ, −40…+125 °C; Land Pattern = KiCad `L_Changjiang_FNR5040S` | ✓ |
 | PCF8563T (NXP) | Quarz CL 7–12,5 pF, Rs ≤ 100 kΩ, Ctrim 5–25 pF an OSCI | 12,5 pF, 70 kΩ, 18 pF | ✓ |
 | PCF8563T | IDD 0,25–0,5 µA; I²C-Eingänge bis 6,5 V unabhängig von VDD (P-09) | | ✓ |
 | 78L05 (UTC) | VIN max 30 V, Dropout 1,7 V, Iq 2–5,5 mA, CIN 0,33 µF / COUT 0,1 µF empfohlen | U10-Eingang ≤ 22,0 V (V-03), C20 1 µF, C27 10 µF; Iq aus der Heizungsleitung | ✓ |

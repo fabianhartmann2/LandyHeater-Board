@@ -3,6 +3,7 @@
 Rev C (17.10.2026): D2 SS210, C26 2,2 µF X7R 1206 (wirksam ≈ 1,3 µF bei 13,5 V), C6 + C28 je 4,7 µF 50 V X7R 1206
 (wirksam je ≈ 2,5 µF), Ausgang C10/C11/C29–C31 je 4,7 µF 50 V X7R 1206 (wirksam je 3,8 µF) + C12/C13 22 µF X5R 25 V
 (wirksam je 12 µF) = 43 µF. Abschnitt 3 (eFuse-Teiler) entfällt in Rev C (U2 entfernt).
+L1 Rev C: FNR5040S8R2MT 8,2 µH ±20 %, DCR max 62 mΩ, Isat min 2,7 A (TI Tab. 9-2; Welligkeit 20–40 %).
 
 Vergleich
   ALT  LMR43620MSC3RPERQ1, 2,2 MHz, L1 2,2 µH FAUL0420-2R2MT (bisheriger Stand)
@@ -29,7 +30,9 @@ VARIANTS = {
     'ALT LMR43620 2,2 MHz 2,2 µH': dict(fsw=2.2e6, L=2.2e-6, dcr=0.058 * 1.2, rhs=0.130, rls=0.075, ipk=2.8, isat=4.5, inom=2.0, c26='100n'),
     'NEU LMR43610 1,0 MHz 6,8 µH': dict(fsw=1.0e6, L=6.8e-6, dcr=0.175 * 1.2, rhs=0.260, rls=0.140, ipk=1.4, isat=2.4, inom=1.0, c26='0.6u'),
     'NEU ohne C26-Änderung (100 nF)': dict(fsw=1.0e6, L=6.8e-6, dcr=0.175 * 1.2, rhs=0.260, rls=0.140, ipk=1.4, isat=2.4, inom=1.0, c26='100n'),
-    'Rev C LMR43610 (Basic-C)': dict(fsw=1.0e6, L=6.8e-6, dcr=0.175 * 1.2, rhs=0.260, rls=0.140, ipk=1.4, isat=2.4, inom=1.0, c26='1.3u',
+    'Rev C LMR43610 6,8 µH (Basic-C)': dict(fsw=1.0e6, L=6.8e-6, dcr=0.175 * 1.2, rhs=0.260, rls=0.140, ipk=1.4, isat=2.4, inom=1.0, c26='1.3u',
+                                     d2='SS210', c6='5u', cout='43u'),
+    'Rev C LMR43610 8,2 µH FNR5040S': dict(fsw=1.0e6, L=8.2e-6, dcr=0.062 * 1.2, rhs=0.260, rls=0.140, ipk=1.4, isat=2.7, inom=1.0, c26='1.3u',
                                      d2='SS210', c6='5u', cout='43u'),
 }
 # LMR43620 RDSON aus SNVSBE0H 7.5 (max 130/75 mΩ), LMR43610 aus SNVSBY5B 7.5 (max 260/140 mΩ).

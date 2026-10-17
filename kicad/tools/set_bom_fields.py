@@ -56,12 +56,13 @@ OVERRIDE = {
     'C8': ('C28323', '1uF'),                      # VCC LMR43610
     'C26': ('C50254', '2.2uF'),                   # Störspannung 1 MHz (V-04)
     'D2': ('C14996', 'SS210'),                    # Verpolschutz 100 V (V-01, Puls 1)
+    'L1': ('C167966', '8.2uH'),                   # TI Tab. 9-2 (1 MHz, 3,3 V): Welligkeit 22–40 % bei 10–16 V inkl. ±20 % (V-04)
 }
 # weitere Felder je Referenz
 X7R50_1206 = 'X7R 50 V 1206'
 FIELDS = {
     'U3': {'Description': 'Buck 3..36 V, 1 A, fest 3,3 V, 1 MHz, Auto-PFM/FPWM ueber MODE/SYNC, ohne Spread Spectrum (V-04)'},
-    'L1': {'Description': 'Inductor 6,8 uH, Isat 2,4 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)'},
+    'L1': {'Description': 'Inductor 8,2 uH +-20 %, DCR max 62 mOhm, Isat min 2,7 A >= IPEAKMAX 2,1 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)'},
     'C6': {'Spez': X7R50_1206}, 'C28': {'Spez': X7R50_1206},
     'C10': {'Spez': X7R50_1206}, 'C11': {'Spez': X7R50_1206},
     'C29': {'Spez': X7R50_1206}, 'C30': {'Spez': X7R50_1206}, 'C31': {'Spez': X7R50_1206},
