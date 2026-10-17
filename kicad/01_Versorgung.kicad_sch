@@ -6619,7 +6619,7 @@
 				)
 			)
 		)
-		(property "Value" "28.7k"
+		(property "Value" "30k"
 			(at 111.73 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6673,7 +6673,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22928"
+		(property "LCSC" "C22984"
 			(at 106.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6684,7 +6684,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2872T5E"
+		(property "MPN" "0603WAF3002T5E"
 			(at 106.68 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7937,7 +7937,7 @@
 				)
 			)
 		)
-		(property "Value" "LMR43620MSC3RPERQ1"
+		(property "Value" "LMR43610MB3RPER"
 			(at 210.82 60.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7969,7 +7969,7 @@
 				)
 			)
 		)
-		(property "Description" "Buck 3..36 V, 2 A, fest 3,3 V, 2,2 MHz, Auto-PFM/FPWM ueber MODE/SYNC, AEC-Q100"
+		(property "Description" "Buck 3..36 V, 1 A, fest 3,3 V, 1 MHz, Auto-PFM/FPWM ueber MODE/SYNC, ohne Spread Spectrum (V-04)"
 			(at 210.82 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -7991,7 +7991,7 @@
 				)
 			)
 		)
-		(property "MPN" "LMR43620MSC3RPERQ1"
+		(property "MPN" "LMR43610MB3RPER"
 			(at 210.82 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8002,7 +8002,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "TI"
 			(at 210.82 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8013,7 +8013,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3190193"
+		(property "LCSC" "C5899189"
 			(at 210.82 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8783,7 +8783,7 @@
 				)
 			)
 		)
-		(property "Value" "3.32k"
+		(property "Value" "3.3k"
 			(at 154.91 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8837,7 +8837,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137731"
+		(property "LCSC" "C22978"
 			(at 149.86 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -8848,7 +8848,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K32L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 149.86 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -8859,7 +8859,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 149.86 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -10680,7 +10680,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2uH"
+		(property "Value" "6.8uH"
 			(at 237.49 72.39 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10712,7 +10712,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Inductor 6,8 uH, Isat 2,4 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10723,7 +10723,7 @@
 				)
 			)
 		)
-		(property "MPN" "FAUL0420-2R2MT"
+		(property "MPN" "FAUL0420-6R8MT"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10734,7 +10734,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "CJiang"
+		(property "Manufacturer" "cjiang"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10745,7 +10745,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3040383"
+		(property "LCSC" "C3040386"
 			(at 237.49 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -11115,7 +11115,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "1uF"
 			(at 74.9 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11158,7 +11158,7 @@
 				)
 			)
 		)
-		(property "Spez" "X7R 50 V 0603"
+		(property "Spez" "X7R 50 V 0603, 1 uF (Stoerspannung 1 MHz, V-04)"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11169,7 +11169,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C5199872"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11180,7 +11180,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10B105KB8NQNC"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -11191,7 +11191,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 69.85 62.23 0)
 			(hide yes)
 			(show_name no)

@@ -4658,7 +4658,7 @@
 				)
 			)
 		)
-		(property "Value" "TXU0202QDCURQ1"
+		(property "Value" "TXU0202DCUR"
 			(at 139.7 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4690,7 +4690,7 @@
 				)
 			)
 		)
-		(property "Description" "2-Kanal-Pegelwandler fest gerichtet (A1->B1Y, B2->A2Y), OE, Ioff, AEC-Q100"
+		(property "Description" "2-Kanal-Pegelwandler fest gerichtet (A1->B1Y, B2->A2Y), OE, Ioff, -40..125 C"
 			(at 139.7 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4712,7 +4712,7 @@
 				)
 			)
 		)
-		(property "MPN" "TXU0202QDCURQ1"
+		(property "MPN" "TXU0202DCUR"
 			(at 139.7 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4723,7 +4723,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "TI"
 			(at 139.7 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -4734,7 +4734,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7372013"
+		(property "LCSC" "C5186957"
 			(at 139.7 78.74 0)
 			(hide yes)
 			(show_name no)

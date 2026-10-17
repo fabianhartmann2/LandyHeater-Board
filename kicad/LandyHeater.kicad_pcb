@@ -10502,7 +10502,7 @@
 				)
 			)
 		)
-		(property "Value" "3.32k"
+		(property "Value" "3.3k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "8d571513-b92c-4e99-9f11-0f9dde156a4b")
@@ -10559,7 +10559,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C137731"
+		(property "LCSC" "C22978"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10571,7 +10571,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-073K32L"
+		(property "MPN" "0603WAF3301T5E"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -10583,7 +10583,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20658,7 +20658,7 @@
 				)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "1uF"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(uuid "6ff66c75-eb6c-493b-9a87-55f779379908")
@@ -20703,7 +20703,7 @@
 				)
 			)
 		)
-		(property "Spez" "X7R 50 V 0603"
+		(property "Spez" "X7R 50 V 0603, 1 uF (Stoerspannung 1 MHz, V-04)"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20715,7 +20715,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C14663"
+		(property "LCSC" "C5199872"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20727,7 +20727,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CL10B105KB8NQNC"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -20739,7 +20739,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23067,7 +23067,7 @@
 				)
 			)
 		)
-		(property "Value" "TXU0202QDCURQ1"
+		(property "Value" "TXU0202DCUR"
 			(at 0 1.95 180)
 			(layer "F.Fab")
 			(uuid "936ef69a-0599-4afb-bbb1-cc22aa5e7a95")
@@ -23089,7 +23089,7 @@
 				)
 			)
 		)
-		(property "Description" "2-Kanal-Pegelwandler fest gerichtet (A1->B1Y, B2->A2Y), OE, Ioff, AEC-Q100"
+		(property "Description" "2-Kanal-Pegelwandler fest gerichtet (A1->B1Y, B2->A2Y), OE, Ioff, -40..125 C"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -23125,7 +23125,7 @@
 				)
 			)
 		)
-		(property "MPN" "TXU0202QDCURQ1"
+		(property "MPN" "TXU0202DCUR"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23138,7 +23138,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "TI"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23151,7 +23151,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C7372013"
+		(property "LCSC" "C5186957"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23454,7 +23454,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2uH"
+		(property "Value" "6.8uH"
 			(at 0 4 270)
 			(layer "F.Fab")
 			(uuid "d5ecaefe-1252-43eb-af7f-a3de0bf6eafe")
@@ -23476,7 +23476,7 @@
 				)
 			)
 		)
-		(property "Description" "Inductor"
+		(property "Description" "Inductor 6,8 uH, Isat 2,4 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)"
 			(at 0 0 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -23499,7 +23499,7 @@
 				)
 			)
 		)
-		(property "MPN" "FAUL0420-2R2MT"
+		(property "MPN" "FAUL0420-6R8MT"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23512,7 +23512,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "CJiang"
+		(property "Manufacturer" "cjiang"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23525,7 +23525,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3040383"
+		(property "LCSC" "C3040386"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24646,7 +24646,7 @@
 				)
 			)
 		)
-		(property "Value" "BCR421UW6Q-7"
+		(property "Value" "BCR421UW6-7"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(uuid "42e73f44-61bb-4390-9644-aa3817289e99")
@@ -24668,7 +24668,7 @@
 				)
 			)
 		)
-		(property "Description" "LED-Konstantstromregler 10 mA (REXT offen), Low-Side, EN = PWM < 25 kHz, 40 V, AEC-Q101"
+		(property "Description" "LED-Konstantstromregler 10 mA (REXT offen), Low-Side, EN = PWM < 25 kHz, 40 V"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -24704,7 +24704,7 @@
 				)
 			)
 		)
-		(property "MPN" "BCR421UW6Q-7"
+		(property "MPN" "BCR421UW6-7"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24717,7 +24717,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "DIODES"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24730,7 +24730,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C154739"
+		(property "LCSC" "C194382"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28205,7 +28205,7 @@
 				)
 			)
 		)
-		(property "Value" "LMR43620MSC3RPERQ1"
+		(property "Value" "LMR43610MB3RPER"
 			(at 0 4.91 0)
 			(layer "F.Fab")
 			(uuid "ba5c0f23-2f58-45d7-b402-0bf79f58966a")
@@ -28227,7 +28227,7 @@
 				)
 			)
 		)
-		(property "Description" "Buck 3..36 V, 2 A, fest 3,3 V, 2,2 MHz, Auto-PFM/FPWM ueber MODE/SYNC, AEC-Q100"
+		(property "Description" "Buck 3..36 V, 1 A, fest 3,3 V, 1 MHz, Auto-PFM/FPWM ueber MODE/SYNC, ohne Spread Spectrum (V-04)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28263,7 +28263,7 @@
 				)
 			)
 		)
-		(property "MPN" "LMR43620MSC3RPERQ1"
+		(property "MPN" "LMR43610MB3RPER"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28276,7 +28276,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "TI"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -28289,7 +28289,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C3190193"
+		(property "LCSC" "C5899189"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -30435,7 +30435,7 @@
 				)
 			)
 		)
-		(property "Value" "28.7k"
+		(property "Value" "30k"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "852069af-f110-4ce1-889c-38890dd53d43")
@@ -30492,7 +30492,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C22928"
+		(property "LCSC" "C22984"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30504,7 +30504,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF2872T5E"
+		(property "MPN" "0603WAF3002T5E"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31601,7 +31601,7 @@
 				)
 			)
 		)
-		(property "Value" "499R"
+		(property "Value" "510R"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "53057de6-971a-4a5c-ab9e-a534db978600")
@@ -31658,7 +31658,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C23065"
+		(property "LCSC" "C23193"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31670,7 +31670,7 @@
 				)
 			)
 		)
-		(property "MPN" "0603WAF4990T5E"
+		(property "MPN" "0603WAF5100T5E"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

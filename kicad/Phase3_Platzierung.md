@@ -151,6 +151,9 @@ Die Netzklassen stehen auf 0,15 mm, die Regeln in `LandyHeater.kicad_dru` setzen
 | D4 SS16 (VIN_SYS gegen USB) | 60 V | 28,6 V | 52 % |
 | eFuse U2 (P1-01) | IN ≥ OUT − 21 V | durch D4 getrennt | erfüllt |
 
+**Nachrechnung 17.10.2026** (C26 1 µF statt 100 nF, U3 LMR43610 mit denselben Spannungsgrenzen 42 V / 36 V): V(J1) max. 38,8 V,
+VIN_SYS max. 28,5 V, D1 Spitze 879 W (2a, 100 µs), D2 Sperrspannung 44,8 V, D1-Energie 189 mJ – Reserven unverändert.
+
 ¹ Ohne C26 erreichte D2 bei Puls 3a im Modell für etwa 15 ns die Durchbruchspannung von 60 V (39 nJ Lawinenenergie). Ursache war die Resonanz der Ferrit-Induktivität mit der Sperrschichtkapazität von D2. C26 (100 nF an `12V_PROT`, E-01) begrenzt das auf 38,8 V, 35 % unter der Grenze, ohne Durchbruch.
 
 **Grenzen der Schutzschaltung:**

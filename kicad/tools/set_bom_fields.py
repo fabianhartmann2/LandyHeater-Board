@@ -37,6 +37,19 @@ OVERRIDE = {
     # AUTOTERM-Pin 1 führt 12 V (Messung Auftraggeber 16.10.2026): TVS wie D1 an J1 (SPICE V-03), HEAT-LED ≈ 1 mA bei 12 V
     'D7': ('C78413', 'SMBJ18CA'),                                    # Brightking SMBJ18CA, D_SMB (tools/sch_autoterm_12v.py)
     'R29': ('C25804', '10k'),
+    # Kostenoptimierung (Freigabe Auftraggeber 17.10.2026, SPICE V-04): Buck 1 A / 1 MHz statt Automotive-2-A-Typ,
+    # L1 nach TI-Tabelle 9-2 für 1 MHz, C26 größer gegen Störspannung bei 1 MHz; U7/U9 ohne AEC-Q; R5/R6/R11 Basic
+    'U3': ('C5899189', 'LMR43610MB3RPER'), 'L1': ('C3040386', '6.8uH'), 'C26': ('C5199872', '1uF'),
+    'U7': ('C5186957', 'TXU0202DCUR'), 'U9': ('C194382', 'BCR421UW6-7'),
+    'R5': ('C22984', '30k'), 'R6': ('C22978', '3.3k'), 'R11': ('C23193', '510R'),
+}
+# weitere Felder je Referenz (Schaltplan und Platine)
+FIELDS = {
+    'U3': {'Description': 'Buck 3..36 V, 1 A, fest 3,3 V, 1 MHz, Auto-PFM/FPWM ueber MODE/SYNC, ohne Spread Spectrum (V-04)'},
+    'L1': {'Description': 'Inductor 6,8 uH, Isat 2,4 A (TI SNVSBY5B Tab. 9-2: 1 MHz, 3,3 V)'},
+    'U7': {'Description': '2-Kanal-Pegelwandler fest gerichtet (A1->B1Y, B2->A2Y), OE, Ioff, -40..125 C'},
+    'U9': {'Description': 'LED-Konstantstromregler 10 mA (REXT offen), Low-Side, EN = PWM < 25 kHz, 40 V'},
+    'C26': {'Spez': 'X7R 50 V 0603, 1 uF (Stoerspannung 1 MHz, V-04)'},
 }
 
 
@@ -82,7 +95,7 @@ def main():
             if r.startswith('#'): continue                       # Power-Symbole
             if r in OVERRIDE:                                    # Einzelzuordnung: vorhandene Felder ersetzen
                 code, newval = OVERRIDE[r]; mpn, brand = info[code]
-                for k_, v_ in (('LCSC', code), ('MPN', mpn), ('Manufacturer', brand)) + ((('Value', newval),) if newval else ()):
+                for k_, v_ in (('LCSC', code), ('MPN', mpn), ('Manufacturer', brand)) + ((('Value', newval),) if newval else ()) + tuple(FIELDS.get(r, {}).items()):
                     blk = re.sub(r'(\(property "' + k_ + r'" ")[^"]*(")', lambda m_: m_.group(1) + v_ + m_.group(2), blk, count=1)
                 out.append(s[pos:i] + blk); pos = j; done[r] = (code, mpn, brand, newval); continue
             if '(property "LCSC"' in blk: continue
@@ -114,7 +127,7 @@ def board(tmp):
         if f.GetReference() in done:
             code, mpn, brand, newval = done[f.GetReference()]
             if newval: f.SetValue(newval)
-            for k, v in (('LCSC', code), ('MPN', mpn), ('Manufacturer', brand)):
+            for k, v in (('LCSC', code), ('MPN', mpn), ('Manufacturer', brand)) + tuple(FIELDS.get(f.GetReference(), {}).items()):
                 f.SetField(k, v)
                 [x for x in f.GetFields() if x.GetName() == k][0].SetVisible(False)
     b.Save('LandyHeater.kicad_pcb')

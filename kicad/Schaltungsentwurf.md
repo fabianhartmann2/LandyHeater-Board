@@ -23,7 +23,7 @@ Seitenübergreifend: Versorgungen als Power-Symbole (`GND`, `3V3_CORE`, `VIN_SYS
 | J1 | Nano-Fit 2-pol. | 1 `BATT_12V_IN`, 2 `GND` |
 | D1 | SMBJ18CA | `BATT_12V_IN` – `GND` |
 | D2 | SS16 | A `BATT_12V_IN`, K `12V_PROT` (Verpolschutz, ODER-Zweig 12 V) |
-| C26 | 100 nF / 50 V X7R 0603 | `12V_PROT` – `GND` vor FB1 (Pi-Filter, begrenzt schnelle Pulse an D2; E-01, Phase 3) |
+| C26 | 1 µF / 50 V X7R 0603 (bis 16.10.2026: 100 nF; V-04) | `12V_PROT` – `GND` vor FB1 (Pi-Filter, begrenzt schnelle Pulse an D2; E-01, Phase 3) |
 | FB1 | Ferrit 600 Ω | `12V_PROT` – `VIN_SYS` |
 | C1 | 47 µF / 35 V Elko | `VIN_SYS` – `GND` (dämpft Ferrit/MLCC-Resonanz) |
 | J5 | USB4105 | VBUS `USB_VBUS`, CC1/CC2, D+/D− `USB_DP_C`/`USB_DN_C`, SBU offen, GND/Schirm `GND` |
@@ -32,17 +32,17 @@ Seitenübergreifend: Versorgungen als Power-Symbole (`GND`, `3V3_CORE`, `VIN_SYS
 | U1 | TPD2EUSB30 | D+/D− – `GND` |
 | C2 | 1 µF | `USB_VBUS` – `GND` |
 | U2 | TPS259470L | IN `USB_VBUS`, OUT `VBUS_PROT` |
-| R3/R4/R5 | 100 kΩ / 10 kΩ / 28,7 kΩ | Teiler `USB_VBUS` – EN/UVLO – OVLO – `GND`: UVLO 4,30 V, OVLO 5,80 V (Schwellen 1,20 V) |
-| R6 | 3,32 kΩ | ILM → ≈ 1,0 A |
+| R3/R4/R5 | 100 kΩ / 10 kΩ / 30 kΩ (Basic) | Teiler `USB_VBUS` – EN/UVLO – OVLO – `GND`: UVLO 4,20 V, OVLO 5,60 V (Schwellen 1,20 V; mit Toleranzen 4,08–4,34 V / 5,44–5,79 V, V-04) |
+| R6 | 3,3 kΩ (Basic) | ILM → ≈ 1,01 A |
 | C3 | 10 nF | DVDT |
 | C4 | 1 nF, DNP | ITIMER (offen = schnellste Reaktion) |
 | C5 | 4,7 µF | `VBUS_PROT` – `GND` |
 | D4 | SS16 | A `VBUS_PROT`, K `VIN_SYS` (ODER-Zweig USB) |
 | C6, C7 | 10 µF/50 V X7R 1206, 100 nF | `VIN_SYS` – `GND` (C6 von 4,7 µF auf 10 µF erhöht, Phase 5: LMR43620-Q1 8.2.2.5 fordert ≥ 4,7 µF *effektiv*, DC-Bias bei 12–14 V) |
-| U3 | LMR43620MSC3 | VIN und EN `VIN_SYS`, MODE `GND` (Auto-PFM), PGOOD offen, SW `SW_BUCK`, VOUT `3V3_CORE` |
+| U3 | LMR43610MB3RPER (1 A, fest 3,3 V, 1 MHz, ohne Spread Spectrum; bis 16.10.2026 LMR43620MSC3RPERQ1) | VIN und EN `VIN_SYS`, MODE `GND` (Auto-PFM), PGOOD offen, SW `SW_BUCK`, VOUT `3V3_CORE` |
 | C8 | 1 µF | VCC – `GND` |
 | C9 | 100 nF | BOOT – `SW_BUCK` |
-| L1 | 2,2 µH FAUL0420 | `SW_BUCK` – `3V3_CORE` |
+| L1 | 6,8 µH FAUL0420-6R8MT (TI Tab. 9-2 für 1 MHz; bis 16.10.2026 2,2 µH) | `SW_BUCK` – `3V3_CORE` |
 | C10, C11 | 22 µF / 10 V | `3V3_CORE` – `GND` |
 
 Testpunkte: TP1 `BATT_12V_IN`, TP2 `12V_PROT`, TP3 `VIN_SYS`, TP4 `3V3_CORE`, TP5 `USB_VBUS`, TP6 `VBUS_PROT`, TP7 `GND`.
@@ -60,7 +60,7 @@ Testpunkte: TP1 `BATT_12V_IN`, TP2 `12V_PROT`, TP3 `VIN_SYS`, TP4 `3V3_CORE`, TP
 | R8, SW2 | 10 kΩ, BOOT | `BOOT_N` (IO0) Pull-up / Taster nach `GND` |
 | R9, R10 | 22 Ω | IO19 – `USB_DN_C`, IO20 – `USB_DP_C` |
 | C17, C18 | 10 pF, DNP | USB-Tuning nach `GND` |
-| R11 | 499 Ω | IO43 – TP10 (U0TXD) |
+| R11 | 510 Ω (Basic, statt 499 Ω) | IO43 – TP10 (U0TXD) |
 | U6 | RV-8263-C8 | VDD `RTC_VDD`, SDA/SCL `I2C_SDA`/`I2C_SCL`, ~INT `RTC_INT_N`, CLKOE `GND`, CLKOUT/NC offen |
 | D5, D6 | BAS116 | `3V3_CORE` → `RTC_VDD`; `VBAT` → `RTC_VDD` |
 | C19 | 100 nF | `RTC_VDD` |
@@ -106,7 +106,7 @@ Testpunkte: TP16 `AUTOTERM_12V` (Druck „HZ“), TP17 `CTRL_TX`, TP18 `CTRL_RX`
 | R22 | 1 kΩ | `BUTTON_N_C` – `BUTTON_N` |
 | R23, C25 | 10 kΩ, 10 nF | `BUTTON_N` Pull-up / nach `GND` (≈ 10 µs) |
 | F1 | PTC 0805, I_hold 50 mA / I_trip 150 mA, 60 V – BORN SMD0805-005/60N, LCSC C22366098 (Freigabe 15.10.2026); Symbol `LandyHeater:Polyfuse_0805` | `VIN_SYS` – `LED_CC_PLUS` |
-| U9 | BCR421UW6Q | OUT (2, 3, 5) `LED_PWM_MINUS`, GND, REXT offen (10 mA), EN über R24 |
+| U9 | BCR421UW6-7 (ohne AEC-Q101) | OUT (2, 3, 5) `LED_PWM_MINUS`, GND, REXT offen (10 mA), EN über R24 |
 | R24, R25 | 100 Ω, 100 kΩ | `BUTTON_LED_PWM` – EN / EN – `GND` |
 | R26 + D11 + D15 | 12 kΩ, LED, BAS116 | `12V_PROT` → `DIAG_K` |
 | R27 + D12 + D16 | 3,3 kΩ, LED, BAS116 | `VBUS_PROT` → `DIAG_K` |
@@ -134,3 +134,4 @@ Testpunkte: TP24 `DIAG_K`, TP25 `GND`, TP26 `BUTTON_N`, TP27 `BUTTON_LED_PWM`, T
 | S-06 | HEAT-Anzeige aus `AUTOTERM_5V_F` | aus `AUTOTERM_12V` am Stecker (R29 10 kΩ) | Funktional gleich (Anwesenheit der Heizungsspannung), übersichtlichere Verdrahtung. |
 | S-07 | – | C26 100 nF an `12V_PROT` (Phase 3, E-01) | SPICE V-01: Puls 3a (−220 V, 0,1 µs) treibt D2 sonst kurz an die 60-V-Grenze; mit C26 38,8 V. Zusätzlich Pi-Filter C26–FB1–C1 gegen Buck-Störungen auf der 12-V-Leitung. |
 | S-08 | J2 Pin 1 = 5 V der Heizung, VCCB direkt über 100 Ω/1 µF | J2 Pin 1 führt 12 V (Messung 16.10.2026): D7 SMBJ18CA am Stecker, R15 100 Ω, D22 1N4148WS, U10 TPS7B6950-Q1 → 5 V für VCCB (C20 1 µF, C27 10 µF); HEAT-LED R29 10 kΩ | VCCB max. 5,5 V (TXU0202). Die Leitung ist das Fahrzeug-12-V über die Heizung → gleiches Transientenprofil wie J1; eine ESD-Diode im SOD-523 würde bei Puls 2a überlastet (SPICE V-03: 848 W statt zulässig ≈ 100 W). Details: [Aenderung_AUTOTERM_12V.md](Aenderung_AUTOTERM_12V.md). |
+| S-09 | LMR43620MSC3RPERQ1 (2 A, 2,2 MHz, Spread Spectrum, AEC-Q100), L1 2,2 µH, C26 100 nF | LMR43610MB3RPER (1 A, 1 MHz), L1 6,8 µH, C26 1 µF/50 V X7R; U7 TXU0202DCUR, U9 BCR421UW6-7; R5 30 kΩ, R6 3,3 kΩ, R11 510 Ω | Kosten und Lieferbarkeit (U3 nur 11 Stück), Freigabe Auftraggeber 17.10.2026. Lastbudget 3V3 ≈ 0,65 A < 1 A. SPICE V-04: Spitzenstrom 0,9 A (Grenze 1,4 A, Isat 2,4 A), Restwelligkeit 1,4 mV; C26 1 µF hält die Störspannung der 12-V-Leitung bei 1 MHz (Mittelwelle) bei 51 dBµV statt 69 dBµV (alt 2,2 MHz: 47 dBµV). Transienten V-01 unverändert. |

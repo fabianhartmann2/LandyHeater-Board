@@ -4171,7 +4171,7 @@
 				)
 			)
 		)
-		(property "Value" "BCR421UW6Q-7"
+		(property "Value" "BCR421UW6-7"
 			(at 160.02 101.6 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4203,7 +4203,7 @@
 				)
 			)
 		)
-		(property "Description" "LED-Konstantstromregler 10 mA (REXT offen), Low-Side, EN = PWM < 25 kHz, 40 V, AEC-Q101"
+		(property "Description" "LED-Konstantstromregler 10 mA (REXT offen), Low-Side, EN = PWM < 25 kHz, 40 V"
 			(at 160.02 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4225,7 +4225,7 @@
 				)
 			)
 		)
-		(property "MPN" "BCR421UW6Q-7"
+		(property "MPN" "BCR421UW6-7"
 			(at 160.02 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4236,7 +4236,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
+		(property "Manufacturer" "DIODES"
 			(at 160.02 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4247,7 +4247,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C154739"
+		(property "LCSC" "C194382"
 			(at 160.02 88.9 0)
 			(hide yes)
 			(show_name no)

@@ -17,8 +17,9 @@ D1a in t1 ZTVS
 D1b 0 t1 ZTVS
 VD2 in d2a 0
 D2 d2a p12 SS16
-* C26 100 nF/50 V an 12V_PROT vor dem Ferrit (E-01)
-C26 p12 0 100n IC=13.5
+* C26 an 12V_PROT vor dem Ferrit (E-01): seit 17.10.2026 1 µF/50 V X7R 0603 (V-04, Störspannung bei 1 MHz);
+* DC-Bias bei 13,5 V: wirksam ≈ 0,6 µF
+C26 p12 0 0.6u IC=13.5
 * FB1: DC 0,15 Ohm, ~1 uH, bei HF resistiv (600 Ohm parallel, ungünstig hohe Güte)
 RFB p12 f1 0.15
 LFB f1 vin 1u

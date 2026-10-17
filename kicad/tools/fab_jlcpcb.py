@@ -35,7 +35,7 @@ LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Ma
 #   D_SMB (D1, D7) und SOD-323/SOD-523: ohne Korrektur (in der Vorschau vom 15.10.2026 unauffällig bzw. wie SOD-523)
 ROT = [(r'^SOT-23$', 180), (r'^SOT-23-5', -90), (r'^SOT-23-6', -90), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
        (r'^SOT-223', 180), (r'^SC-74-6', 180)]
-ROT_REF = {'U9': 180}   # bauteilspezifisch (anderer JLCPCB-Footprint als U5 bei gleichem KiCad-Footprint)
+ROT_REF = {'U9': 180}   # bauteilspezifisch (anderer JLCPCB-Footprint als U5); seit 17.10.2026 BCR421UW6-7 (C194382) – Vorschau prüfen
 
 
 def correction(fp):

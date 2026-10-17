@@ -333,19 +333,19 @@ Lagerbestand am 2026-10-12 laut jlcpcb.com/parts (5 Prototypen benötigen je Tei
 | USB-Pfad | `TPS259470LRPWR` eFuse (Strombegrenzung, OVLO ≈ 5,8 V, Rückstromsperre, 23 V am Ausgang zulässig) | C3662793 | 562 | Übernommen. Eine Schottky-Diode würde bei warmem Board durch Leckstrom aus VIN_SYS in VBUS zurückspeisen. |
 | USB-ESD D+/D− | `TPD2EUSB30DRTR` | C97502 | 5 480 | Übernommen. |
 | USB-ESD VBUS | `ESD5Z5.0T1G` | C82044 | 373 429 | Übernommen. |
-| 3,3-V-Buck | `LMR43620MSC3RPERQ1` (fest 3,3 V, 2 A, 36 V, 1,2 µA Ruhestrom, Auto-PFM) | C3190193 | **14** | Übernommen; Bestand reicht für 5 Boards, früh reservieren. Die 1-A-Variante `LMR43610MSC3` (C5219290) ist nur vorbestellbar, die Varianten `…R5`/`…MB5` haben 5 V Ausgang. |
-| Buck-Induktivität | 2,2 µH, 4,5 A, abgeschirmt, 4 × 4 mm (`FAUL0420-2R2MT`) | C3040383 | 2 606 | Ersetzt `XAL4020-222MEC` (nur vorbestellbar); Sättigungsstrom > 3,9 A Spitzenstromgrenze des Buck. |
+| 3,3-V-Buck | `LMR43610MB3RPER` (fest 3,3 V, 1 A, 36 V, 1 MHz, Auto-PFM; bis 16.10.2026 `LMR43620MSC3RPERQ1`) | C5899189 | 1 035 | **Geändert 17.10.2026** (Kosten/Lieferbarkeit, V-04), früh reservieren. Die 1-A-Variante `LMR43610MSC3` (C5219290) ist nur vorbestellbar, die Varianten `…R5`/`…MB5` haben 5 V Ausgang. |
+| Buck-Induktivität | 6,8 µH, 2,4 A, abgeschirmt, 4 × 4 mm (`FAUL0420-6R8MT`; vorher 2R2) | C3040386 | 2 772 | Ersetzt `XAL4020-222MEC` (nur vorbestellbar); Sättigungsstrom > 3,9 A Spitzenstromgrenze des Buck. |
 | ESP32-Abblockung | 2 × 22 µF/10 V X7R 1206 (`GCJ31CR71A226KE01L`) + 100 nF | C6565118 | 817 | Übernommen; alternativ Basic-22-µF-X7R. |
 | Reset | `TPS3808G33DBVR` (Open-Drain, ≈ 20 ms) + 10 kΩ/1 µF an EN | C51886189 | 3 407 | Übernommen (Nicht-Automotive-Variante, gleiche Funktion). |
 | Sensor-Lastschalter | `TPS22945DCKR` (Strombegrenzung 100 mA) | C47507 | 9 908 | Übernommen. |
-| AUTOTERM-Pegelwandler | `TXU0202QDCURQ1` (fest gerichtet, OE, Ioff) | C7372013 | 1 028 | Übernommen. |
+| AUTOTERM-Pegelwandler | `TXU0202DCUR` (fest gerichtet, OE, Ioff; vorher -Q1) | C5186957 | 17 732 | Geändert 17.10.2026 (Kosten). |
 | `AUTOTERM_12V`-Versorgung | SMBJ18CA + 100 Ω + 1N4148WS + TPS7B6950QDBVRQ1 (LDO 5 V) | C78413 / C2128 / C132202 | – | **Geändert 16.10.2026** (Pin 1 führt 12 V). VCCB braucht nur µA; LDO Iq 15 µA. |
 | ESD AUTOTERM | `PESD5V2S2UT,215` | C18441 | 150 578 | Übernommen; gemeinsame Anode an Pin 3. |
 | ESD 1-Wire/Taster | `PESD3V3S2UT,215` | C84276 | 55 431 | Übernommen; gemeinsame Anode an Pin 3. |
 | RTC | `RV-8263-C8-32.768KHZ-20PPM-TA-QC` (190 nA, Alarm, Open-Drain-INT, I2C) | C24955831 | 460 | **Geändert.** `RV-3028-C7` ist bei JLCPCB nicht lieferbar (≈ 76 Tage Vorbestellung). RV-8263 hat keine eingebaute Backup-Umschaltung → Versorgung über Dioden-ODER (2 × `BAS116`) aus 3V3_CORE und Knopfzelle. ±20 ppm genügt, da die Zeit per WLAN/NTP synchronisiert wird. Bevorzugt, falls beschaffbar: `RV-3028-C7` (C3019759). |
 | Sperrdioden (RTC-Backup, Diagnose) | `BAS116,215` (Leckstrom 3 pA) | C48502 | 42 689 | Übernommen. |
 | Knopfzelle/Halter | `BR1225` in SMD-Klemme `MY-1225-01-J` (Minuspol = Kupferpad unter der Zelle) | C20606803 | 1 281 | Ersetzt Keystone `500` (nicht lieferbar). Zelle wird nicht bestückt. |
-| Ring-LED-Treiber | `BCR421UW6Q-7` (10 mA, EN = PWM < 25 kHz) | C154739 | **65** | Übernommen; Bestand ausreichend, früh reservieren. Thermik bei 14 V (≈ 125 mW) und Headroom bei USB prüfen. |
+| Ring-LED-Treiber | `BCR421UW6-7` (10 mA, EN = PWM < 25 kHz; vorher Q-Version) | C194382 | 4 738 | Übernommen; Bestand ausreichend, früh reservieren. Thermik bei 14 V (≈ 125 mW) und Headroom bei USB prüfen. |
 | Diagnose-Schalter | `2N7002K` | C22379475 | 1 607 174 | Übernommen; Gate-Teiler so, dass VGS bei 14 V + Transienten < 20 V bleibt. |
 | LEDs | `LTST-C190KRKT` (rot, 0603) | C94869 | 337 173 | Übernommen. |
 | Lokale Taster | `KMR221GLFS` | C72443 | 5 668 | Übernommen. |
@@ -360,7 +360,7 @@ Lagerbestand am 2026-10-12 laut jlcpcb.com/parts (5 Prototypen benötigen je Tei
 - RTC-Versorgung: Dioden-ODER aus 3V3_CORE und Knopfzelle (je `BAS116`); RTC arbeitet ab 0,9 V.
 - Enables/PWM/OE/LED-GPIOs: 100 kΩ Pulldown.
 - USB D+/D−: 22 Ω Serie, optionaler DNP-Kondensator nach GND.
-- U0TXD: 499 Ω Serie.
+- U0TXD: 510 Ω Serie (Basic statt 499 Ω).
 - TPS259470L: RILM ≈ 3,3 kΩ (≈ 1 A) bzw. höher für ≈ 0,6 A; OVLO-Teiler 100 kΩ/26,1 kΩ; dV/dt 10 nF.
 - Diagnose-LEDs: Vorwiderstände für 0,5–1 mA je Quelle berechnen.
 

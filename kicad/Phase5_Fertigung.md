@@ -13,14 +13,14 @@ passend, Lager ausreichend – außer J1–J4 (siehe unten).
 |---|---|---|
 | J1–J4 Molex Nano-Fit | **nicht** von JLCPCB bestückt; Auftraggeber bestellt 105313-1302/-1303/-1304/-1305 selbst und lötet sie (14 THT-Lötstellen je Platine) | bei JLCPCB/LCSC nicht lieferbar (0 bzw. 9 Stück); Entscheidung Auftraggeber 15.10.2026 |
 | F1 | BORN SMD0805-005/60N, C22366098 (50 mA hold, 150 mA trip, 60 V) | Freigabe 15.10.2026 |
-| Widerstände | JLCPCB-Basic (UNI-ROYAL 0603 1 %); R6 3,32 kΩ Yageo RC0603FR-073K32L (UNI-ROYAL-Teil nur 1 Stück am Lager), R5 28,7 kΩ und R11 499 Ω Extended (keine Basic-Teile) | Kosten |
+| Widerstände | JLCPCB-Basic (UNI-ROYAL 0603 1 %); seit 17.10.2026 auch R5 30 kΩ, R6 3,3 kΩ, R11 510 Ω als Basic (vorher 28,7 kΩ / 3,32 kΩ / 499 Ω Extended) | Kosten |
 | Kondensatoren allgemein | Basic: 100 nF/10 nF X7R 50 V, 1 µF und 4,7 µF X5R (Samsung) | Auftraggeber: günstige Teile; X5R nur wo kein Datenblatt X7R fordert |
 | Regler-Kondensatoren | **C6 10 µF 50 V X7R 1206** (TDK CGA5L1X7R1H106KT0Y0N, statt 4,7 µF), **C10–C13 22 µF 16 V X7R 1206** (Samwha), **C8 1 µF 16 V X7R** (Yageo) | LMR43620-Q1 Datenblatt 8.1 („X7R or better throughout"), 8.2.2.5 (Eingang ≥ 4,7 µF *effektiv* – mit 4,7 µF nominal bei 12–14 V DC-Bias nicht erfüllt), 8.2.2.7 (VCC 1 µF); Freigabe 15.10.2026 |
 | C1 47 µF 35 V Elko | KNSCHA RVE47UF35V67RV0167 (6,3 × 5,4 mm, 105 °C/2000 h) | kein Basic-Teil; Footprint CP_Elec_6.3x7.7 bleibt (Pads nur 0,1 mm verschieden), Bauhöhe 5,4 statt 7,7 mm |
 | FB1 600 Ω | Sunlord GZ2012D601TF (Basic, **500 mA**) | Spezifikation sah ≥ 1 A vor; realer Eingangsstrom ≤ ≈ 0,25 A → Faktor 2 Reserve; Auftraggeber: günstige Teile |
-| U3 LMR43620MSC3RPERQ1 | bleibt (11 Stück am Lager, reicht für 5) | kein gleichwertiger Ersatz bei JLCPCB; bei Ausverkauf: über Mouser/DigiKey beistellen. Entscheidung 15.10.2026 |
+| U3 **LMR43610MB3RPER** (C5899189), L1 **6,8 µH** FAUL0420-6R8MT (C3040386), C26 **1 µF/50 V X7R** (C5199872) | ersetzt LMR43620MSC3RPERQ1 ($6,83, nur 11 Stück) – $2,11, 1035 Stück; 1 A, 1 MHz, ohne Spread Spectrum | Freigabe 17.10.2026, SPICE V-04 (sim/v04_buck.py). Frühere Entscheidung 15.10.2026 |
 | AUTOTERM 12 V | U10 TPS7B6950QDBVRQ1 (C132202), C27 10 µF 0805 (C15850), D22 1N4148WS (C2128), D7 SMBJ18CA (C78413, wie D1), R29 10 kΩ | J2 Pin 1 führt 12 V (Messung 16.10.2026), SPICE V-03 |
-| U9 BCR421UW6Q-7 | bleibt; Ausweichteil **BCR421UW6-7** (C194382, gleiche Funktion/Gehäuse, ohne AEC-Q101) | Entscheidung 15.10.2026 |
+| U9 **BCR421UW6-7** (C194382), U7 **TXU0202DCUR** (C5186957) | ohne AEC-Q, gleiche Pinbelegung und Temperaturbereich | Freigabe 17.10.2026 (U9-Ausweichteil schon am 15.10.2026 freigegeben) |
 
 Bestückt werden 100 Bauteile in 50 Positionen (nur Oberseite, nur SMD). Nicht bestückt: J1–J4 (Hand), C4, C17, C18 (DNP),
 Testpunkte, Befestigungslöcher, Passermarken.
@@ -54,6 +54,7 @@ Korrekturen der Community-Tabelle JLCKicadTools `cpl_rotations_db.csv` (auch von
 | SOT-23 | 180° | D5, D6, D8, D9, D10, D15–D18, Q1 |
 | SOT-23-6 | −90° (U5), 180° (U9, anderer JLCPCB-Footprint) | U5, U9 |
 | SOT-23-5 | −90° (wie SOT-23-6, **noch nicht in der Vorschau bestätigt**) | U10 |
+| U3, U7, U9 (neue Teilenummern 17.10.2026) | wie bisher (U3 0°, U7 −90°, U9 180°) – **in der Vorschau prüfen**, JLCPCB kann für andere Teilenummern andere Footprints hinterlegen | U3, U7, U9 |
 | SOT-353 / VSSOP-8 / Texas DRT-3 | −90° | U8 / U7 / U1 |
 | CP_Elec_6.3x7.7 | 0° | C1 |
 
@@ -92,7 +93,7 @@ J5 (USB-C) hat Durchsteck-Schirmlaschen; JLCPCB weist sie gegebenenfalls als Han
 | Nr. | Punkt |
 |---|---|
 | P5-01 | Molex J1–J4 selbst beschaffen (105313-1302, -1303, -1304, -1305) und nach Erhalt einlöten |
-| P5-02 | U3 hat nur 11 Stück, U10 nur 415 Stück Lager – bald bestellen |
+| P5-02 | U10 nur 415 Stück Lager – bald bestellen (U3 seit 17.10.2026 gut lieferbar) |
 | P5-03 | 3D-Modelle für U4, J1–J4, U2, U3, U6, L1, BT1 fehlen (nur Darstellung/Höhenprüfung, keine Auswirkung auf die Fertigung) |
 | P5-04 | Messungen nach Bestückung (Anforderung V-02): Buck-Ripple und Lastsprung, effektive Kapazitäten |
 
