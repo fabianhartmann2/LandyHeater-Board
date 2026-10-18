@@ -28,11 +28,10 @@ JAVA = '/opt/homebrew/opt/openjdk@21/bin/java'
 JAR = os.path.expanduser('~/.kicad-mcp/freerouting.jar')
 # Netze, deren Handroute nur ein Fan-out ist (Stich + Via): nicht gesperrt – Freerouting 2.1.0 kommt mit
 # gesperrten Signal-Vias schlecht zurecht (Probe: 85 statt 9 offene Verbindungen) und darf sie nutzen oder ersetzen
-FREE_NETS = {'/ESP32 und RTC/RTC_INT_N', 'AUTOTERM_TX_3V3', 'AUTOTERM_RX_3V3', 'AUTOTERM_OE', '1WIRE_DQ'}
+FREE_NETS = set()   # Rev C: Handrouting nur für Leistungs- und USB-Pfade, keine reinen Fan-out-Stiche
 # vollständig von Hand geroutete Netze: Freerouting-Zusätze darauf (z. B. Splitter an gesperrten Bahnen) werden verworfen
 DONE_NETS = {'USB_DN_C', 'USB_DP_C', 'Net-(U4-USB_D-)', 'Net-(U4-USB_D+)', '/Versorgung/CC1', '/Versorgung/CC2',
-             '/Versorgung/USB_VBUS', '/Versorgung/BATT_12V_IN', '/Versorgung/SW_BUCK', 'Net-(U3-BOOT)', 'Net-(U3-VCC)',
-             'Net-(U2-ILM)', 'Net-(U2-DVDT)', 'Net-(U2-ITIMER)', 'Net-(U2-EN{slash}UVLO)', 'Net-(U2-OVLO)'}
+             '/Versorgung/BATT_12V_IN', '/Versorgung/SW_BUCK', 'Net-(U3-BOOT)', 'Net-(U3-VCC)'}   # Rev CUVLO)', 'Net-(U2-OVLO)'}
 PLANE_NETS = {'GND', '3V3_CORE', 'VIN_SYS'}   # über Flächenvias angebunden (tools/route_planevias.py)
 CLASS = {'Default': (0.2, 0.2), 'Extern': (0.2, 0.3), 'Power': (0.2, 0.4), 'USB': (0.15, 0.25)}   # Abstand, Breite
 
@@ -63,9 +62,10 @@ def stage_prepare(work_pcb):
     # Netz-Zusammenhang): Freerouting behandelt DSN-Flächen auf
     # Signallagen als durchlässig für fremde Netze (Probe: 12V_PROT/DIAG_K quer durch die Regler-Flächen)
     rz = [(z.GetZoneName(), [(o.CPoint(i).x, o.CPoint(i).y) for o in [z.Outline().Outline(0)] for i in range(o.PointCount())])
-          for z in b.Zones() if z.GetZoneName().startswith('R: ') and z.GetLayer() == pcbnew.F_Cu]
+          for z in b.Zones() if z.GetZoneName().startswith('R: ') and z.GetLayer() in (pcbnew.F_Cu, pcbnew.B_Cu)]
+    lay = {z.GetZoneName(): z.GetLayer() for z in b.Zones()}
     for name, pts in rz:
-        k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetZoneName('Sperre ' + name); k.SetLayer(pcbnew.F_Cu)
+        k = pcbnew.ZONE(b); k.SetIsRuleArea(True); k.SetZoneName('Sperre ' + name); k.SetLayer(lay[name])
         k.SetDoNotAllowTracks(True); k.SetDoNotAllowVias(True); k.SetDoNotAllowPads(False); k.SetDoNotAllowZoneFills(False)
         ps = pcbnew.SHAPE_POLY_SET(); ps.NewOutline()
         for x, y in pts: ps.Append(x, y)

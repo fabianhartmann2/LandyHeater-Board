@@ -37,11 +37,11 @@ P.update({
     'C7': (108.5, 119.6, 90),        # CIN 100 nF direkt an VIN/GND (Hot-Loop)
     'C6': (106.2, 119.6, 90), 'C28': (103.6, 119.6, 90),   # CIN 2 × 4,7 µF daneben, gleiche Ausrichtung
     'C9': (113.4, 120.2, 90),        # CBOOT zwischen BOOT (Pin 6) und SW (Pin 5)
-    'C8': (112.45, 116.6, 0),        # CVCC an Pin 7
+    'C8': (112.45, 116.2, 0),        # CVCC an Pin 7 (Routing: 0,4 mm höher – Platz für VOUT-Via und VCC-Bahn)
     'L1': (117.1, 122.0, 0),         # Pad 1 (SW) links an C9/Pin 5, Pad 2 (VOUT) rechts
     # COUT 5 × 4,7 µF: drei über L1 (kurz zu L1 Pad 2 und VOUT Pin 8), eine rechts unter L1, eine links über CIN
     'C10': (115.45, 116.8, 90), 'C11': (117.9, 116.8, 90), 'C29': (120.35, 116.8, 90),
-    'C31': (119.7, 127.2, 270), 'C30': (109.45, 115.6, 90),
+    'C31': (119.7, 127.2, 270), 'C30': (109.45, 115.6, 270),   # C30: 3V3 oben (Routing: Via neben GND-Fläche)
     # 12-V-Kette in Flussrichtung nach oben: J1 -> D1 (TVS am Stecker) -> D2 -> FB1 -> VIN_SYS
     'D1': (111.4, 134.9, 0),         # Pad 1 GND über J1.2, Pad 2 BATT über J1.1
     'D2': (117.3, 133.8, 270),       # Anode unten (BATT), Kathode oben (12V_PROT)
@@ -85,17 +85,19 @@ P.update({
 # Z8 USB: ESD und CC am Stecker, Rückstromsperre Q2/Q3 unter J5, Gate-Netz darunter
 # ---------------------------------------------------------------------------------------------
 P.update({
-    'U1': (168.0, 128.0, 90),        # ProTek: so nah wie möglich an J5; IO1 D+ unten links, IO3 D- oben rechts, VP oben, GND unten
-    'C17': (165.2, 126.6, 90), 'C18': (165.2, 129.7, 90),     # DNP, am D-/D+-Weg
-    'R2': (169.4, 124.9, 180), 'R1': (169.4, 130.9, 180),     # CC2/CC1 direkt an J5
-    'C2': (169.4, 132.5, 180),       # VBUS 1 µF am Stecker
-    'R47': (169.4, 134.2, 180), 'C32': (170.0, 137.6, 90),    # Dämpfung VBUS (V-07)
+    # U1 3 mm vor J5 (wie Rev B, Routing_Bericht 6.3): Platz für die D+-Schleife, die D--Brücke und die VBUS-/CC-Vias
+    'U1': (167.0, 128.0, 90),        # IO1 D+ unten links, IO3 D- oben rechts, VP oben, GND unten
+    # DNP-Abgleich am Paar (Routing): C18 mit dem Signalpad auf D+, C17 mit kurzem Stich an D-
+    'C17': (165.2, 123.8, 0), 'C18': (163.7, 126.54, 270),
+    'R2': (169.45, 123.8, 180), 'R1': (169.45, 131.0, 180),     # CC2 (Routing: höher, Platz für VBUS-Via und D- über U1)/CC1 an J5
+    'C2': (169.4, 133.0, 180),       # VBUS 1 µF am Stecker
+    'R47': (169.4, 134.65, 180), 'C32': (170.0, 137.8, 270),   # Dämpfung VBUS (V-07)
     'Q2': (165.6, 134.6, 0),         # Drain (VBUS) rechts
     'Q3': (161.5, 136.5, 180),       # Drain (VBUS_PROT) links, Source auf gleicher Höhe wie Q2-Source
     'C5': (161.2, 132.7, 0),         # VBUS_PROT 4,7 µF an Q3-Drain
     'C4': (160.4, 140.0, 90),        # Gate-Drain Q3
     'C3': (163.4, 139.3, 0), 'R4': (163.4, 141.0, 0), 'R3': (163.4, 142.7, 0),
-    'Q4': (167.0, 141.9, 180), 'R5': (170.5, 142.0, 90), 'R6': (167.0, 145.3, 0),
+    'Q4': (167.0, 142.0, 180), 'R5': (170.5, 142.0, 90), 'R6': (167.0, 145.3, 0),
     'D4': (161.7, 145.0, 0),         # ODER-Diode VBUS_PROT -> VIN_SYS (Via auf L3)
 })
 
@@ -151,11 +153,11 @@ P.update({
 # ---------------------------------------------------------------------------------------------
 TP = {
     'TP1': (114.6, 136.0), 'TP2': (114.6, 132.0), 'TP7': (110.0, 132.0),                    # 12 V
-    'TP3': (106.0, 124.0), 'TP4': (118.0, 113.0),                                            # Buck
+    'TP3': (106.0, 124.0), 'TP4': (117.1, 120.5),                                            # Buck
     'TP24': (110.5, 111.6), 'TP25': (106.2, 111.6), 'TP28': (118.0, 110.0),                  # Diagnose
     'TP8': (147.0, 104.0), 'TP9': (174.8, 121.2), 'TP10': (168.0, 101.6), 'TP11': (171.0, 103.2),
     'TP12': (139.0, 123.0), 'TP13': (142.0, 123.0), 'TP14': (145.0, 123.0),                  # RTC
-    'TP5': (166.5, 131.5), 'TP6': (159.5, 134.0), 'TP15': (166.0, 143.6),                    # USB
+    'TP5': (172.8, 136.5), 'TP6': (159.5, 134.0), 'TP15': (166.0, 143.6),                    # USB
     'TP16': (131.0, 132.0), 'TP17': (125.5, 136.4), 'TP18': (120.5, 136.4),                  # AUTOTERM
     'TP19': (122.0, 119.5), 'TP20': (127.0, 133.0), 'TP21': (122.0, 123.0),
     'TP22': (153.5, 137.0), 'TP23': (158.0, 137.0),                                          # 1-Wire
@@ -165,7 +167,7 @@ for r, (x, y) in TP.items():
     P[r] = (x, y, 0); B.add(r)
 
 # Buck-Kondensatoren mit fester Pad-Lage nach TI-Layout (CIN: VIN unten zur VIN-Fläche; COUT: 3V3 zur Spule)
-FIXED = {'C6', 'C28', 'C7', 'C8', 'C9', 'C10', 'C11', 'C29', 'C30', 'C31'}
+FIXED = {'C6', 'C28', 'C7', 'C8', 'C9', 'C10', 'C11', 'C29', 'C30', 'C31', 'C17', 'C18', 'R1', 'R2', 'C2', 'R47', 'C32'}   # C17/C18: Signalpad am USB-Paar
 FLIP_OK = lambda r: ((r[0] in 'RC' and r != 'C1') or r.startswith('FB')) and r not in FIXED
 
 

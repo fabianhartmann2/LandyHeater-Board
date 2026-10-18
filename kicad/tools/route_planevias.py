@@ -8,6 +8,8 @@ Ebenen: GND → L2 (In1.Cu, ganz), 3V3_CORE und VIN_SYS → L3 (In2.Cu, geteilt,
 - Sperrbereiche: Passermarken-Sperrflächen, Modulkörper U4 (Antenne/Unterseite, Espressif), Knopfzelle BT1
   (Courtyard): dort nur GND-Vias – die Zellunterseite ist GND, ein fremdes Via unter der Zelle wäre ein Kurzschlussrisiko.
 - Bahnbreite 0,3 mm (bei schmalen Pads 0,25 mm); gerader Weg, sonst L-förmiger Ausstieg aus dem Pad.
+Rev C: Pads der Unterseite (Testpunkte, E-1) zählen als Hindernis; Flächennetz-Testpunkte unten bekommen ein Via mit
+B.Cu-Bahn.
 Die Pads werden nach Netz-Zusammenhang geprüft (Pad hängt schon über Leiterbahn/Fläche an einem Via → übersprungen).
 
 Aufruf (KiCad-Python, Board im Projektordner): python3 tools/route_planevias.py LandyHeater.kicad_pcb
@@ -78,9 +80,12 @@ def main(path):
 
     def bbox(q): return (mm(q.GetLeft()), mm(q.GetTop()), mm(q.GetRight()), mm(q.GetBottom()))
     pads, todo = [], []
+    def side(p):   # Lage eines SMD-Pads; None = durchkontaktiert (alle Lagen)
+        if p.GetDrillSize().x > 0: return None
+        return pcbnew.B_Cu if p.IsOnLayer(pcbnew.B_Cu) and not p.IsOnLayer(pcbnew.F_Cu) else pcbnew.F_Cu
     for f in b.GetFootprints():
         for p in f.Pads():
-            if not p.IsOnLayer(pcbnew.F_Cu): continue
+            if not (p.IsOnLayer(pcbnew.F_Cu) or p.IsOnLayer(pcbnew.B_Cu)): continue   # Rev C: auch Testpunkte unten (E-1)
             pads.append((p.GetNetname(), bbox(p.GetBoundingBox()), p))
             n = p.GetNetname()
             if n in PLANE and p.GetDrillSize().x == 0:
@@ -90,7 +95,7 @@ def main(path):
     # Leiterbahnen auf F.Cu (für die Anbindungsbahn) und auf allen Lagen (ein Via durchdringt alle Lagen)
     tracks_all = [(t.GetNetname(), (mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y)), mm(t.GetWidth()),
                    t.GetLayer()) for t in b.GetTracks() if t.GetClass() == 'PCB_TRACK']
-    tracks = [t[:4] for t in tracks_all if t[4] == pcbnew.F_Cu]
+    tracks = tracks_all   # dieselbe Liste (mit Lage); seg_ok vergleicht nur Bahnen derselben Lage
     vias = [(v.GetNetname(), mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetWidth(pcbnew.F_Cu)))
             for v in b.GetTracks() if v.GetClass() == 'PCB_VIA']
     rzones = []   # Handrouting-Flächen auf F.Cu: (Netz, Polygon)
@@ -115,6 +120,8 @@ def main(path):
         for r, gnd_ok in keep:
             if r[0] - R <= x <= r[2] + R and r[1] - R <= y <= r[3] + R and not (gnd_ok and net == 'GND'): return False
         if net in L3POLY and not (in_poly(x, y, L3POLY[net]) and poly_edge_dist(x, y, L3POLY[net]) >= 0.5): return False
+        # Rev C: 3V3_CORE füllt L3 außerhalb der VIN_SYS-Fläche – 3V3-Vias nur außerhalb (0,5 mm Abstand) des VIN-Polygons
+        if net == '3V3_CORE' and (in_poly(x, y, VIN) or poly_edge_dist(x, y, VIN) < 0.5): return False
         for n2, r2, p2 in pads:
             if rect_dist(x, y, r2) < R + (SAME if n2 == net else CLR): return False
         for n2, a, c, w, _ in tracks_all:
@@ -125,11 +132,13 @@ def main(path):
             if n2 != net and (in_poly(x, y, poly) or poly_edge_dist(x, y, poly) < R + CLR): return False
         return True
 
-    def seg_ok(a, c, w, net, own):
+    def seg_ok(a, c, w, net, own, layer=pcbnew.F_Cu):
         for n2, r2, p2 in pads:
             if p2 is own or n2 == net: continue
+            if side(p2) is not None and side(p2) != layer: continue
             if seg_rect(a, c, r2) < w / 2 + CLR: return False
-        for n2, s1, s2, w2 in tracks:
+        for n2, s1, s2, w2, l2 in tracks:
+            if l2 != layer: continue
             if n2 != net and seg_seg(a, c, s1, s2) < w / 2 + w2 / 2 + CLR: return False
         for n2, vx, vy, vd in vias:
             if n2 != net and seg_dist(vx, vy, *a, *c) < w / 2 + vd / 2 + CLR: return False
@@ -143,6 +152,7 @@ def main(path):
     placed, failed = [], []
     for ref, p in sorted(todo, key=lambda t: (t[0], t[1].GetNumber())):
         net = p.GetNetname(); r = bbox(p.GetBoundingBox()); cx, cy = mm(p.GetPosition().x), mm(p.GetPosition().y)
+        lay = side(p)
         w = 0.3 if min(r[2] - r[0], r[3] - r[1]) >= 0.5 else 0.25
         s = SEARCH.get(ref, 1.2)
         cand = []
@@ -163,14 +173,14 @@ def main(path):
             if r[2] - r[0] < w: sx = cx
             if r[3] - r[1] < w: sy = cy
             if p.GetShape() not in (pcbnew.PAD_SHAPE_RECTANGLE, pcbnew.PAD_SHAPE_ROUNDRECT): sx, sy = cx, cy   # runde Pads: aus der Mitte
-            if seg_ok((sx, sy), (x, y), w, net, p):
+            if seg_ok((sx, sy), (x, y), w, net, p, lay):
                 route = [(sx, sy), (x, y)]; break
         if route is None:
             for ex, ey in [(cx + hw + 0.45, cy), (cx - hw - 0.45, cy), (cx, cy + hh + 0.45), (cx, cy - hh - 0.45)]:
-                if not seg_ok((cx, cy), (ex, ey), 0.25, net, p): continue
+                if not seg_ok((cx, cy), (ex, ey), 0.25, net, p, lay): continue
                 for d0, x, y in sorted(cand, key=lambda c: math.hypot(c[1] - ex, c[2] - ey)):
                     if math.hypot(x - ex, y - ey) > 1.5: break
-                    if via_ok(x, y, net, p) and seg_ok((ex, ey), (x, y), 0.25, net, p):
+                    if via_ok(x, y, net, p) and seg_ok((ex, ey), (x, y), 0.25, net, p, lay):
                         route = [(cx, cy), (ex, ey), (x, y)]; w = 0.25; break
                 if route: break
         if route is None:
@@ -180,8 +190,8 @@ def main(path):
         b.Add(v); grp.AddItem(v); vias.append((net, x, y, VIA_D))
         for a, c in zip(route, route[1:]):
             if math.hypot(a[0] - c[0], a[1] - c[1]) < 1e-3: continue
-            t = pcbnew.PCB_TRACK(b); t.SetStart(P(*a)); t.SetEnd(P(*c)); t.SetWidth(fm(w)); t.SetLayer(pcbnew.F_Cu)
-            t.SetNet(p.GetNet()); b.Add(t); grp.AddItem(t); tracks.append((net, a, c, w)); tracks_all.append((net, a, c, w, pcbnew.F_Cu))
+            t = pcbnew.PCB_TRACK(b); t.SetStart(P(*a)); t.SetEnd(P(*c)); t.SetWidth(fm(w)); t.SetLayer(lay)
+            t.SetNet(p.GetNet()); b.Add(t); grp.AddItem(t); tracks_all.append((net, a, c, w, lay))
         placed.append(f'{ref}.{p.GetNumber()}')
     # ohne eigenes Via, aber über eine Leiterbahn an einem Pad mit (neuem) Via angebunden → in Ordnung
     b.BuildConnectivity(); conn = b.GetConnectivity()

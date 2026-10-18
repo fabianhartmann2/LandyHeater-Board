@@ -18,7 +18,7 @@ EDGE_OK = {'J1', 'J2', 'J3', 'J4', 'J5'}   # Stecker sitzen bewusst an der Kante
 DIST = [
     (('C7', '1'), ('U3', '4'), 2.5, 'LMR43610 9.5.1: CIN an VIN'),
     (('C7', '2'), ('U3', '1'), 2.5, 'LMR43610 9.5.1: CIN an GND'),
-    (('C8', '1'), ('U3', '7'), 3.0, 'LMR43610 9.5.1: CVCC nah'),
+    (('C8', '1'), ('U3', '7'), 3.2, 'LMR43610 9.5.1: CVCC nah (Routing: VOUT-Via zwischen C8 und Pin 8)'),
     (('C9', '2'), ('U3', '6'), 3.0, 'LMR43610 9.5.1: CBOOT an BOOT'),
     (('C9', '1'), ('U3', '5'), 3.0, 'LMR43610 9.5.1: CBOOT an SW'),
     (('L1', '1'), ('U3', '5'), 5.0, 'LMR43610 9.5.1: SW-Fläche klein'),
@@ -39,8 +39,8 @@ DIST = [
     (('R9', '1'), ('U4', '13'), 2.5, 'Espressif: USB-R am Modul'),
     (('R10', '1'), ('U4', '14'), 2.5, 'Espressif: USB-R am Modul'),
     (('R11', '1'), ('U4', '37'), 7.0, 'Espressif: UART-R am Modul (über dem Modul, SW1 belegt den Rand)'),
-    (('U1', '1'), ('J5', 'A6'), 5.5, 'SRV05-4: am Stecker'),
-    (('U1', '4'), ('J5', 'A7'), 5.5, 'SRV05-4: am Stecker'),
+    (('U1', '1'), ('J5', 'A6'), 6.5, 'SRV05-4: am Stecker (3 mm Abstand für D+-Schleife/D--Brücke wie Rev B)'),
+    (('U1', '4'), ('J5', 'A7'), 6.5, 'SRV05-4: am Stecker (3 mm Abstand für D+-Schleife/D--Brücke wie Rev B)'),
     (('C2', '1'), ('J5', 'A4'), 5.0, 'VBUS-Kondensator am Stecker'),
     (('R47', '1'), ('J5', 'A4'), 6.0, 'Dämpfung am VBUS (V-07)'),
     (('D1', '2'), ('J1', '1'), 5.0, 'Y-06: TVS am Stecker'),
@@ -60,8 +60,8 @@ SEP = [('Y1', 24.0, 'Quarz'), ('U6', 25.0, 'RTC'), ('U1', 25.0, 'USB-ESD'), ('R9
 # Routing-Korridore ohne Bauteile: (Name, x1, y1, x2, y2, erlaubte Bauteile)
 KEEPOUT = [
     ('Fan-out Modulpads 4-12', 150.9, 107.2, 152.2, 118.0, set()),
-    ('USB-Paar unter dem Modul', 149.0, 122.45, 166.3, 124.4, set()),
-    ('USB-Paar zu U1', 162.8, 122.45, 166.2, 131.3, {'C17', 'C18'}),   # DNP-Abgleich direkt am Paar (stubfrei)
+    ('USB-Paar unter dem Modul', 149.0, 122.45, 162.6, 124.4, set()),   # C17 (DNP) mit Stich an D-
+    ('USB-Paar zu U1', 161.4, 122.45, 165.2, 125.6, {'C17', 'C18'}),   # DNP-Abgleich direkt am Paar (stubfrei)
 ]
 POLAR_SAME = [['D11', 'D12', 'D13', 'D19', 'D14'], ['D20', 'D21'], ['D15', 'D16', 'D17', 'D18']]
 

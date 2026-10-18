@@ -4,7 +4,8 @@ aus – das Ergebnis bleibt damit explizit, prüfbar und reproduzierbar.
 
 Regeln (wie Projekt): 0,2 mm Abstand zu fremdem Kupfer, 0,25 mm zu Bohrungen, Bahn 0,2 mm (Netzklasse Extern 0,3),
 Via 0,6/0,3 mm (nicht unter dem Modulkörper U4, nicht in den Passermarken-Sperrflächen, im BT1-Courtyard nur GND),
-0,5 mm zum Platinenrand. Pads als Rechteck/Kreis (Rechteck = umhüllend, konservativ), Netzflächen „R: …" als Polygon.
+0,5 mm zum Platinenrand. Y-03: L4-Bahnen bleiben auf einer Seite der L3-Teilung (VIN-Polygon aus tools/zones.py;
+gesperrt ist ein Band von 0,5 mm beiderseits der Grenze), ausgenommen die Diagnose-Zuleitungen wie in check_routing. Pads als Rechteck/Kreis (Rechteck = umhüllend, konservativ), Netzflächen „R: …" als Polygon.
 
 Aufruf (KiCad-Python): python3 tools/maze_route.py <board> <drc.json> [Netze zuerst …]
 """
@@ -13,7 +14,12 @@ import json
 import math
 import sys
 from array import array
+import os
 import pcbnew
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from zones import VIN                  # noqa: E402  L3-Teilung (Y-03)
+from check_routing import EXEMPT       # noqa: E402
 
 G = 0.1                       # Rastermaß mm
 X0, Y0, NX, NY = 100.0, 100.0, 800, 500
@@ -157,7 +163,18 @@ def main(path, drc, flt):
                                       max(mm(x.GetRight()) for x in q), max(mm(x.GetBottom()) for x in q))
     for i, j, x, y in cells_near_box(*body['U4'], VIA_R):
         grids['V'].a[j * NX + i] = -1
+    # Rev C: auch keine L1-Bahnen unter dem Modulkörper (Unterseite des Moduls: GND-Pads/EPAD) – nur der Pad-Rand
+    # (1,6 mm an den Seiten mit Pads, 0,5 mm oben) bleibt für die Anschlüsse frei
+    u = body['U4']
+    for i, j, x, y in cells_near_box(u[0] + 2.1, u[1] + 0.5, u[2] - 2.1, u[3] - 1.9, 0):
+        grids['F'].a[j * NX + i] = -1
     bt1 = body['BT1']
+    # Y-03: Band beiderseits der L3-Teilung auf L4 sperren (Bahnhälfte 0,1 + Spalt 0,3 + Reserve)
+    split = set()
+    for (ax, ay), (bx, by) in zip(VIN, VIN[1:] + VIN[:1]):
+        for i, j, x, y in cells_near_box(min(ax, bx), min(ay, by), max(ax, bx), max(ay, by), 0.5):
+            if d_seg(x, y, ax, ay, bx, by) < 0.5 and 100 + EDGE < x < 180 - EDGE and 100 + EDGE < y < 150 - EDGE:
+                split.add((i, j))
 
     by_uuid = {}
     for it in list(b.GetTracks()) + [p for f in b.GetFootprints() for p in f.Pads()] + list(b.Zones()):
@@ -199,9 +216,12 @@ def main(path, drc, flt):
             dx = max(tb[0] - i, 0, i - tb[2]); dy = max(tb[1] - j, 0, j - tb[3])
             return (max(dx, dy) + 0.414 * min(dx, dy))
 
+        y03 = name not in EXEMPT
+
         def ok(i, j, L):
             if not (0 <= i < NX and 0 <= j < NY): return False
             if (i, j, L) in dst or (i, j, L) in src: return True
+            if L == 'B' and y03 and (i, j) in split: return False
             return grids[L].free(i, j, net)
 
         def via_ok(i, j):

@@ -1,8 +1,7 @@
 """Kupferflächen nach Y-02 und Routbarkeits-Probelauf 9 (Platzierung_2_Bericht.md, Abschnitt 10).
 
 - In1.Cu (L2): GND, ganze Platine, ungeteilt.
-- In2.Cu (L3): geteilt – VIN_SYS unten/links (12-V-Seite: FB1 → Schaltregler, F1, D4), 3V3_CORE oben (Last),
-  0,4 mm Trennspalt. Über den Spalt laufen auf L4 nur statische Gleichspannungsleitungen (Diagnose).
+- In2.Cu (L3): geteilt – VIN_SYS (Polygon VIN, Rev C), 3V3_CORE auf dem Rest (Last), 0,3 mm Trennspalt. Über den Spalt laufen auf L4 nur statische Gleichspannungsleitungen (Diagnose).
 - F.Cu (L1) und B.Cu (L4): GND-Füllung um die Leiterbahnen.
 Vorhandene Flächen mit gleichem Namen werden ersetzt.
 Aufruf (KiCad-Python): python3 tools/zones.py LandyHeater.kicad_pcb [--fill-all]
@@ -12,11 +11,17 @@ import sys
 import pcbnew
 
 FULL = [(100.3, 100.3), (179.7, 100.3), (179.7, 149.7), (100.3, 149.7)]
-VIN = [(100.3, 116.0), (109.3, 116.0), (109.3, 124.6), (121.0, 124.6), (121.0, 131.0), (179.7, 131.0), (179.7, 149.7), (100.3, 149.7)]
-V33 = [(100.3, 100.3), (179.7, 100.3), (179.7, 130.6), (121.4, 130.6), (121.4, 124.2), (109.7, 124.2), (109.7, 115.6), (100.3, 115.6)]
+# Rev C (Platzierung 18.10.2026, Routing 18.10.2026): VIN_SYS links (Buck-Eingang, C1, FB1) und Band unter den
+# Steckern bis D4. 3V3_CORE füllt den Rest von L3 (niedrigere Priorität, Abstand zur VIN_SYS-Fläche über die
+# Flächenabstände 0,3 mm). Die frühere Insel unter der LED-Stromquelle (R43/R44/Q14, ≈ 11 mA) samt Steg ist entfallen:
+# ihre Ränder lagen quer unter sechs L4-Bahnen (Y-03); die drei Pads werden über L1 versorgt
+# (tools/route_finish_revc.py).
+VIN = [(100.3, 117.9), (110.7, 117.9), (110.7, 123.2), (117.6, 123.2), (117.6, 126.9), (121.0, 126.9),
+       (121.0, 137.6), (179.7, 137.6), (179.7, 149.7), (100.3, 149.7)]
+V33 = FULL
 ZONES = [  # Name, Lage, Netz, Polygon, Priorität
     ('GND L2', pcbnew.In1_Cu, 'GND', FULL, 0),
-    ('VIN_SYS L3', pcbnew.In2_Cu, 'VIN_SYS', VIN, 1),
+    ('VIN_SYS L3', pcbnew.In2_Cu, 'VIN_SYS', VIN, 2),
     ('3V3 L3', pcbnew.In2_Cu, '3V3_CORE', V33, 1),
     ('GND L1', pcbnew.F_Cu, 'GND', FULL, 0),
     ('GND L4', pcbnew.B_Cu, 'GND', FULL, 0),
@@ -24,7 +29,7 @@ ZONES = [  # Name, Lage, Netz, Polygon, Priorität
 
 # GND-Pads, die schon in einer vollflächigen Handrouting-Fläche („R: GND Buck") bzw. direkt am Stecker sitzen: die
 # Außenlagen-Füllung kann dort keine Wärmefallen-Stege bilden (DRC „starved thermal") → volle Anbindung
-SOLID_PADS = [('C6', '2'), ('C7', '2'), ('U3', '9'), ('J5', 'A12'), ('J5', 'B1')]
+SOLID_PADS = [('C6', '2'), ('C7', '2'), ('C8', '2'), ('C29', '2'), ('U3', '9'), ('J5', 'A12'), ('J5', 'B1')]
 
 
 def main(path):
@@ -40,7 +45,7 @@ def main(path):
     b.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_MIXED)
     for name, layer, net, poly, prio in ZONES:
         z = pcbnew.ZONE(b); z.SetZoneName(name); z.SetLayer(layer); z.SetNet(b.FindNet(net)); z.SetAssignedPriority(prio)
-        z.SetLocalClearance(fm(0.25 if layer in (pcbnew.F_Cu, pcbnew.B_Cu) else 0.2))
+        z.SetLocalClearance(fm(0.25 if layer in (pcbnew.F_Cu, pcbnew.B_Cu) else 0.3 if layer == pcbnew.In2_Cu else 0.2))
         z.SetMinThickness(fm(0.2)); z.SetThermalReliefGap(fm(0.3)); z.SetThermalReliefSpokeWidth(fm(0.4))
         z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)

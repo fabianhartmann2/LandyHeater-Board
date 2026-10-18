@@ -2,7 +2,7 @@
 
 - Referenzbezeichner auf F.Fab (Bestückungszeichnung), Mitte des Bauteils, 0,5 mm.
 - Silkscreen: Steckernamen, RESET/BOOT/DIAG, Status-LEDs, Energiefluss-Bild (G-01), Testpunktnamen (A16),
-  Revision. Batteriepolung und Pin-1-/Polaritätsmarken stammen aus den Footprints.
+  Revision. Rev C: Testpunkte auf der Unterseite (E-1) – Namen gespiegelt auf B.Silkscreen, Referenzen auf B.Fab. Batteriepolung und Pin-1-/Polaritätsmarken stammen aus den Footprints.
 - Alle hier erzeugten Elemente liegen in der Gruppe GROUP und werden bei jedem Lauf neu erzeugt.
 
 Aufruf (KiCad-Python, Board im Projektordner): python3 tools/silkscreen.py LandyHeater.kicad_pcb
@@ -23,24 +23,22 @@ LABELS = [
     ('AUTOTERM', 117.25, 143.8, 90, H_MAIN),
     ('TASTER/LED', 132.0, 143.8, 90, H_TP),
     ('1-WIRE', 148.5, 143.6, 90, H_MAIN),
-    # RESET/BOOT: links neben den Tastern zwischen Modulkante (171,8) und Tasterpads (173,3)
-    ('RST', 172.5, 111.0, 90, H_TP), ('BOOT', 172.5, 117.9, 90, H_TP),
-    # engste Ecke (zwischen RESET/BOOT, J5, R8): Beschriftung jeweils rechts vom Testpad, senkrecht
-    ('TX', 175.09, 114.3, 90, H_TP),     # TP10, mittig zwischen den Silk-Kreisen von TP10 und TP11
-    ('GND', 177.75, 121.0, 90, H_TP),    # TP15, zwischen Pad und R8
-    ('DIAG', 103.6, 115.55, 0, H_TP),
-    ('1', 146.7, 107.4, 0, H_TP), ('2', 146.7, 111.0, 0, H_TP), ('STATUS', 146.7, 115.3, 90, H_TP),
+    # Rev C: TS-1187A ist breiter – RST links über SW1 (zwischen Modul und H2), BOOT rechts unter SW2 (neben R8)
+    ('RST', 172.25, 106.6, 90, H_TP), ('BOOT', 177.3, 121.5, 0, H_TP),
+    ('DIAG', 104.4, 116.6, 0, H_TP),
+    # Status-LEDs: Nummern in den Lücken über bzw. zwischen D20/D21, „STATUS“ darunter
+    ('1', 144.5, 105.95, 0, 0.8), ('2', 144.5, 109.2, 0, 0.8), ('STATUS', 144.5, 112.75, 0, 0.8),
     # Energiefluss-Bild G-01
     ('12V', 109.6, 101.45, 0, H_TP), ('USB', 109.6, 105.75, 0, H_TP),
     ('3V3', 116.9, 105.3, 0, H_TP), ('RUN', 120.3, 105.3, 0, H_TP), ('HEAT', 123.7, 105.3, 0, H_TP),
-    ('LandyHeater Rev B', 165.6, 146.75, 0, H_TP), ('10/2026', 165.6, 148.45, 0, H_TP),
+    ('LandyHeater Rev C', 165.6, 146.75, 0, H_TP), ('10/2026', 165.6, 148.45, 0, H_TP),
 ]
 LINES = [  # G-01: 12V ●─┐  ├─● 3V3 ─● RUN ─● HEAT ;  USB ●─┘
     # LED 0°: Anodenpad endet 1,225 mm rechts der Mitte, Kathodenstrich (Silk) 1,485 mm links der Mitte
     ((114.0, 101.45), (114.55, 101.45)), ((114.55, 101.45), (114.55, 105.75)), ((114.0, 105.75), (114.55, 105.75)),
     ((114.55, 103.6), (115.2, 103.6)), ((118.3, 103.6), (118.6, 103.6)), ((121.7, 103.6), (122.0, 103.6)),
 ]
-FIXED_TP = {'TP10', 'TP15'}   # Beschriftung steht in LABELS
+FIXED_TP = set()   # Rev C: alle Testpunkte unten (E-1), Namen auf dem unteren Bestückungsdruck
 TP_NAMES = {
     'TP1': 'BAT', 'TP2': '12VP', 'TP3': 'VIN', 'TP4': '3V3', 'TP5': 'VBUS', 'TP6': 'VBP', 'TP7': 'GND', 'TP8': 'EN',
     'TP9': 'IO0', 'TP10': 'TX', 'TP11': 'RX', 'TP12': 'SDA', 'TP13': 'SCL', 'TP14': 'INT', 'TP15': 'GND',
@@ -65,13 +63,14 @@ def main(path):
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     # 1. Referenzen auf die Bestückungszeichnung
     for f in fps.values():
-        r = f.Reference(); r.SetLayer(pcbnew.F_Fab); r.SetVisible(True)
+        r = f.Reference(); r.SetLayer(pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab); r.SetVisible(True)
         r.SetTextSize(V(0.5, 0.5)); r.SetTextThickness(fm(0.08)); r.SetPosition(f.GetPosition()); r.SetTextAngleDegrees(0)
-        if f.Value().GetLayer() == pcbnew.F_SilkS:
-            f.Value().SetLayer(pcbnew.F_Fab)
+        if f.Value().GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            f.Value().SetLayer(pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab)
 
     # Hindernisse für die Prüfung
     pads, crt, silk = [], {}, []
+    bpads, bsilk = [], []   # Unterseite (Testpunktnamen, E-1)
     for f in fps.values():
         # Bauteilkörper = Umriss auf F.Fab (Courtyard-Rand bleibt sichtbar und darf beschriftet werden)
         fab = [g.GetBoundingBox() for g in f.GraphicalItems() if g.GetLayer() == pcbnew.F_Fab and g.GetClass() != 'PCB_TEXT']
@@ -79,27 +78,32 @@ def main(path):
             crt[f.GetReference()] = (min(mm(q.GetLeft()) for q in fab), min(mm(q.GetTop()) for q in fab),
                                      max(mm(q.GetRight()) for q in fab), max(mm(q.GetBottom()) for q in fab))
         for p in f.Pads():
-            q = p.GetBoundingBox(); pads.append((mm(q.GetLeft()), mm(q.GetTop()), mm(q.GetRight()), mm(q.GetBottom())))
+            q = p.GetBoundingBox(); r4 = (mm(q.GetLeft()), mm(q.GetTop()), mm(q.GetRight()), mm(q.GetBottom()))
+            if p.IsOnLayer(pcbnew.F_Cu): pads.append(r4)
+            if p.IsOnLayer(pcbnew.B_Cu) or p.GetDrillSize().x > 0: bpads.append(r4)
         for g in f.GraphicalItems():
-            if g.GetLayer() == pcbnew.F_SilkS:
-                q = g.GetBoundingBox(); silk.append((mm(q.GetLeft()), mm(q.GetTop()), mm(q.GetRight()), mm(q.GetBottom())))
+            q = g.GetBoundingBox(); r4 = (mm(q.GetLeft()), mm(q.GetTop()), mm(q.GetRight()), mm(q.GetBottom()))
+            if g.GetLayer() == pcbnew.F_SilkS: silk.append(r4)
+            if g.GetLayer() == pcbnew.B_SilkS: bsilk.append(r4)
     fid = [(mm(fps[r].GetPosition().x), mm(fps[r].GetPosition().y)) for r in FIDS]
 
     def ov(a, c, gap):
         return min(a[2], c[2]) - max(a[0], c[0]) > -gap and min(a[3], c[3]) - max(a[1], c[1]) > -gap
 
-    def free(bb, own=None, use_crt=True):
+    def free(bb, own=None, use_crt=True, bottom=False):
         if bb[0] < 100.4 or bb[1] < 100.4 or bb[2] > 179.6 or bb[3] > 149.6: return 'Rand'
-        for hx, hy in HOLES + fid:
+        for hx, hy in HOLES + ([] if bottom else fid):
             r_ = 3.3 if (hx, hy) in HOLES else 2.0
             if math.hypot(min(max(hx, bb[0]), bb[2]) - hx, min(max(hy, bb[1]), bb[3]) - hy) < r_: return 'Loch/Passermarke'
-        if any(ov(bb, q, 0.15) for q in pads): return 'Pad'
-        if any(ov(bb, q, 0.05) for q in silk): return 'Silk'   # = min_silk_clearance der Projektregeln
+        if any(ov(bb, q, 0.15) for q in (bpads if bottom else pads)): return 'Pad'
+        if any(ov(bb, q, 0.05) for q in (bsilk if bottom else silk)): return 'Silk'   # = min_silk_clearance der Projektregeln
+        if bottom: return None
         if use_crt and any(ov(bb, q, 0.0) for r, q in crt.items() if r != own and not r.startswith(('H', 'FID'))): return 'Bauteil'
         return None
 
-    def add_text(txt, x, y, ang, h):
-        t = pcbnew.PCB_TEXT(b); t.SetText(txt); t.SetLayer(pcbnew.F_SilkS)
+    def add_text(txt, x, y, ang, h, bottom=False):
+        t = pcbnew.PCB_TEXT(b); t.SetText(txt); t.SetLayer(pcbnew.B_SilkS if bottom else pcbnew.F_SilkS)
+        if bottom: t.SetMirrored(True)
         t.SetTextSize(V(h, h)); t.SetTextThickness(fm(W_TXT)); t.SetTextAngleDegrees(ang)
         t.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); t.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
         t.SetPosition(V(x, y))
@@ -127,12 +131,12 @@ def main(path):
                 cand.append((d + (0 if ang == 0 else 0.05), round(d * math.cos(a_), 3), round(d * math.sin(a_), 3), ang))
     cand.sort(key=lambda c: (c[0], c[3]))
     for tp in sorted((t for t in TP_NAMES if t not in FIXED_TP), key=lambda r: int(r[2:])):
-        f = fps[tp]; x, y = mm(f.GetPosition().x), mm(f.GetPosition().y)
+        f = fps[tp]; x, y = mm(f.GetPosition().x), mm(f.GetPosition().y); bot = f.IsFlipped()
         done = False
         for _, dx, dy, ang in cand:
-            t, bb = add_text(TP_NAMES[tp], x + dx, y + dy, ang, H_TP)
-            if free(bb, own=tp) is None:
-                b.Add(t); grp.AddItem(t); silk.append(bb); done = True; break
+            t, bb = add_text(TP_NAMES[tp], x + dx, y + dy, ang, H_TP, bot)
+            if free(bb, own=tp, bottom=bot) is None:
+                b.Add(t); grp.AddItem(t); (bsilk if bot else silk).append(bb); done = True; break
         if not done:
             report.append(f'{tp} ({TP_NAMES[tp]}): kein freier Platz')
     b.Save(path)

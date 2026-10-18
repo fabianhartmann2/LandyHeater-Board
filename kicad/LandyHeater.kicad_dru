@@ -12,7 +12,8 @@
 	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == 'U3' && B.Parent == 'U3'")
 	(constraint clearance (min 0.12)))
 
-# USB-Differenzpaar: 0,24 mm / Spalt 0,15 mm = 90 Ohm differenziell (JLCPCB-Impedanzrechner, JLC04161H-7628, L1 gegen L2).
+# USB-Differenzpaar: 0,27 mm / Spalt 0,15 mm = 90 Ohm differenziell (Feldloeser sim/usb_impedanz.py, JLC04161H-7628,
+# L1 gegen L2, mit Loetstopplack; 0,24 mm ergaben 94 Ohm).
 (rule "USB-Paar"
 	(condition "A.NetClass == 'USB' && B.NetClass == 'USB'")
 	(constraint clearance (min 0.15)))
