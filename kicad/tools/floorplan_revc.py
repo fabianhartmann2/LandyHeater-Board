@@ -3,7 +3,8 @@
 Arbeitet auf einer KOPIE der Leiterplatte (mit kopierter .kicad_pro daneben): setzt die mechanischen Anker, entfernt
 alle übrigen Footprints und zeichnet die Zonen auf Dwgs.User. Die Anker und Zonen sind dieselben Zahlen, die
 tools/place_revc.py verwendet (ANCHORS, ZONES unten).
-Aufruf (KiCad-Python): python3 tools/floorplan_revc.py <kopie>.kicad_pcb
+Aufruf (KiCad-Python): python3 tools/floorplan_revc.py <kopie>.kicad_pcb [--keep-parts]
+--keep-parts: alle Footprints bleiben an ihrer Lage (Zonenansicht der fertigen Platzierung).
 """
 import sys
 import pcbnew
@@ -37,12 +38,14 @@ ZONES = [
 ]
 
 if __name__ == '__main__':
+    KEEP = '--keep-parts' in sys.argv
     b = pcbnew.LoadBoard(sys.argv[1]); fm = pcbnew.FromMM
     V = lambda x, y: pcbnew.VECTOR2I(fm(x), fm(y))
     # BOARD.Remove() erst am Ende: danach verliert die SWIG-Bindung die Typen der übrigen Objekte
     gone = [z for z in b.Zones() if not z.GetIsRuleArea()]
     for f in list(b.GetFootprints()):
         r = f.GetReference()
+        if KEEP: continue
         if r not in ANCHORS: gone.append(f); continue
         x, y, a = ANCHORS[r]; f.SetPosition(V(x, y)); f.SetOrientationDegrees(a)
     for name, rects in ZONES:

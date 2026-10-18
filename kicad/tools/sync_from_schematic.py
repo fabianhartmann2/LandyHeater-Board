@@ -3,7 +3,8 @@
 - Bauteile, die im Schaltplan neu sind, werden aus der Bibliothek geladen (Lage: Parkposition links unterhalb der
   Platine; die endgültige Lage setzt tools/place_v2.py).
 - Bauteile mit geändertem Footprint werden ersetzt (Position/Drehung bleiben; Felder aus dem Schaltplan).
-- Wert und Felder (LCSC, MPN, Manufacturer, Description ...) werden übernommen, Schaltplan-Verknüpfung (Pfad) gesetzt.
+- Wert und Felder (LCSC, MPN, Manufacturer, Description ...) werden übernommen, Schaltplan-Verknüpfung (Pfad) gesetzt,
+  ebenso die Bestückungsattribute DNP und „nicht in Stückliste“.
 - Pad-Netze werden aus der Netzliste gesetzt. Kupfer (Bahnen, Vias, Flächen) eines alten Netzes, dessen Pads
   geschlossen in genau ein neues Netz übergehen, wird umbenannt; Kupfer eines aufgeteilten oder entfallenen Netzes
   wird entfernt (muss neu geroutet werden). Mit --drop NETZ ... wird zusätzlich das freie Kupfer (nicht in einer
@@ -41,6 +42,9 @@ def netlist(sch):
             'fields': {f.get('name'): f.text or '' for f in c.iter('field')},
             'path': c.find('sheetpath').get('tstamps') + c.findtext('tstamps').split()[0] if c.find('sheetpath') is not None else None,
             'sheetname': c.find('sheetpath').get('names'),
+            # Bestückungsattribute aus dem Schaltplan (Rev C: C4 war in Rev B DNP, ist jetzt bestückt)
+            'dnp': any(p.get('name') == 'dnp' for p in c.iter('property')),
+            'no_bom': any(p.get('name') == 'exclude_from_bom' for p in c.iter('property')),
         }
     pads = {}
     for n in r.iter('net'):
@@ -73,6 +77,7 @@ def apply_fields(f, c, ref):
         f.SetField(k, v); f.GetField(k).SetVisible(False)
     if c['desc']: f.SetLibDescription(c['desc'])
     if c['path']: f.SetPath(pcbnew.KIID_PATH(c['path']))
+    f.SetDNP(c['dnp']); f.SetExcludedFromBOM(c['no_bom'])
 
 
 def stage_footprints(path, comps, state):

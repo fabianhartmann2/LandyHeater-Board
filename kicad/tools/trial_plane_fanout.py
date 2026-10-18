@@ -5,7 +5,8 @@ Freerouting 2.1.0 kann das nicht selbst (Fan-out-Routine bricht mit NullPointerE
 Via 0,6/0,3 mm, Leiterbahn 0,3 mm, kein Via-in-Pad, 0,2 mm Abstand zu fremden Netzen (Pads und schon gesetzte Vias),
 0,3 mm zum Rand, Suchradius 1,2 mm um die Padkante.
 Aufruf (KiCad-Python): python3 tools/trial_plane_fanout.py <kopie>.kicad_pcb [--l3-split | --l3-signal]
---l3-split: L3 geteilt in VIN_SYS (unten/links) und 3V3_CORE (oben).
+--l3-split: L3 geteilt in VIN_SYS (unten/links) und 3V3_CORE (oben) – Rev B.
+--l3-split-revc: L3 geteilt nach der Rev-C-Platzierung (SPLIT_REVC).
 --l3-signal: keine 3V3-Ebene; L3 bleibt Lage für Versorgung und langsame Signale, 3V3-Pads bekommen nur Vias.
 """
 import sys, math
@@ -20,6 +21,16 @@ SPLIT = {
     'VIN_SYS': [(100.3, 116.0), (109.3, 116.0), (109.3, 124.6), (121.0, 124.6), (121.0, 131.0), (179.7, 131.0), (179.7, 149.7), (100.3, 149.7)],
     '3V3_CORE': [(100.3, 100.3), (179.7, 100.3), (179.7, 130.6), (121.4, 130.6), (121.4, 124.2), (109.7, 124.2), (109.7, 115.6), (100.3, 115.6)],
 }
+# Option --l3-split-revc (Rev C, Platzierung 18.10.2026): VIN_SYS links (Buck-Eingang, C1, FB1), Band unter den
+# Steckern bis D4 (USB-ODER-Diode) und Insel für die LED-Stromquelle (R43/R44/Q14), über einen Steg verbunden;
+# 3V3_CORE ganze Platine mit niedrigerer Priorität (füllt den Rest, Abstand zur VIN_SYS-Fläche automatisch)
+SPLIT_REVC = {
+    'VIN_SYS': [(100.3, 117.9), (110.7, 117.9), (110.7, 123.2), (117.6, 123.2), (117.6, 126.9), (121.0, 126.9),
+                (121.0, 137.6), (135.9, 137.6), (135.9, 122.6), (144.2, 122.6), (144.2, 129.6), (136.9, 129.6),
+                (136.9, 137.6), (179.7, 137.6), (179.7, 149.7), (100.3, 149.7)],
+    '3V3_CORE': FULL,
+}
+PRIO = {}
 VIA_D, DRILL, W, CLR, SEARCH = 0.6, 0.3, 0.3, 0.2, 1.2
 BOARD = (100.0, 100.0, 180.0, 150.0)
 
@@ -36,14 +47,17 @@ def main(path):
         o = z.Outline(); o.NewOutline()
         for x, y in OUTLINE.get(net, FULL):
             o.Append(fm(x), fm(y))
-        z.SetLocalClearance(fm(0.2)); z.SetMinThickness(fm(0.2)); b.Add(z)
+        z.SetLocalClearance(fm(0.2)); z.SetMinThickness(fm(0.2)); z.SetAssignedPriority(PRIO.get(net, 0)); b.Add(z)
     pads = []
+    side = {}          # Pad-Rechteck -> Lage der SMD-Pads (Rev C: Testpunkte auf der Unterseite, E-1)
     for f in b.GetFootprints():
         for p in f.Pads():
-            if not p.IsOnLayer(pcbnew.F_Cu): continue
+            if not (p.IsOnLayer(pcbnew.F_Cu) or p.IsOnLayer(pcbnew.B_Cu)): continue
             bb = p.GetBoundingBox()
-            pads.append((f.GetReference(), p, p.GetNetname(),
-                         (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom())), p.GetDrillSize().x > 0))
+            r_ = (mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
+            tht = p.GetDrillSize().x > 0
+            pads.append((f.GetReference(), p, p.GetNetname(), r_, tht))
+            side[id(r_)] = None if tht else (pcbnew.B_Cu if p.IsOnLayer(pcbnew.B_Cu) and not p.IsOnLayer(pcbnew.F_Cu) else pcbnew.F_Cu)
 
     def drect(x, y, r):
         return math.hypot(min(max(x, r[0]), r[2]) - x, min(max(y, r[1]), r[3]) - y)
@@ -53,10 +67,12 @@ def main(path):
     for ref, p, net, r, tht in pads:
         if net not in PLANES or tht: continue
         cx, cy = (r[0] + r[2]) / 2, (r[1] + r[3]) / 2
+        lay = side[id(r)]
 
         def seg_ok(x1, y1, x2, y2, w=W, target=None):
             for _, _, n2, r2, _ in pads:
                 if r2 is r or r2 is target or n2 == net: continue
+                if side[id(r2)] is not None and side[id(r2)] != lay: continue      # Pad auf der anderen Seite
                 for k in range(0, 21):
                     t = k / 20; px, py = x1 + (x2 - x1) * t, y1 + (y2 - y1) * t
                     if drect(px, py, r2) < w / 2 + CLR: return False
@@ -102,7 +118,7 @@ def main(path):
                 tx, ty = (r2[0] + r2[2]) / 2, (r2[1] + r2[3]) / 2
                 if seg_ok(cx, cy, tx, ty, 0.2, r2):
                     t = pcbnew.PCB_TRACK(b); t.SetStart(p.GetPosition()); t.SetEnd(p2.GetPosition())
-                    t.SetWidth(fm(0.2)); t.SetLayer(pcbnew.F_Cu); t.SetNet(p.GetNet()); b.Add(t)
+                    t.SetWidth(fm(0.2)); t.SetLayer(lay); t.SetNet(p.GetNet()); b.Add(t)
                     viapad.append(f'{ref}.{p.GetNumber()} -> {p2.GetParentFootprint().GetReference()}.{p2.GetNumber()}'); break
                 hw, hh = (r[2] - r[0]) / 2, (r[3] - r[1]) / 2
                 done_ = False
@@ -111,7 +127,7 @@ def main(path):
                     if seg_ok(cx, cy, ex, ey, 0.2) and seg_ok(ex, ey, tx, ty, 0.2, r2):
                         for (x1, y1), (x2, y2) in [((cx, cy), (ex, ey)), ((ex, ey), (tx, ty))]:
                             t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(fm(x1), fm(y1))); t.SetEnd(pcbnew.VECTOR2I(fm(x2), fm(y2)))
-                            t.SetWidth(fm(0.2)); t.SetLayer(pcbnew.F_Cu); t.SetNet(p.GetNet()); b.Add(t)
+                            t.SetWidth(fm(0.2)); t.SetLayer(lay); t.SetNet(p.GetNet()); b.Add(t)
                         viapad.append(f'{ref}.{p.GetNumber()} -> {p2.GetParentFootprint().GetReference()}.{p2.GetNumber()} (L)'); done_ = True; break
                 if done_: break
             else:
@@ -122,7 +138,7 @@ def main(path):
         v.SetNet(p.GetNet()); b.Add(v)
         for (x1, y1), (x2, y2) in zip(route, route[1:]):
             t = pcbnew.PCB_TRACK(b); t.SetStart(pcbnew.VECTOR2I(fm(x1), fm(y1))); t.SetEnd(pcbnew.VECTOR2I(fm(x2), fm(y2)))
-            t.SetWidth(fm(W if len(route) == 2 else 0.2)); t.SetLayer(pcbnew.F_Cu); t.SetNet(p.GetNet()); b.Add(t)
+            t.SetWidth(fm(W if len(route) == 2 else 0.2)); t.SetLayer(lay); t.SetNet(p.GetNet()); b.Add(t)
         vias.append((x, y, net)); placed += 1
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
     b.Save(path)
@@ -135,6 +151,8 @@ def main(path):
 if __name__ == '__main__':
     if '--l3-split' in sys.argv:
         PLANES['VIN_SYS'] = pcbnew.In2_Cu; OUTLINE.update(SPLIT)
+    if '--l3-split-revc' in sys.argv:
+        PLANES['VIN_SYS'] = pcbnew.In2_Cu; OUTLINE.update(SPLIT_REVC); PRIO['VIN_SYS'] = 1
     if '--l3-signal' in sys.argv:   # L3 bleibt Signal-/Versorgungslage wie im echten Lagenaufbau (Y-02)
         VIA_ONLY.add('3V3_CORE')
     main(sys.argv[1])

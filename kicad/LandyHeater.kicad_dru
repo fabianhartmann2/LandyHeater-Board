@@ -5,10 +5,11 @@
 (rule "Kupferabstand"
 	(constraint clearance (min 0.2)))
 
-# Pad-Abstaende innerhalb der Feinraster-ICs sind durch den Hersteller-Footprint vorgegeben
-# (VSSOP 0,5 mm, VQFN-HR, SON-8). JLCPCB-Minimum 4 Lagen: 0,09 mm.
+# Pad-Abstaende innerhalb des Feinraster-ICs sind durch den Hersteller-Footprint vorgegeben.
+# Rev C: einziges Bauteil mit Pad-Pad-Abstand < 0,2 mm ist U3 LMR43610 (VQFN-HR, SW-BOOT 0,18 mm);
+# geprueft am Rev-C-Board 18.10.2026. JLCPCB-Minimum 4 Lagen: 0,09 mm.
 (rule "Pad-Pad im Feinraster-IC"
-	(condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.Parent == 'U2' && B.Parent == 'U2') || (A.Parent == 'U3' && B.Parent == 'U3') || (A.Parent == 'U6' && B.Parent == 'U6') || (A.Parent == 'U7' && B.Parent == 'U7'))")
+	(condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == 'U3' && B.Parent == 'U3'")
 	(constraint clearance (min 0.12)))
 
 # USB-Differenzpaar: 0,24 mm / Spalt 0,15 mm = 90 Ohm differenziell (JLCPCB-Impedanzrechner, JLC04161H-7628, L1 gegen L2).

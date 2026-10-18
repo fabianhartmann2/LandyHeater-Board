@@ -4,7 +4,8 @@
 - entfernt sämtliches Routing (Bahnen, Bögen, Vias) – wird nach freigegebener Platzierung neu geroutet,
 - entfernt Footprints, die im Rev-C-Schaltplan nicht mehr vorkommen (z. B. eFuse U2, Supervisor U5, TXU0202 U7),
   außer Befestigungslöchern (H*) und Passermarken (FID*),
-- entfernt die lokalen Routing-Kupferflächen von Rev B (Zonenname „R: …“), die an die alte Lage gebunden sind,
+- entfernt die lokalen Routing-Kupferflächen von Rev B (Zonenname „R: …“) und den Rev-B-Bestückungsdruck
+  (Gruppe aus tools/silkscreen.py), die an die alte Lage gebunden sind,
 - lässt Kontur, Lagenaufbau, Netzklassen, Regeln, Lagenflächen (GND L1/L2/L4, L3) und Sperrflächen unverändert.
 Danach: tools/sync_from_schematic.py (neue Footprints, Werte, Felder, Netze).
 
@@ -38,11 +39,15 @@ def main(path):
     for g in list(b.Groups()):
         for t in tracks:
             if t.GetParentGroup() is not None and t.GetParentGroup() == g: g.RemoveItem(t)
+    silk = [g for g in b.Groups() if g.GetName() == 'Bestückungsdruck (tools/silkscreen.py)']
+    silk_items = [it for g in silk for it in g.GetItems()]
+    print(f'Bestückungsdruck Rev B entfernt: {len(silk_items)} Elemente (wird nach dem Routing neu erzeugt, E-02)')
     rzones = [z for z in b.Zones() if z.GetZoneName().startswith('R: ')]
     print('Routing-Flächen entfernt:', ', '.join(z.GetZoneName() for z in rzones) or '–')
     for t in tracks: b.Remove(t)
     for z in rzones: b.Remove(z)
     for f in gone: b.Remove(f)
+    for it in silk_items + silk: b.Remove(it)
     b.Save(path)
     sys.stdout.flush()
     os._exit(0)
