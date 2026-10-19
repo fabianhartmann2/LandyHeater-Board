@@ -77,7 +77,7 @@ Polungs- bzw. lagerichtig prüfen:
 | Via-Abdeckung | Tented |
 | Min via hole size | Standard 0,3 mm (kleinste Bohrung 0,3 mm) |
 | Oberfläche | ENIG (wie Rev B, eben für VQFN/0,5-mm-Raster) |
-| Bestückung | **Economic PCBA**, nur Oberseite, 5 Stück; „Confirm parts placement" aktivieren |
+| Bestückung | **Economic PCBA**, nur Oberseite, **2 Stück** (Leiterplatten 5 Stück, Mindestmenge); „Confirm parts placement" aktivieren |
 | 4-Wire Kelvin Test | No |
 | Randstreifen | falls verlangt „Added by JLCPCB" (J5 bündig, Taster und BT1 nahe der Kante) |
 
@@ -118,7 +118,7 @@ Festgelegt in [Phase 1, Abschnitt 4](../docs/Phase_1_Architektur-und-Bauteilfest
 - 4 Gehäuse und 4 TPA-Sicherungen,
 - 2 × 105300-2300 und 12 × 105300-1300.
 
-Für 5 Platinen also 10 bzw. 60 Kontakte; mit Reserve für Fehlcrimps 20 bzw. 100 bestellen.
+Gefertigt werden **2 Platinen** (Entscheidung 19.10.2026): 4 × 105300-2300 und 24 × 105300-1300, mit Reserve für Fehlcrimps ≈ 10 bzw. ≈ 35 bestellen.
 
 **Weitere Hinweise:**
 - Den maximalen Isolationsdurchmesser der Litze im Datenblatt des Kontakts prüfen.
@@ -133,7 +133,7 @@ Für 5 Platinen also 10 bzw. 60 Kontakte; mit Reserve für Fehlcrimps 20 bzw. 10
 - Anschluss an J4 über ein ≈ 3 m langes Kabel mit zwei verdrillten Paaren.
 - Bestellcode vor der Bestellung beim Hersteller bestätigen (laut Anforderungsdokument).
 
-**ESP32-Modul (U4, lötest du selbst, Abschnitt 5):** Espressif **ESP32-S3-WROOM-1U-N16R8** (LCSC C3013946), 5 Stück.
+**ESP32-Modul (U4, lötest du selbst, Abschnitt 5):** Espressif **ESP32-S3-WROOM-1U-N16R8** (LCSC C3013946, Mouser 356-ESP32S3WM1UN16R8), 2 Stück.
 - „1U“ heißt: U.FL-Antennenbuchse statt Platinenantenne.
 - N16R8: 16 MB Flash, 8 MB PSRAM.
 
@@ -147,6 +147,23 @@ Für 5 Platinen also 10 bzw. 60 Kontakte; mit Reserve für Fehlcrimps 20 bzw. 10
   - die EPAD-Vias: 5 × 0,8 mm statt 12 × 0,2 mm, weiterhin mehrere Vias an L2,
   - die Pastenfenster des EPAD: entfallen.
 - Entscheidung des Auftraggebers vom 19.10.2026 (Economic PCBA).
+
+**Knopfzelle für BT1:** Panasonic **BR1225** (12,5 mm, Lithium, für hohe Temperatur; Festlegung Phase 1). Der Halter wird von JLCPCB bestückt, die Zelle nicht.
+
+### Einkaufsliste für 2 Platinen (Warenkorb Mouser vom 19.10.2026 geprüft)
+
+| Teil | Bedarf (2 Platinen) | im Warenkorb | Befund |
+|---|---|---|---|
+| Buchsen 105313-1302/-1303/-1304/-1305 | je 2 | je 1 | **je 1 mehr** |
+| Gehäuse 105307-1202/-1203/-1204/-1205 | je 2 | je 1 | **je 1 mehr** |
+| TPA 105325-1002/-1003/-1004/-1005 | je 2 | je 2 | ok |
+| Kontakt 105300-2300 (20–22 AWG) | 4 (+ Reserve) | 29 | reichlich (auch für J3 bei dickem Sensorkabel) |
+| Kontakt 105300-1300 (24–26 AWG) | 24 (+ Reserve) | 24 | **ohne Reserve**, ≈ 35 empfohlen |
+| ESP32-S3-WROOM-1U-N16R8 | 2 | 2 | ok (1 Reserve sinnvoll, Handlötung) |
+| WLAN-Antenne 2,4 GHz ≤ 2,33 dBi mit U.FL-Kabel ≈ 10 cm | 2 | – | **fehlt** |
+| Knopfzelle BR1225 | 2 | – | **fehlt** |
+| Taster mit weißem Ring-LED (3-V-LED, Abschnitt 6) | 2 | – | **fehlt** (Auswahl über AliExpress) |
+| Litze 22 AWG und 24–26 AWG, Tasterkabel ≈ 3 m mit 2 verdrillten Paaren | nach Einbau | – | separat |
 
 ## 7. Freigabe
 
