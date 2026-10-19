@@ -38,7 +38,7 @@ LCSC-Nummer, Live-Prüfung ohne Befund (außer J3/J4, siehe Abschnitt 6). PDF: [
 
 `sim/v05_revc_bloecke.py` (KiCad-Python) und `sim/v01_transienten.py`. MOSFET-Schwellen an beiden Datenblattgrenzen.
 
-**A AUTOTERM-UART (A-03, A-05).** TX: Leitung → Q6 (Gate = OE) → Q5 (Gate = GPIO) → GND; Pull-up 4,7 kΩ an 5V_F
+**A AUTOTERM-UART (A-03, A-05).** TX: Leitung → R16 → Q5 (Gate = OE) → Q6 (Gate = TX-GPIO) → GND; Pull-up 4,7 kΩ an 5V_F
 über Q7 (P-FET), nur bei OE HIGH. RX: Leitung → R17 1 kΩ → Q9 2N7002, Drain mit 10 kΩ an OE.
 
 | Fall | Ergebnis |
