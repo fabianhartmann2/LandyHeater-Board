@@ -1,6 +1,6 @@
 # Rev C – Phase 3, Schritt 6: Routingbericht
 
-Stand 18.10.2026, Branch `claude/revC-costdown`. Grundlage: [Platzierung](RevC_Phase3_Platzierung.md), freigegeben 18.10.2026.
+Stand 18.10.2026, Branch `claude/revC-costdown`. **Freigegeben 19.10.2026** (alle drei Punkte aus Abschnitt 5, D+-Schleife bleibt). Grundlage: [Platzierung](RevC_Phase3_Platzierung.md), freigegeben 18.10.2026.
 
 Werkzeugkette (reproduzierbar, in dieser Reihenfolge):
 

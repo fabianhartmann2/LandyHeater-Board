@@ -1,4 +1,4 @@
-"""Fertigungsdaten für JLCPCB (Phase 5): Gerber + Bohrdaten (ZIP), Bestückungs-BOM und Bestückungsliste (CPL).
+"""Fertigungsdaten für JLCPCB (Rev B Phase 5, Rev C Phase 4): Gerber + Bohrdaten (ZIP), Bestückungs-BOM und Bestückungsliste (CPL).
 
 - Gerber: 4 Kupferlagen, Lötstopp, Paste, Bestückungsdruck, Kontur; Protel-Dateiendungen, ohne X2/Netzattribute,
   Lötstopp vom Bestückungsdruck abgezogen (JLCPCB-Empfehlung für KiCad).
@@ -23,6 +23,7 @@ from collections import defaultdict
 
 CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 OUT = 'output/jlcpcb'
+REV = 'RevC'                         # Dateinamen
 HAND = {'J1', 'J2', 'J3', 'J4'}      # Molex Nano-Fit: Auftraggeber bestellt und lötet selbst (Entscheidung 15.10.2026)
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
 # Drehkorrekturen (KiCad-Drehsinn, gegen den Uhrzeigersinn positiv). Ausgangspunkt war die Community-Tabelle
@@ -35,7 +36,10 @@ LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Ma
 #   D_SMB (D1, D7) und SOD-323/SOD-523: ohne Korrektur (in der Vorschau vom 15.10.2026 unauffällig bzw. wie SOD-523)
 ROT = [(r'^SOT-23$', 180), (r'^SOT-23-5', -90), (r'^SOT-23-6', -90), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
        (r'^SOT-223', 180), (r'^SC-74-6', 180)]
-ROT_REF = {'U9': 180}   # bauteilspezifisch (anderer JLCPCB-Footprint als U5); seit 17.10.2026 BCR421UW6-7 (C194382) – Vorschau prüfen
+# Rev C (19.10.2026): SOT-23 180° gilt für alle SOT-23-Teile (Vorschau Rev B bestätigt). Neu und in der Vorschau zu
+# prüfen: SOT-23-6 SRV05-4 (U1, U11–U13, Ausgangswert −90° wie TPS3808), SOT-89-3 78L05 (U10, 0°), SOD-123 B5819W
+# (D4, 0°), VQFN-HR LMR43610 (U3, 0°), Batteriehalter MY-1225 (BT1), Taster TS-1187A, Modul U4.
+ROT_REF = {}
 
 
 def correction(fp):
@@ -59,7 +63,7 @@ def main():
         '--check-zones', '-o', gdir + '/', pcb)
     run('pcb', 'export', 'drill', '--format', 'excellon', '--excellon-units', 'mm', '--excellon-zeros-format', 'decimal',
         '--excellon-oval-format', 'route', '--excellon-separate-th', '--generate-map', '--map-format', 'gerberx2', '--drill-origin', 'absolute', '-o', gdir + '/', pcb)
-    with zipfile.ZipFile(os.path.join(OUT, 'LandyHeater_RevB_Gerber.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(os.path.join(OUT, f'LandyHeater_{REV}_Gerber.zip'), 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(gdir)): z.write(os.path.join(gdir, f), f)
 
     # BOM aus dem Schaltplan
@@ -78,7 +82,7 @@ def main():
         key = (fp, code, '' if code else c.findtext('value'))
         groups[key].append(ref); comments.setdefault(key, set()).add(c.findtext('value')); mpns[key] = f.get('MPN') or c.findtext('value')
     nat = lambda r: (re.match(r'[A-Z]+', r).group(0), int(re.sub(r'\D', '', r) or 0))
-    with open(os.path.join(OUT, 'LandyHeater_RevB_BOM_JLCPCB.csv'), 'w', newline='') as fh:
+    with open(os.path.join(OUT, f'LandyHeater_{REV}_BOM_JLCPCB.csv'), 'w', newline='') as fh:
         w = csv.writer(fh); w.writerow(['Comment', 'Designator', 'Footprint', 'LCSC Part #'])
         for key, refs in sorted(groups.items(), key=lambda x: nat(sorted(x[1], key=nat)[0])):
             fp, code = key[0], key[1]
@@ -98,10 +102,10 @@ def main():
         if c: corr.append(f'{ref} ({fpname}): {c:+d}°')
         x, y = mm(f.GetPosition().x - org.x), -mm(f.GetPosition().y - org.y)
         rows.append([ref, f'{x:.4f}mm', f'{y:.4f}mm', 'Bottom' if f.IsFlipped() else 'Top', f'{rot:.1f}'])
-    with open(os.path.join(OUT, 'LandyHeater_RevB_CPL_JLCPCB.csv'), 'w', newline='') as fh:
+    with open(os.path.join(OUT, f'LandyHeater_{REV}_CPL_JLCPCB.csv'), 'w', newline='') as fh:
         w = csv.writer(fh); w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         for r in sorted(rows, key=lambda r: nat(r[0])): w.writerow(r)
-    print(f'Gerber/Bohrdaten: {len(os.listdir(gdir))} Dateien → {OUT}/LandyHeater_RevB_Gerber.zip')
+    print(f'Gerber/Bohrdaten: {len(os.listdir(gdir))} Dateien → {OUT}/LandyHeater_{REV}_Gerber.zip')
     print(f'BOM: {len(groups)} Positionen, {sum(len(v) for v in groups.values())} Bauteile; ohne LCSC: {missing or "keine"}')
     print(f'CPL: {len(rows)} Bauteile; Drehkorrekturen: {len(corr)}')
     for c in corr: print('   ', c)

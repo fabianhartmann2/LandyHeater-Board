@@ -1,0 +1,77 @@
+# Rev C – Phase 4: Fertigungsdaten JLCPCB
+
+Stand 19.10.2026, Branch `claude/revC-costdown`. Grundlage: [Routing](RevC_Phase3_Routing.md), freigegeben 19.10.2026.
+
+Prüfstand des Boards:
+- ERC 0, DRC 0 mit Schaltplan-Parität 0,
+- `check_connectivity`, `check_routing`, `check_plane_vias`, `check_usb`: alle OK.
+
+## 1. Dateien
+
+Erzeugt mit `python3 tools/fab_jlcpcb.py` (KiCad-Python) nach `output/jlcpcb/`. Die Dateien sind nicht eingecheckt; nach der Freigabe kommen sie als Paket nach `manufacturing/`.
+
+| Datei | Inhalt |
+|---|---|
+| `LandyHeater_RevC_Gerber.zip` | 11 Gerber-Lagen (F/In1/In2/B.Cu, Lötstopp, Paste, Druck, Kontur; Protel-Endungen, ohne X2, Lötstopp vom Druck abgezogen) + Excellon (mm, PTH/NPTH getrennt, Langlöcher als Fräsweg) + Bohrpläne |
+| `LandyHeater_RevC_BOM_JLCPCB.csv` | 47 Positionen, 126 Bauteile (Comment, Designator, Footprint, LCSC Part #) |
+| `LandyHeater_RevC_CPL_JLCPCB.csv` | 126 Bauteile, nur Oberseite (Designator, Mid X, Mid Y, Layer, Rotation) |
+
+**Nicht von JLCPCB bestückt:**
+- J1–J4 (Molex Nano-Fit, lötest du selbst),
+- C4, C17, C18 (DNP),
+- Testpunkte, Befestigungslöcher, Passermarken.
+
+**Prüfung der Daten:**
+
+| Prüfung | Ergebnis |
+|---|---|
+| Bohrungen PTH | 324 × 0,3 mm (Vias), 1 × 0,4 mm (VBUS_PROT, Via der Netzklasse Power), 12 × 0,2 mm (Wärmevias U4), 14 × 1,2 mm (J1–J4), 4 Langlöcher 0,6 mm (J5-Schirm) |
+| Bohrungen NPTH | 8 × 1,7 mm (Molex-Stifte), 2 × 0,65 mm (J5-Führung), 4 × 3,2 mm (Befestigung) |
+| BOM live (LCSC/JLCPCB, 5 Platinen) | alle Positionen mit LCSC-Nummer, Hersteller-Nr. passend, Lager ausreichend; Ausnahme J3/J4 (Lager 0), die nicht über JLCPCB bestellt werden. Tabelle: [doc/RevC_BOM_Pruefung.md](doc/RevC_BOM_Pruefung.md) |
+| Platinendatei | durch den Export unverändert |
+
+## 2. Drehlage (CPL) – in der JLCPCB-Bestückungsvorschau prüfen
+
+| Footprint | Korrektur | Bauteile | Stand |
+|---|---|---|---|
+| SOT-23 | 180° | Q1–Q16 | bestätigt in der Vorschau Rev B (15.10.2026) |
+| SOT-23-6 SRV05-4 | −90° | U1, U11, U12, U13 | **neu, prüfen** – Ausgangswert wie TPS3808 (Rev B); JLCPCB hinterlegt je Teilenummer eigene Modelle (Rev B U9 brauchte 180°) |
+| SOT-89-3 78L05 | 0° | U10 | **neu, prüfen** |
+| SOD-123 B5819W | 0° | D4 | **neu, prüfen** (Kathodenring) |
+| VQFN-HR LMR43610 | 0° | U3 | **prüfen** (Pin 1) |
+| CP_Elec | 0° | C1 | bestätigt Rev B (Minus-Markierung) |
+| übrige (Dioden SOD-323, SMA, SMB, LEDs, Quarz, Modul, Taster, BT1, J5) | 0° | – | Polung in der Vorschau prüfen |
+
+Vergleichsvorlage mit Pin-1- und Polungsmarken: [doc/Bestueckungszeichnung_RevC.pdf](doc/Bestueckungszeichnung_RevC.pdf) ([PNG](doc/Bestueckungszeichnung_RevC.png)).
+
+Polungs- bzw. lagerichtig prüfen:
+- **Dioden:** D2, D4 (Kathodenring), D5, D6, D15–D18, D22 (1N4148WS). D1 und D7 sind bidirektional.
+- **LEDs:** D11–D14, D19–D21.
+- **ICs:** U1, U3, U4 (Antennenanschluss oben), U6, U10, U11–U13.
+- **Transistoren:** Q1–Q16.
+- **Sonstige:** C1, J5 (Steckseite zur Platinenkante), BT1.
+
+## 3. Bestelleinstellungen (Empfehlung)
+
+| Einstellung | Wert |
+|---|---|
+| Lagen / Größe / Dicke | 4 / 80 × 50 mm / 1,6 mm |
+| Lagenaufbau | **JLC04161H-7628**. Danach ist das USB-Paar berechnet (0,27/0,15 mm = 90 Ω, `sim/usb_impedanz.py`) |
+| Kupfer außen / innen | 1 oz / 0,5 oz |
+| Impedanzkontrolle | nicht nötig (USB Full Speed); Lagenaufbau trotzdem wie oben |
+| Via-Abdeckung | Tented |
+| Oberfläche | ENIG (wie Rev B, eben für VQFN/0,5-mm-Raster) |
+| Bestückung | PCBA, nur Oberseite, 5 Stück; „Confirm parts placement" aktivieren |
+| Randstreifen | falls verlangt „Added by JLCPCB" (J5 bündig, Taster und BT1 nahe der Kante) |
+
+## 4. Offene Punkte
+
+| Nr. | Punkt |
+|---|---|
+| P4-01 | Molex J1–J4 (105313-1302/-1303/-1304/-1305) selbst beschaffen und einlöten |
+| P4-02 | Drehlagen der neuen Teile in der JLCPCB-Vorschau bestätigen (Abschnitt 2); Ergebnis in `tools/fab_jlcpcb.py` (ROT/ROT_REF) nachtragen |
+| P4-03 | U3 LMR43610: 1035 Stück bei JLCPCB – bei Bestellung prüfen |
+
+## 5. Freigabe
+
+Nach deiner Freigabe: Paket nach `manufacturing/LandyHeater_RevC_<Datum>/` und Git-Tag `revC-fab-released`. Bestellung und Bezahlung machst du selbst.
