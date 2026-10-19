@@ -97,30 +97,41 @@ Polungs- bzw. lagerichtig prüfen:
 3. **Mittelpad (GND, Wärme):** Platine umdrehen, Flussmittel in die 5 Bohrungen geben und mit dem Lötkolben (≥ 350 °C, breite Spitze) Lot in jede Bohrung fließen lassen, bis sie gefüllt ist. Die Bohrungen sind mit GND-Flächen verbunden und brauchen daher etwas Wärme.
 4. **Prüfen:** Sicht auf Brücken an den Randpads; Widerstand 3V3_CORE gegen GND messen, er darf nicht nahe 0 Ω liegen.
 
-## 6. Steckverbinder: Platinenseite und Kabelseite (Molex Nano-Fit, 2,50 mm, einreihig)
+## 6. Steckverbinder und externer Taster (selbst zu beschaffen, nicht über JLCPCB)
 
-Selbst zu beschaffen (nicht über JLCPCB). Stand 19.10.2026 per Websuche: Molex-Zeichnung 105313, DigiKey-Übersicht 105300.
-Vor der Bestellung auf molex.com unter der Buchse prüfen: „Mates With / Use With“ und die Beschichtung.
+Festgelegt in [Phase 1, Abschnitt 4](../docs/Phase_1_Architektur-und-Bauteilfestlegung.md). Unverändert für Rev C übernommen.
 
-| Platine | Pole | Funktion | Buchse (Platine, gewinkelt, THT) | Steckergehäuse (Kabel) |
-|---|---|---|---|---|
-| J1 | 2 | 12 V IN | 105313-1302 | 105307-1202 |
-| J3 | 3 | 1-Wire | 105313-1303 | 105307-1203 |
-| J2 | 4 | AUTOTERM | 105313-1304 | 105307-1204 |
-| J4 | 5 | Taster/LED | 105313-1305 | 105307-1205 |
+**Molex Nano-Fit, 2,50 mm, einreihig.**
+- Buchsen und Kontakte sind mit 0,76 µm Gold beschichtet. Gold nur mit Gold paaren.
+- Gehäuse, Sicherung (TPA) und Crimpkontakte werden getrennt bestellt.
 
-- **Buchsen 105313-13xx:** Kontakte mit 0,76 µm Gold (Plating-Code „3“ der Molex-Zeichnung). Das Steckergehäuse 105307-12xx ist aus der Serie abgeleitet; bestätigt ist bisher nur 105307-1204.
-- **Crimpkontakte, Serie 105300:** Gehäuse und Kontakte werden getrennt bestellt. Die Beschichtung muss zur Buchse passen (Gold gegen Gold, kein Zinn gegen Gold wegen Fretting-Korrosion).
+| Platine | Pole | Funktion | Buchse (Platine, gewinkelt, THT) | Steckergehäuse | TPA-Sicherung | Crimpkontakt |
+|---|---|---|---|---|---|---|
+| J1 | 2 | 12 V IN | 105313-1302 | 105307-1202 | 105325-1002 | 105300-2300 (20–22 AWG) |
+| J2 | 4 | AUTOTERM | 105313-1304 | 105307-1204 | 105325-1004 | 105300-1300 (24–26 AWG) |
+| J3 | 3 | 1-Wire | 105313-1303 | 105307-1203 | 105325-1003 | 105300-1300 (24–26 AWG)¹ |
+| J4 | 5 | Taster/LED | 105313-1305 | 105307-1205 | 105325-1005 | 105300-1300 (24–26 AWG) |
 
-| Kontakt | Leiter | Beschichtung | Einsatz |
-|---|---|---|---|
-| **105300-2300** | 20–22 AWG | 0,76 µm Gold | **Standard für alle Stecker**, mit 22-AWG-Litze (≈ 0,34 mm²; 12 V bis ≈ 1 A und Signale) |
-| 105300-1300 | 24–26 AWG | 0,76 µm Gold | nur für dünnere vorhandene Leitungen (z. B. Autoterm-Kabelbaum) |
-| 105300-x100 / -x200 | – | Zinn / 0,38 µm Gold | nicht verwenden (Zinn passt nicht zur Goldbuchse) |
+¹ Ist der Sensorkabelquerschnitt größer als 24 AWG, für J3 105300-2300 verwenden. J4 Pin 5 bleibt frei.
 
-- **Mengen je Platine:** 4 Gehäuse (2-, 3-, 4-, 5-polig) und 14 Kontakte. Für 5 Platinen 70 Kontakte, Bestellung 100 Stück (Reserve für Fehlcrimps).
-- **Isolationsdurchmesser:** Der maximal zulässige Wert der Litze steht im Datenblatt des Kontakts; vor dem Litzenkauf prüfen.
-- **Alternative ohne Crimpzange:** fertig gecrimpte Litzen („Nano-Fit pre-crimped leads“). Dann werden nur die Gehäuse benötigt.
+**Mengen je Platine:**
+- 4 Gehäuse und 4 TPA-Sicherungen,
+- 2 × 105300-2300 und 12 × 105300-1300.
+
+Für 5 Platinen also 10 bzw. 60 Kontakte; mit Reserve für Fehlcrimps 20 bzw. 100 bestellen.
+
+**Weitere Hinweise:**
+- Den maximalen Isolationsdurchmesser der Litze im Datenblatt des Kontakts prüfen.
+- Ohne Molex-Crimpzange: fertig gecrimpte Litzen („Nano-Fit pre-crimped leads“) verwenden.
+- Die Teilenummern vor der Bestellung auf molex.com unter „Mates With / Use With“ gegenprüfen.
+
+**Externer Taster** (Anforderung B-01): APEM AV, Bestellcode **AV970220000700**.
+- 19-mm-Einbau, weiße Ring-LED ohne eingebauten Vorwiderstand, opalweißer Ring,
+- Gehäuse vernickeltes Messing, ohne IP67-Zusatz „K“,
+- NO-Kontakt, Silberkontakte, Lötanschlüsse.
+- Die LED wird von der Konstantstromquelle Q13–Q16 mit 10–11 mA betrieben (zulässig < 20 mA).
+- Anschluss an J4 über ein ≈ 3 m langes Kabel mit zwei verdrillten Paaren.
+- Bestellcode vor der Bestellung beim Hersteller bestätigen (laut Anforderungsdokument).
 
 ## 7. Freigabe
 
