@@ -133,6 +133,21 @@ Für 5 Platinen also 10 bzw. 60 Kontakte; mit Reserve für Fehlcrimps 20 bzw. 10
 - Anschluss an J4 über ein ≈ 3 m langes Kabel mit zwei verdrillten Paaren.
 - Bestellcode vor der Bestellung beim Hersteller bestätigen (laut Anforderungsdokument).
 
+**ESP32-Modul (U4, lötest du selbst, Abschnitt 5):** Espressif **ESP32-S3-WROOM-1U-N16R8** (LCSC C3013946), 5 Stück.
+- „1U“ heißt: U.FL-Antennenbuchse statt Platinenantenne.
+- N16R8: 16 MB Flash, 8 MB PSRAM.
+
+**WLAN-Antenne (Anforderung U-07):**
+- externe 2,4-GHz-Antenne, 50 Ω, Gewinn höchstens 2,33 dBi,
+- Anschluss über U.FL-/MHF-I-Koaxkabel, etwa 10 cm.
+
+**Abweichung von Anforderung Y-05:** Y-05 verlangt, dass das Espressif-Landpattern unverändert bleibt.
+- Die Kupferflächen (Pads, EPAD) sind unverändert.
+- Geändert sind für die Handlötung nur:
+  - die EPAD-Vias: 5 × 0,8 mm statt 12 × 0,2 mm, weiterhin mehrere Vias an L2,
+  - die Pastenfenster des EPAD: entfallen.
+- Entscheidung des Auftraggebers vom 19.10.2026 (Economic PCBA).
+
 ## 7. Freigabe
 
 Nach deiner Freigabe: Paket nach `manufacturing/LandyHeater_RevC_<Datum>/` und Git-Tag `revC-fab-released`. Bestellung und Bezahlung machst du selbst.
