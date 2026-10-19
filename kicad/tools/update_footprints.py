@@ -47,6 +47,7 @@ def main(path, refs):
         def key(p):   # Padnummer + Lage im Footprint (mehrere Pads mit gleicher Nummer, z. B. Schirm, EPAD)
             q = p.GetFPRelativePosition(); return (p.GetNumber(), round(q.x / 1000), round(q.y / 1000))
         nets = {key(p): p.GetNet() for p in old.Pads()}
+        by_num = {p.GetNumber(): p.GetNet() for p in old.Pads() if p.GetNumber()}   # Rückfall: gleiche Padnummer
         b.Remove(old)
         b.Add(new)
         # Lage/Drehung erst nach dem Einfügen setzen, Felder bleiben relativ korrekt
@@ -58,6 +59,8 @@ def main(path, refs):
             if nf is not None: nf.SetPosition(fld.GetPosition()); nf.SetTextAngle(fld.GetTextAngle())
         for p in new.Pads():
             if key(p) in nets: p.SetNet(nets[key(p)])
+            elif p.GetNumber() in by_num:   # neue Lage einer vorhandenen Padnummer (z. B. geänderte Wärmevias)
+                p.SetNet(by_num[p.GetNumber()]); print('Netz über Padnummer:', r, p.GetNumber(), p.GetNetname())
             else: print('Pad ohne Gegenstück:', r, p.GetNumber())
         done.append(r)
     b.Save(path)

@@ -2,6 +2,16 @@
 
 Stand 19.10.2026, Branch `claude/revC-costdown`. Grundlage: [Routing](RevC_Phase3_Routing.md), freigegeben 19.10.2026.
 
+**Änderung 19.10.2026 (Entscheidung Auftraggeber, Variante A):** Bestückung als JLCPCB „Economic PCBA“ (Angebot
+73,77 $ statt 176,27 $ Standard). Economic bestückt das ESP32-Modul U4 nicht, deshalb lötest du U4 selbst
+(Abschnitt 5). Für die Handlötung hat U4 einen projektlokalen Footprint (`LandyHeater:ESP32-S3-WROOM-1U_Handloetung`,
+erzeugt mit `tools/make_fp_esp32_hand.py`):
+- im GND-Mittelpad 5 Lötbohrungen 0,8 mm (unten freigestellt) statt 12 Wärmevias 0,2 mm,
+- keine Lotpaste auf dem Mittelpad.
+
+Damit ist 0,3 mm die kleinste Bohrung (JLCPCB-Standard, kein Aufpreis). Nach der Änderung ist der Prüfstand
+unverändert: alle Prüfungen erneut gelaufen.
+
 Prüfstand des Boards:
 - ERC 0, DRC 0 mit Schaltplan-Parität 0,
 - `check_connectivity`, `check_routing`, `check_plane_vias`, `check_usb`: alle OK.
@@ -13,11 +23,11 @@ Erzeugt mit `python3 tools/fab_jlcpcb.py` (KiCad-Python) nach `output/jlcpcb/`. 
 | Datei | Inhalt |
 |---|---|
 | `LandyHeater_RevC_Gerber.zip` | 11 Gerber-Lagen (F/In1/In2/B.Cu, Lötstopp, Paste, Druck, Kontur; Protel-Endungen, ohne X2, Lötstopp vom Druck abgezogen) + Excellon (mm, PTH/NPTH getrennt, Langlöcher als Fräsweg) + Bohrpläne |
-| `LandyHeater_RevC_BOM_JLCPCB.csv` | 47 Positionen, 126 Bauteile (Comment, Designator, Footprint, LCSC Part #) |
-| `LandyHeater_RevC_CPL_JLCPCB.csv` | 126 Bauteile, nur Oberseite (Designator, Mid X, Mid Y, Layer, Rotation) |
+| `LandyHeater_RevC_BOM_JLCPCB.csv` | 46 Positionen, 125 Bauteile (Comment, Designator, Footprint, LCSC Part #) |
+| `LandyHeater_RevC_CPL_JLCPCB.csv` | 125 Bauteile, nur Oberseite (Designator, Mid X, Mid Y, Layer, Rotation) |
 
 **Nicht von JLCPCB bestückt:**
-- J1–J4 (Molex Nano-Fit, lötest du selbst),
+- J1–J4 (Molex Nano-Fit) und U4 (ESP32-Modul), beide lötest du selbst,
 - C4, C17, C18 (DNP),
 - Testpunkte, Befestigungslöcher, Passermarken.
 
@@ -25,7 +35,7 @@ Erzeugt mit `python3 tools/fab_jlcpcb.py` (KiCad-Python) nach `output/jlcpcb/`. 
 
 | Prüfung | Ergebnis |
 |---|---|
-| Bohrungen PTH | 324 × 0,3 mm (Vias), 1 × 0,4 mm (VBUS_PROT, Via der Netzklasse Power), 12 × 0,2 mm (Wärmevias U4), 14 × 1,2 mm (J1–J4), 4 Langlöcher 0,6 mm (J5-Schirm) |
+| Bohrungen PTH | 324 × 0,3 mm (Vias), 1 × 0,4 mm (VBUS_PROT, Via der Netzklasse Power), 5 × 0,8 mm (Lötbohrungen U4), 14 × 1,2 mm (J1–J4), 4 Langlöcher 0,6 mm (J5-Schirm) |
 | Bohrungen NPTH | 8 × 1,7 mm (Molex-Stifte), 2 × 0,65 mm (J5-Führung), 4 × 3,2 mm (Befestigung) |
 | BOM live (LCSC/JLCPCB, 5 Platinen) | alle Positionen mit LCSC-Nummer, Hersteller-Nr. passend, Lager ausreichend; Ausnahme J3/J4 (Lager 0), die nicht über JLCPCB bestellt werden. Tabelle: [doc/RevC_BOM_Pruefung.md](doc/RevC_BOM_Pruefung.md) |
 | Platinendatei | durch den Export unverändert |
@@ -47,7 +57,7 @@ Vergleichsvorlage mit Pin-1- und Polungsmarken: [doc/Bestueckungszeichnung_RevC.
 Polungs- bzw. lagerichtig prüfen:
 - **Dioden:** D2, D4 (Kathodenring), D5, D6, D15–D18, D22 (1N4148WS). D1 und D7 sind bidirektional.
 - **LEDs:** D11–D14, D19–D21.
-- **ICs:** U1, U3, U4 (Antennenanschluss oben), U6, U10, U11–U13.
+- **ICs:** U1, U3, U6, U10, U11–U13.
 - **Transistoren:** Q1–Q16.
 - **Sonstige:** C1, J5 (Steckseite zur Platinenkante), BT1.
 
@@ -60,8 +70,10 @@ Polungs- bzw. lagerichtig prüfen:
 | Kupfer außen / innen | 1 oz / 0,5 oz |
 | Impedanzkontrolle | nicht nötig (USB Full Speed); Lagenaufbau trotzdem wie oben |
 | Via-Abdeckung | Tented |
+| Min via hole size | Standard 0,3 mm (kleinste Bohrung 0,3 mm) |
 | Oberfläche | ENIG (wie Rev B, eben für VQFN/0,5-mm-Raster) |
-| Bestückung | PCBA, nur Oberseite, 5 Stück; „Confirm parts placement" aktivieren |
+| Bestückung | **Economic PCBA**, nur Oberseite, 5 Stück; „Confirm parts placement" aktivieren |
+| 4-Wire Kelvin Test | No |
 | Randstreifen | falls verlangt „Added by JLCPCB" (J5 bündig, Taster und BT1 nahe der Kante) |
 
 ## 4. Offene Punkte
@@ -69,9 +81,17 @@ Polungs- bzw. lagerichtig prüfen:
 | Nr. | Punkt |
 |---|---|
 | P4-01 | Molex J1–J4 (105313-1302/-1303/-1304/-1305) selbst beschaffen und einlöten |
+| P4-04 | ESP32-S3-WROOM-1U-N16R8 (LCSC C3013946) × 5 selbst beschaffen und einlöten (Abschnitt 5) |
 | P4-02 | Drehlagen der neuen Teile in der JLCPCB-Vorschau bestätigen (Abschnitt 2); Ergebnis in `tools/fab_jlcpcb.py` (ROT/ROT_REF) nachtragen |
 | P4-03 | U3 LMR43610: 1035 Stück bei JLCPCB – bei Bestellung prüfen |
 
-## 5. Freigabe
+## 5. U4 von Hand löten
+
+1. **Ausrichten:** Modul auflegen, Pin 1 zur Markierung. Die Randpads sind von JLCPCB vorverzinnt, weil die Paste dort gedruckt bleibt.
+2. **Randpads:** zwei gegenüberliegende Ecken heften, Lage prüfen, dann alle Randpads mit Flussmittel löten.
+3. **Mittelpad (GND, Wärme):** Platine umdrehen, Flussmittel in die 5 Bohrungen geben und mit dem Lötkolben (≥ 350 °C, breite Spitze) Lot in jede Bohrung fließen lassen, bis sie gefüllt ist. Die Bohrungen sind mit GND-Flächen verbunden und brauchen daher etwas Wärme.
+4. **Prüfen:** Sicht auf Brücken an den Randpads; Widerstand 3V3_CORE gegen GND messen, er darf nicht nahe 0 Ω liegen.
+
+## 6. Freigabe
 
 Nach deiner Freigabe: Paket nach `manufacturing/LandyHeater_RevC_<Datum>/` und Git-Tag `revC-fab-released`. Bestellung und Bezahlung machst du selbst.

@@ -24,7 +24,8 @@ from collections import defaultdict
 CLI = '/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli'
 OUT = 'output/jlcpcb'
 REV = 'RevC'                         # Dateinamen
-HAND = {'J1', 'J2', 'J3', 'J4'}      # Molex Nano-Fit: Auftraggeber bestellt und lötet selbst (Entscheidung 15.10.2026)
+HAND = {'J1', 'J2', 'J3', 'J4', 'U4'}   # Molex Nano-Fit (Entscheidung 15.10.2026) und Rev C U4 ESP32-Modul (19.10.2026,
+                                       # JLCPCB „Economic“ bestückt es nicht): Auftraggeber bestellt und lötet selbst
 LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts'
 # Drehkorrekturen (KiCad-Drehsinn, gegen den Uhrzeigersinn positiv). Ausgangspunkt war die Community-Tabelle
 # JLCKicadTools/cpl_rotations_db.csv; korrigiert nach der JLCPCB-Bestückungsvorschau vom 15.10.2026 (Pin-1-Punkt bzw.
