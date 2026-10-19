@@ -40,17 +40,22 @@ Erzeugt mit `python3 tools/fab_jlcpcb.py` (KiCad-Python) nach `output/jlcpcb/`. 
 | BOM live (LCSC/JLCPCB, 5 Platinen) | alle Positionen mit LCSC-Nummer, Hersteller-Nr. passend, Lager ausreichend; Ausnahme J3/J4 (Lager 0), die nicht über JLCPCB bestellt werden. Tabelle: [doc/RevC_BOM_Pruefung.md](doc/RevC_BOM_Pruefung.md) |
 | Platinendatei | durch den Export unverändert |
 
-## 2. Drehlage (CPL) – in der JLCPCB-Bestückungsvorschau prüfen
+## 2. Drehlage (CPL) – JLCPCB-Bestückungsvorschau 19.10.2026
 
-| Footprint | Korrektur | Bauteile | Stand |
+Geprüft am Screenshot der Vorschau: Pin-1-Punkt bzw. Polungsmarke von JLCPCB gegen Pin 1 bzw. Kathode unserer Pads.
+
+| Footprint | Korrektur | Bauteile | Ergebnis Vorschau |
 |---|---|---|---|
-| SOT-23 | 180° | Q1–Q16 | bestätigt in der Vorschau Rev B (15.10.2026) |
-| SOT-23-6 SRV05-4 | −90° | U1, U11, U12, U13 | **neu, prüfen** – Ausgangswert wie TPS3808 (Rev B); JLCPCB hinterlegt je Teilenummer eigene Modelle (Rev B U9 brauchte 180°) |
-| SOT-89-3 78L05 | 0° | U10 | **neu, prüfen** |
-| SOD-123 B5819W | 0° | D4 | **neu, prüfen** (Kathodenring) |
-| VQFN-HR LMR43610 | 0° | U3 | **prüfen** (Pin 1) |
-| CP_Elec | 0° | C1 | bestätigt Rev B (Minus-Markierung) |
-| übrige (Dioden SOD-323, SMA, SMB, LEDs, Quarz, Modul, Taster, BT1, J5) | 0° | – | Polung in der Vorschau prüfen |
+| SOT-23 | 180° | Q1–Q16 | richtig |
+| SOT-23-6 SRV05-4 | **180°** (vorher −90°) | U1, U11, U12, U13 | war 90° verdreht, korrigiert |
+| SOIC-8 PCF8563T | **−90°** (vorher 0°) | U6 | war 90° verdreht, korrigiert |
+| SOT-89-3 78L05 | **180°** (vorher 0°) | U10 | war 180° verdreht, korrigiert |
+| VQFN-HR LMR43610 | 0° | U3 | richtig |
+| CP_Elec | 0° | C1 | richtig (Plus rechts) |
+| Dioden, LEDs | 0° | D2, D4, D5, D6, D11–D22 | richtig (Kathode wie Bestückungsdruck) |
+| bidirektional / ungepolt | 0° | D1, D7, Taster, Y1, L1, FB1, BT1, J5 | keine Polung bzw. richtig |
+
+Nach dem Hochladen der korrigierten CPL in der Vorschau erneut kontrollieren: U1, U6, U10, U11, U12, U13.
 
 Vergleichsvorlage mit Pin-1- und Polungsmarken: [doc/Bestueckungszeichnung_RevC.pdf](doc/Bestueckungszeichnung_RevC.pdf) ([PNG](doc/Bestueckungszeichnung_RevC.png)).
 

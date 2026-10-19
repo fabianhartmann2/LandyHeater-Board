@@ -35,11 +35,11 @@ LAYERS = 'F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Ma
 #   SOT-353 (U8), VSSOP-8 (U7), Texas DRT-3 (U1): je −90°;  CP_Elec (C1): 0° (Tabelle 180° → Plus vertauscht)
 #   SOT-23-5 (U10, neu 16.10.2026): −90° wie SOT-23-6 (gleiche Pin-1-Lage) – in der nächsten Vorschau zu bestätigen;
 #   D_SMB (D1, D7) und SOD-323/SOD-523: ohne Korrektur (in der Vorschau vom 15.10.2026 unauffällig bzw. wie SOD-523)
-ROT = [(r'^SOT-23$', 180), (r'^SOT-23-5', -90), (r'^SOT-23-6', -90), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
-       (r'^SOT-223', 180), (r'^SC-74-6', 180)]
-# Rev C (19.10.2026): SOT-23 180° gilt für alle SOT-23-Teile (Vorschau Rev B bestätigt). Neu und in der Vorschau zu
-# prüfen: SOT-23-6 SRV05-4 (U1, U11–U13, Ausgangswert −90° wie TPS3808), SOT-89-3 78L05 (U10, 0°), SOD-123 B5819W
-# (D4, 0°), VQFN-HR LMR43610 (U3, 0°), Batteriehalter MY-1225 (BT1), Taster TS-1187A, Modul U4.
+ROT = [(r'^SOT-23$', 180), (r'^SOT-23-5', -90), (r'^SOT-23-6', 180), (r'^SOT-353', -90), (r'^VSSOP-8_', -90), (r'^Texas_DRT-3', -90),
+       (r'^SOT-223', 180), (r'^SC-74-6', 180), (r'^SOIC-8_', -90), (r'^SOT-89-3', 180)]
+# Rev C, JLCPCB-Bestückungsvorschau 19.10.2026 (pinker Pin-1-Punkt gegen unsere Pads): SOT-23-6 SRV05-4 (U1, U11–U13)
+# braucht 180° (nicht −90° wie TPS3808 in Rev B), SOIC-8 PCF8563T (U6) −90°, SOT-89-3 78L05 (U10) 180°.
+# Bestätigt unverändert: SOT-23 (Q1–Q16), VQFN-HR U3, alle Dioden/LEDs, C1.
 ROT_REF = {}
 
 
