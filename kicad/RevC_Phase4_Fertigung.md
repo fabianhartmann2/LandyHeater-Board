@@ -85,7 +85,7 @@ Polungs- bzw. lagerichtig prüfen:
 
 | Nr. | Punkt |
 |---|---|
-| P4-01 | Molex J1–J4 (105313-1302/-1303/-1304/-1305) selbst beschaffen und einlöten |
+| P4-01 | Molex J1–J4 (105313-1302/-1303/-1304/-1305) selbst beschaffen und einlöten; Kabelseite siehe Abschnitt 6 |
 | P4-04 | ESP32-S3-WROOM-1U-N16R8 (LCSC C3013946) × 5 selbst beschaffen und einlöten (Abschnitt 5) |
 | P4-02 | Drehlagen der neuen Teile in der JLCPCB-Vorschau bestätigen (Abschnitt 2); Ergebnis in `tools/fab_jlcpcb.py` (ROT/ROT_REF) nachtragen |
 | P4-03 | U3 LMR43610: 1035 Stück bei JLCPCB – bei Bestellung prüfen |
@@ -97,6 +97,31 @@ Polungs- bzw. lagerichtig prüfen:
 3. **Mittelpad (GND, Wärme):** Platine umdrehen, Flussmittel in die 5 Bohrungen geben und mit dem Lötkolben (≥ 350 °C, breite Spitze) Lot in jede Bohrung fließen lassen, bis sie gefüllt ist. Die Bohrungen sind mit GND-Flächen verbunden und brauchen daher etwas Wärme.
 4. **Prüfen:** Sicht auf Brücken an den Randpads; Widerstand 3V3_CORE gegen GND messen, er darf nicht nahe 0 Ω liegen.
 
-## 6. Freigabe
+## 6. Steckverbinder: Platinenseite und Kabelseite (Molex Nano-Fit, 2,50 mm, einreihig)
+
+Selbst zu beschaffen (nicht über JLCPCB). Stand 19.10.2026 per Websuche: Molex-Zeichnung 105313, DigiKey-Übersicht 105300.
+Vor der Bestellung auf molex.com unter der Buchse prüfen: „Mates With / Use With“ und die Beschichtung.
+
+| Platine | Pole | Funktion | Buchse (Platine, gewinkelt, THT) | Steckergehäuse (Kabel) |
+|---|---|---|---|---|
+| J1 | 2 | 12 V IN | 105313-1302 | 105307-1202 |
+| J3 | 3 | 1-Wire | 105313-1303 | 105307-1203 |
+| J2 | 4 | AUTOTERM | 105313-1304 | 105307-1204 |
+| J4 | 5 | Taster/LED | 105313-1305 | 105307-1205 |
+
+- **Buchsen 105313-13xx:** Kontakte mit 0,76 µm Gold (Plating-Code „3“ der Molex-Zeichnung). Das Steckergehäuse 105307-12xx ist aus der Serie abgeleitet; bestätigt ist bisher nur 105307-1204.
+- **Crimpkontakte, Serie 105300:** Gehäuse und Kontakte werden getrennt bestellt. Die Beschichtung muss zur Buchse passen (Gold gegen Gold, kein Zinn gegen Gold wegen Fretting-Korrosion).
+
+| Kontakt | Leiter | Beschichtung | Einsatz |
+|---|---|---|---|
+| **105300-2300** | 20–22 AWG | 0,76 µm Gold | **Standard für alle Stecker**, mit 22-AWG-Litze (≈ 0,34 mm²; 12 V bis ≈ 1 A und Signale) |
+| 105300-1300 | 24–26 AWG | 0,76 µm Gold | nur für dünnere vorhandene Leitungen (z. B. Autoterm-Kabelbaum) |
+| 105300-x100 / -x200 | – | Zinn / 0,38 µm Gold | nicht verwenden (Zinn passt nicht zur Goldbuchse) |
+
+- **Mengen je Platine:** 4 Gehäuse (2-, 3-, 4-, 5-polig) und 14 Kontakte. Für 5 Platinen 70 Kontakte, Bestellung 100 Stück (Reserve für Fehlcrimps).
+- **Isolationsdurchmesser:** Der maximal zulässige Wert der Litze steht im Datenblatt des Kontakts; vor dem Litzenkauf prüfen.
+- **Alternative ohne Crimpzange:** fertig gecrimpte Litzen („Nano-Fit pre-crimped leads“). Dann werden nur die Gehäuse benötigt.
+
+## 7. Freigabe
 
 Nach deiner Freigabe: Paket nach `manufacturing/LandyHeater_RevC_<Datum>/` und Git-Tag `revC-fab-released`. Bestellung und Bezahlung machst du selbst.
